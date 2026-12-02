@@ -1,0 +1,27 @@
+# Internal notes and host-only files (never published)
+/dalaman/
+/state/
+/CLAUDE.md
+/CLAUDE.local.md
+/NEXT.md
+/PELAN-*.md
+/PASTE-*.md
+.autopilot/
+
+# Secrets
+*.env
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Build and tooling
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.cache/
+*.log
+.DS_Store
