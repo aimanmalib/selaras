@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selaras · direction A · Shop ledger</title>
+<meta name="rupa:nama" content="A · Buku lejar kedai">
+<meta name="rupa:ringkas" content="Light warm paper, dark ink, leaf green; a live ledger page writes itself behind the phone and rubber stamps land on each line. Red appears only on the refused line.">
+<link rel="stylesheet" href="asas.css">
+<style>
+  :root { --paper: #fffcf6; --ink: #181818; --accent: #2f7d3a; --refuse: #ff2f00; --line: #e3e1db; --soft: #eef3ea; --muted: #5b5a55; --btn: #181818; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: calc(var(--u) * 6); align-items: center; padding: calc(var(--u) * 5) 0 var(--section); }
+  h1 { font-size: var(--h1); line-height: .98; letter-spacing: -.035em; font-weight: 800; }
+  h1 .swap { display: inline-grid; color: var(--accent); }
+  h1 .swap span { grid-area: 1 / 1; opacity: 0; translate: 0 .3em; transition: opacity .5s cubic-bezier(.16, 1, .3, 1), translate .5s cubic-bezier(.16, 1, .3, 1); white-space: nowrap; font-size: min(1em, 8.4vw); }
+  h1 .swap span.on { opacity: 1; translate: 0 0; }
+  .lede { margin-top: calc(var(--u) * 3); max-width: 34em; font-size: 19px; color: var(--muted); }
+  .acts { margin-top: calc(var(--u) * 4); display: flex; flex-wrap: wrap; gap: 12px; }
+  .stage { position: relative; min-height: 600px; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; background: #fbf7ee; border: 1px solid var(--line); }
+  .stage .phone { position: absolute; right: -2%; bottom: -24px; width: 250px; }
+  .shop .notice { background: var(--soft); color: #1f5527; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+  section.ledger { padding: var(--section) 0; border-top: 1px solid var(--line); }
+  h2 { font-size: var(--h2); letter-spacing: -.02em; line-height: 1.15; max-width: 22em; }
+  .note { margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 60ch; }
+  table { width: 100%; border-collapse: collapse; margin-top: calc(var(--u) * 4); font-size: 15px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 2px solid var(--ink); font-size: 13px; }
+  td { padding: 16px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td.n { text-align: right; }
+  .stamp { display: inline-block; font: 800 15px var(--sans); letter-spacing: .06em; padding: 4px 12px; text-transform: uppercase; border: 3px solid currentColor; border-radius: 6px; rotate: -5deg; }
+  .stamp.ok { color: var(--accent); }
+  .stamp.no { color: var(--refuse); }
+  .vault { padding: var(--section) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: calc(var(--u) * 6); align-items: start; border-top: 1px solid var(--line); }
+  .steps { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .steps li { position: relative; padding: 0 0 26px; }
+  .steps li::before { content: ""; position: absolute; left: -27px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+  .steps b { display: block; font-size: var(--h3); letter-spacing: -.01em; }
+  .steps p { color: var(--muted); max-width: 46ch; }
+  footer { padding: calc(var(--u) * 4) 0 calc(var(--u) * 6); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer .mono { overflow-wrap: anywhere; }
+  @media (max-width: 900px) {
+    .hero, .vault { grid-template-columns: minmax(0, 1fr); }
+    .stage { min-height: 0; display: flex; flex-direction: column; align-items: center; }
+    .stage canvas { position: relative; inset: auto; height: 300px; }
+    .stage .phone { position: relative; right: auto; bottom: auto; margin-top: -56px; }
+    th:nth-child(2), td:nth-child(2) { display: none; }
+  }
+  @media (max-width: 380px) { .phone { width: 240px; } td { padding: 12px 6px; } .stamp { font-size: 12px; padding: 3px 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <a class="mark" href="#"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="20" fill="#181818"/><rect x="20" y="30" width="44" height="10" rx="5" fill="#fffcf6"/><rect x="32" y="56" width="44" height="10" rx="5" fill="#fffcf6"/><circle cx="70" cy="35" r="7" fill="#2f9e44"/><path d="M26 61h-6" stroke="#2f9e44" stroke-width="10" stroke-linecap="round"/></svg>Selaras</a>
+    <nav class="nav">
+      <a href="#" class="opt"><span lang="en">Try it</span><span lang="ms">Cuba</span></a>
+      <a href="#" class="opt"><span lang="en">Ledger</span><span lang="ms">Lejar</span></a>
+      <a href="#" class="opt"><span lang="en">Proof</span><span lang="ms">Bukti</span></a>
+      <button class="lang" type="button" data-lang><span lang="en">BM</span><span lang="ms">EN</span></button>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1><span lang="en">Instagram said</span><span lang="ms">Instagram kata</span><br>
+        <span class="swap" lang="en"><span class="on">“closed Friday.”</span><span>“new branch.”</span><span>“Raya hours.”</span></span>
+        <span class="swap" lang="ms"><span class="on">“tutup Jumaat.”</span><span>“cawangan baharu.”</span><span>“waktu Raya.”</span></span><br>
+        <span lang="en">The website says it too.</span><span lang="ms">Laman pun kata begitu.</span></h1>
+      <p class="lede"><span lang="en">Selaras reads a shop's Instagram, writes the notice, and after the owner approves it, signs in to the site through Agent Vault. It never sees the password, and every cent it spends is written down.</span><span lang="ms">Selaras membaca Instagram kedai, menulis notis, dan selepas pemilik meluluskannya, log masuk ke laman melalui Agent Vault. Ia tidak pernah melihat kata laluan, dan setiap sen yang dibelanja dicatat.</span></p>
+      <div class="acts">
+        <a class="btn utama" href="#"><span lang="en">Run it on the demo shop</span><span lang="ms">Jalankan pada kedai contoh</span></a>
+        <a class="btn kedua" href="#"><span lang="en">Read the ledger</span><span lang="ms">Baca lejar</span></a>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="lejar" aria-hidden="true"></canvas>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="shop">
+          <span class="tag"><span lang="en">Demo site</span><span lang="ms">Laman demo</span></span>
+          <h4>Warung Contoh</h4>
+          <p class="sub"><span lang="en">Rice, grills and coffee</span><span lang="ms">Nasi, bakar dan kopi</span></p>
+          <p class="notice"><span lang="en">Closed Fri 11 Dec: family event</span><span lang="ms">Tutup Jumaat 11 Dis: majlis keluarga</span></p>
+          <div class="row"><span lang="en">Mon–Thu</span><span lang="ms">Isn–Kha</span><span class="mono">8:00–22:00</span></div>
+          <div class="row"><span lang="en">Fri</span><span lang="ms">Jum</span><span lang="en">closed</span><span lang="ms">tutup</span></div>
+          <div class="row"><span lang="en">Sat–Sun</span><span lang="ms">Sab–Ahd</span><span class="mono">8:00–23:00</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="ledger">
+    <h2><span lang="en">One run, line by line, with the rule that allowed or stopped each step.</span><span lang="ms">Satu larian, baris demi baris, dengan peraturan yang membenarkan atau menghentikan setiap langkah.</span></h2>
+    <p class="note"><span lang="en">Amounts are the configured rules. Real runs fill this table from the ledger, with a Celoscan link on every payment.</span><span lang="ms">Jumlah ialah peraturan yang ditetapkan. Larian sebenar mengisi jadual ini dari lejar, dengan pautan Celoscan pada setiap bayaran.</span></p>
+    <table>
+      <thead><tr><th><span lang="en">Step</span><span lang="ms">Langkah</span></th><th><span lang="en">Rule</span><span lang="ms">Peraturan</span></th><th class="n">USD₮</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Read the last 60 days of posts</span><span lang="ms">Baca pos 60 hari terakhir</span></td><td class="mono">x402 · Celo</td><td class="n mono">0.005</td><td><span class="stamp ok"><span lang="en">Paid</span><span lang="ms">Lulus</span></span></td></tr>
+        <tr><td><span lang="en">Deep read, priced above the card rule</span><span lang="ms">Bacaan dalam, harga melebihi had kad</span></td><td class="mono">≤ 0.006 / payment</td><td class="n mono">0.007</td><td><span class="stamp no"><span lang="en">Limit</span><span lang="ms">Had</span></span></td></tr>
+        <tr><td><span lang="en">Owner approves the notice</span><span lang="ms">Pemilik meluluskan notis</span></td><td class="mono">one-time link · 72 h</td><td class="n mono">0</td><td><span class="stamp ok"><span lang="en">Approved</span><span lang="ms">Lulus</span></span></td></tr>
+        <tr><td><span lang="en">Sign in through Agent Vault, save the notice</span><span lang="ms">Log masuk melalui Agent Vault, simpan notis</span></td><td class="mono">token fill only</td><td class="n mono">0</td><td><span class="stamp ok"><span lang="en">Saved</span><span lang="ms">Disimpan</span></span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="vault">
+    <h2><span lang="en">The password stays with the owner.</span><span lang="ms">Kata laluan kekal dengan pemilik.</span></h2>
+    <ol class="steps">
+      <li><b><span lang="en">The owner types it once</span><span lang="ms">Pemilik menaipnya sekali</span></b><p><span lang="en">Into Agent Vault, not into Selaras.</span><span lang="ms">Ke dalam Agent Vault, bukan ke dalam Selaras.</span></p></li>
+      <li><b><span lang="en">Selaras asks for a sign-in</span><span lang="ms">Selaras meminta log masuk</span></b><p><span lang="en">It gets a token. The vault fills the field inside its own browser session.</span><span lang="ms">Ia menerima token. Peti mengisi medan dalam sesi pelayarnya sendiri.</span></p></li>
+      <li><b><span lang="en">The public page changes</span><span lang="ms">Halaman awam berubah</span></b><p><span lang="en">Selaras checks the site's public data before it calls the job done.</span><span lang="ms">Selaras menyemak data awam laman sebelum menganggap kerja selesai.</span></p></li>
+    </ol>
+  </section>
+
+  <footer>
+    <span><span lang="en">Agent on Celo</span><span lang="ms">Ejen di Celo</span> <span class="mono">0x78d8Eca58b17E25dE49a91595eDceb7edC026696</span></span>
+    <span lang="en">Built for Agents Open for Business</span><span lang="ms">Dibina untuk Agents Open for Business</span>
+  </footer>
+</div>
+
+<script>
+  const html = document.documentElement;
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "ms" || q === "en") html.lang = q;
+  document.querySelector("[data-lang]").addEventListener("click", () => { html.lang = html.lang === "en" ? "ms" : "en"; });
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".swap").forEach((s) => {
+    const kids = [...s.children]; let i = 0;
+    if (!still) setInterval(() => { kids[i].classList.remove("on"); i = (i + 1) % kids.length; kids[i].classList.add("on"); }, 2400);
+  });
+
+  // The ledger page: ruled lines, entries writing in, stamps landing. Canvas 2D, no filters.
+  const cv = document.getElementById("lejar"), cx = cv.getContext("2d");
+  const rows = [
+    ["quote", "ig posts", "0.005", "ok"], ["pay", "x402 → buy", "0.005", "ok"], ["propose", "notice BM+EN", "·", "ok"],
+    ["quote", "deep read", "0.007", "no"], ["approve", "owner", "·", "ok"], ["vault", "token fill", "·", "ok"],
+    ["save", "notice", "·", "ok"], ["verify", "public api", "·", "ok"], ["receipt", "celo 42220", "·", "ok"],
+  ];
+  let w, h, t0 = performance.now();
+  function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function draw(now) {
+    const t = still ? 1e9 : now - t0, lh = 44, top = 56, left = 40;
+    cx.clearRect(0, 0, w, h);
+    cx.strokeStyle = "#e3e1db"; cx.lineWidth = 1;
+    for (let y = top; y < h; y += lh) { cx.beginPath(); cx.moveTo(0, y + .5); cx.lineTo(w, y + .5); cx.stroke(); }
+    cx.strokeStyle = "#2f7d3a"; cx.beginPath(); cx.moveTo(left - 12.5, 0); cx.lineTo(left - 12.5, h); cx.stroke();
+    cx.font = "500 13px 'Geist Mono', monospace"; cx.fillStyle = "#5b5a55"; cx.fillText("selaras / ledger", left, 34);
+    const cycle = rows.length * 900 + 2400, k = t % cycle;
+    rows.forEach((r, i) => {
+      const start = i * 900, p = Math.min(1, Math.max(0, (k - start) / 600)); if (p <= 0) return;
+      const y = top + lh * (i + 1) - 14, txt = r[0].padEnd(9) + r[1];
+      cx.fillStyle = "#181818"; cx.font = "400 13px 'Geist Mono', monospace";
+      cx.fillText(txt.slice(0, Math.ceil(txt.length * p)), left, y);
+      if (p >= 1) {
+        const ax = left + 215; cx.textAlign = "right"; cx.fillText(r[2], ax, y); cx.textAlign = "left";
+        const s = Math.min(1, (k - start - 600) / 220); if (s > 0) {
+          const sc = 1.6 - .6 * Math.min(1, s), col = r[3] === "ok" ? "#2f7d3a" : "#ff2f00";
+          cx.save(); cx.translate(ax + 14, y - 5); cx.rotate(-.09); cx.scale(sc, sc); cx.globalAlpha = Math.min(1, s * 1.4);
+          cx.strokeStyle = col; cx.fillStyle = col; cx.lineWidth = 2.5; cx.strokeRect(0, -11, 62, 22);
+          cx.font = "800 12px Figtree, sans-serif"; cx.fillText((r[3] === "ok" ? "ok" : "limit").toUpperCase(), 8, 5); cx.restore();
+        }
+      }
+    });
+    if (!still) requestAnimationFrame(draw);
+  }
+  size(); addEventListener("resize", size); requestAnimationFrame(draw);
+</script>
+</body>
+</html>
