@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="ft fd">
+  <title id="ft">How one Selaras run works</title>
+  <desc id="fd">Instagram post, paid read over x402 on Celo, candidate notice, owner approves, sign-in through Agent Vault, website updated and checked.</desc>
+  <rect width="960" height="300" fill="#fffcf6"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#181818">
+    <g font-size="15" font-weight="600">
+      <rect x="20" y="40" width="160" height="84" rx="10" fill="#ffffff" stroke="#e3e1db" stroke-width="2"/>
+      <text x="100" y="74" text-anchor="middle">1. Shop posts</text>
+      <text x="100" y="96" text-anchor="middle" font-weight="400" font-size="13">"Closed Monday"</text>
+
+      <rect x="210" y="40" width="160" height="84" rx="10" fill="#ffffff" stroke="#e3e1db" stroke-width="2"/>
+      <text x="290" y="74" text-anchor="middle">2. Paid read</text>
+      <text x="290" y="96" text-anchor="middle" font-weight="400" font-size="13">x402 on Celo, via buy</text>
+
+      <rect x="400" y="40" width="160" height="84" rx="10" fill="#ffffff" stroke="#e3e1db" stroke-width="2"/>
+      <text x="480" y="74" text-anchor="middle">3. Candidate</text>
+      <text x="480" y="96" text-anchor="middle" font-weight="400" font-size="13">code checks quote + date</text>
+
+      <rect x="590" y="40" width="160" height="84" rx="10" fill="#ffffff" stroke="#2f9e44" stroke-width="3"/>
+      <text x="670" y="74" text-anchor="middle">4. Owner approves</text>
+      <text x="670" y="96" text-anchor="middle" font-weight="400" font-size="13">one tap on the phone</text>
+
+      <rect x="780" y="40" width="160" height="84" rx="10" fill="#181818"/>
+      <text x="860" y="74" text-anchor="middle" fill="#fffcf6">5. Agent Vault</text>
+      <text x="860" y="96" text-anchor="middle" font-weight="400" font-size="13" fill="#fffcf6">sign in with a token</text>
+    </g>
+    <g stroke="#181818" stroke-width="2" fill="none">
+      <path d="M180 82h26"/><path d="M370 82h26"/><path d="M560 82h26"/><path d="M750 82h26"/>
+    </g>
+    <path d="M860 124v50H480v26" stroke="#181818" stroke-width="2" fill="none"/>
+    <rect x="300" y="200" width="360" height="64" rx="10" fill="#ffffff" stroke="#e3e1db" stroke-width="2"/>
+    <text x="480" y="228" text-anchor="middle" font-size="15" font-weight="600">6. Website updated, then checked from outside</text>
+    <text x="480" y="250" text-anchor="middle" font-size="13">the agent never sees the password; spending stays under the Agent Vault limit</text>
+  </g>
+</svg>
