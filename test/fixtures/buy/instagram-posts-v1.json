@@ -1,0 +1,46 @@
+{
+  "_note": "Synthetic. Field names and nesting copied from a real sandbox answer of monid.instagram.tikhub.api-v1-instagram-v1-fetch-user-posts (2 Dec 2026), trimmed to the fields Selaras reads; captions, ids and times are invented.",
+  "capability": "monid.instagram.tikhub.api-v1-instagram-v1-fetch-user-posts",
+  "transaction": "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "payment": { "token": "USDC", "asset": "0x01C5C0122039549AD1493B8220cABEdD739BC44E", "atomic": "5000", "usd": "0.005" },
+  "provider": "tikhub",
+  "upstreamRunId": "synthetic-run-2",
+  "resultCount": 1,
+  "output": {
+    "more_available": true,
+    "next_max_id": "synthetic-cursor",
+    "attempts": 1,
+    "items": [
+      {
+        "id": "3000000000000000003_1000000001",
+        "pk": 3000000000000000003,
+        "code": "SynthPost003",
+        "media_type": 2,
+        "product_type": "clips",
+        "taken_at": 1796083200,
+        "user": { "username": "warung.contoh" },
+        "caption": { "pk": "c3", "created_at": 1796083200, "created_at_utc": 1796083200, "text": "Warung Contoh tutup Isnin 7 Disember untuk kenduri keluarga. Buka semula Selasa." }
+      },
+      {
+        "id": "3000000000000000002_1000000001",
+        "pk": 3000000000000000002,
+        "code": "SynthPost002",
+        "media_type": 1,
+        "product_type": "feed",
+        "taken_at": 1794700800,
+        "user": { "username": "warung.contoh" },
+        "caption": null
+      },
+      {
+        "id": "3000000000000000001_1000000001",
+        "pk": 3000000000000000001,
+        "code": "SynthPost001",
+        "media_type": 8,
+        "product_type": "carousel_container",
+        "taken_at": 1788393600,
+        "user": { "username": "warung.contoh" },
+        "caption": { "pk": "c1", "created_at": 1788393600, "created_at_utc": 1788393600, "text": "Nasi lemak sotong, setiap hari 8 pagi hingga 3 petang." }
+      }
+    ]
+  }
+}

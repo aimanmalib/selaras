@@ -1,0 +1,15 @@
+{
+  "_note": "Synthetic. Shape of a real sandbox answer of tiktok.profile (2 Dec 2026), trimmed; values invented. It carries counts only, no list of videos.",
+  "capability": "tiktok.profile",
+  "transaction": "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "payment": { "token": "USDC", "asset": "0x01C5C0122039549AD1493B8220cABEdD739BC44E", "atomic": "5000", "usd": "0.005" },
+  "provider": "tikhub",
+  "upstreamRunId": "synthetic-run-3",
+  "resultCount": 1,
+  "output": {
+    "userInfo": {
+      "user": { "id": "2000000001", "uniqueId": "warung.contoh", "nickname": "Warung Contoh", "signature": "", "privateAccount": false, "verified": false },
+      "stats": { "followerCount": 900, "followingCount": 40, "heart": 15000, "heartCount": 15000, "videoCount": 75, "diggCount": 10, "friendCount": 5 }
+    }
+  }
+}

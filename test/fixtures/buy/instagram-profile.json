@@ -1,0 +1,25 @@
+{
+  "_note": "Synthetic. Field names and nesting copied from a real sandbox answer of instagram.profile (2 Dec 2026); every value is invented. The real answer listed no recent media (count 0, edges empty) even though the account posts, which is why Selaras reads posts from a separate route.",
+  "capability": "instagram.profile",
+  "transaction": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "payment": { "token": "USDC", "asset": "0x01C5C0122039549AD1493B8220cABEdD739BC44E", "atomic": "5000", "usd": "0.005" },
+  "provider": "tikhub",
+  "upstreamRunId": "synthetic-run-1",
+  "resultCount": 1,
+  "output": {
+    "status": true,
+    "id": "1000000001",
+    "username": "warung.contoh",
+    "full_name": "Warung Contoh",
+    "biography": "Kedai contoh untuk ujian. A sample shop for tests.",
+    "is_private": false,
+    "is_business_account": false,
+    "category_name": "Restaurant",
+    "external_url": "https://example.com/",
+    "edge_followed_by": { "count": 1200 },
+    "edge_follow": { "count": 80 },
+    "edge_felix_video_timeline": { "count": 1, "page_info": { "has_next_page": false, "end_cursor": null }, "edges": [] },
+    "edge_owner_to_timeline_media": { "count": 0, "page_info": { "has_next_page": false, "end_cursor": null }, "edges": [] },
+    "attempts": 3
+  }
+}

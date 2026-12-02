@@ -33,7 +33,8 @@ export interface Bajet {
 
 export interface Sumber {
   gerbang_buy: string;
-  sumber: { id: string; harga_maks: number }[];
+  sumber: { id: string; laluan: string; harga_maks: number }[];
+  tempoh_pos_hari: number;
 }
 
 export interface Model {
@@ -111,7 +112,10 @@ export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
   need(Array.isArray(s.sumber) && s.sumber.length > 0, file, 'sumber must list at least one source');
   for (const item of s.sumber as unknown[]) {
     need(isObject(item) && typeof item.id === 'string' && positive(item.harga_maks), file, 'each source needs id and harga_maks');
+    const laluan = (item as Record<string, unknown>).laluan;
+    need(typeof laluan === 'string' && /^\/v1\/[a-z0-9/-]+$/.test(laluan), file, 'each source needs a gateway path laluan under /v1/');
   }
+  need(Number.isInteger(s.tempoh_pos_hari) && (s.tempoh_pos_hari as number) > 0, file, 'tempoh_pos_hari must be a whole number of days');
   return v as Sumber;
 }
 

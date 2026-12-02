@@ -1,7 +1,21 @@
 {
   "gerbang_buy": "https://gateway.usebuy.ai",
   "sumber": [
-    { "id": "instagram.profile", "harga_maks": 0.005 },
-    { "id": "tiktok.profile", "harga_maks": 0.005 }
-  ]
+    {
+      "id": "instagram.profile",
+      "laluan": "/v1/social/instagram/profile",
+      "harga_maks": 0.005
+    },
+    {
+      "id": "monid.instagram.tikhub.api-v1-instagram-v1-fetch-user-posts",
+      "laluan": "/v1/social/instagram/tools/tikhub-api-v1-instagram-v1-fetch-user-posts",
+      "harga_maks": 0.005
+    },
+    {
+      "id": "tiktok.profile",
+      "laluan": "/v1/social/tiktok/profile",
+      "harga_maks": 0.005
+    }
+  ],
+  "tempoh_pos_hari": 60
 }
