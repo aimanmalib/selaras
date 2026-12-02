@@ -1,0 +1,15 @@
+{
+  "app.name": "Selaras",
+  "app.tagline": "Memastikan laman kedai seiring dengan apa yang kedai umumkan di Instagram.",
+  "nav.home": "Ringkasan",
+  "nav.try": "Cuba",
+  "nav.ledger": "Lejar",
+  "nav.proof": "Bukti",
+  "lang.switch": "English",
+  "lang.code": "ms",
+  "notice.closed": "Tutup pada {date}: {reason}",
+  "notice.hours": "Waktu khas pada {date}: {reason}",
+  "status.approved": "Lulus",
+  "status.refused": "Ditolak",
+  "status.limit": "Had dicapai"
+}

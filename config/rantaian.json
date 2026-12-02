@@ -1,0 +1,16 @@
+{
+  "rantai_id": 42220,
+  "nama": "Celo mainnet",
+  "rpc": [
+    "https://celo-rpc.publicnode.com",
+    "https://rpc.ankr.com/celo",
+    "https://forno.celo.org"
+  ],
+  "kod_atribusi": null,
+  "dompet_ejen": "0x78d8Eca58b17E25dE49a91595eDceb7edC026696",
+  "dompet_peti": null,
+  "registri_identiti": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "id_ejen": null,
+  "usdt_kontrak": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+  "penerima_buy": "0x20faAca5F980E29639A0FCC6dcA6988E18ed333B"
+}

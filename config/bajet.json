@@ -1,0 +1,13 @@
+{
+  "mata_wang": "USD",
+  "had_kad_agent_vault": {
+    "per_bayaran": 0.006,
+    "mingguan": 0.25,
+    "tiga_puluh_hari": 1.0
+  },
+  "kuota_dompet_a": {
+    "bayaran": 5,
+    "hari_berguling": 30
+  },
+  "dasar_dompet": "av-dahulu"
+}

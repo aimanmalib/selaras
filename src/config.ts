@@ -1,0 +1,179 @@
+// Loads the editable values in config/*.json. Code reads values; it does not hold them (PRD K19).
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export class ConfigError extends Error {
+  override name = 'ConfigError';
+}
+
+const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+
+export interface Rantaian {
+  rantai_id: number;
+  nama: string;
+  rpc: string[];
+  kod_atribusi: string | null;
+  dompet_ejen: string;
+  dompet_peti: string | null;
+  registri_identiti: string;
+  id_ejen: number | null;
+  usdt_kontrak: string;
+  penerima_buy: string;
+}
+
+export interface Bajet {
+  mata_wang: string;
+  had_kad_agent_vault: { per_bayaran: number; mingguan: number; tiga_puluh_hari: number };
+  kuota_dompet_a: { bayaran: number; hari_berguling: number };
+  dasar_dompet: 'av-dahulu';
+}
+
+export interface Sumber {
+  gerbang_buy: string;
+  sumber: { id: string; harga_maks: number }[];
+}
+
+export interface Model {
+  model: string;
+  panggilan_maks_sehari: number;
+}
+
+export interface Jadual {
+  zon_waktu: string;
+  larian: string[];
+  pemeriksa_minit: number;
+  tamat: string;
+}
+
+export interface Laman {
+  id: string;
+  nama: string;
+  jenis: string;
+  panggil_model: boolean;
+  slot: Record<string, { panjang_maks: number }>;
+}
+
+export function readJson(file: string, root = REPO_ROOT): unknown {
+  const full = path.join(root, 'config', file);
+  try {
+    return JSON.parse(readFileSync(full, 'utf8')) as unknown;
+  } catch (err) {
+    throw new ConfigError(`config/${file}: ${(err as Error).message}`);
+  }
+}
+
+function need(ok: boolean, file: string, what: string): void {
+  if (!ok) throw new ConfigError(`config/${file}: ${what}`);
+}
+
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function positive(v: unknown): boolean {
+  return typeof v === 'number' && Number.isFinite(v) && v > 0;
+}
+
+export function checkRantaian(v: unknown, file = 'rantaian.json'): Rantaian {
+  need(isObject(v), file, 'must be an object');
+  const r = v as Record<string, unknown>;
+  need(r.rantai_id === 42220, file, 'rantai_id must be 42220 (Celo mainnet)');
+  need(Array.isArray(r.rpc) && r.rpc.length > 0 && r.rpc.every((u) => typeof u === 'string' && u.startsWith('https://')), file, 'rpc must list https URLs');
+  for (const key of ['dompet_ejen', 'registri_identiti', 'usdt_kontrak', 'penerima_buy']) {
+    need(typeof r[key] === 'string' && ADDRESS.test(r[key]), file, `${key} must be a 0x address`);
+  }
+  need(r.dompet_peti === null || (typeof r.dompet_peti === 'string' && ADDRESS.test(r.dompet_peti)), file, 'dompet_peti must be null or a 0x address');
+  need(r.kod_atribusi === null || (typeof r.kod_atribusi === 'string' && r.kod_atribusi.trim() !== ''), file, 'kod_atribusi must be null or a code');
+  need(r.id_ejen === null || (Number.isInteger(r.id_ejen) && (r.id_ejen as number) >= 0), file, 'id_ejen must be null or an integer');
+  return v as Rantaian;
+}
+
+export function checkBajet(v: unknown, file = 'bajet.json'): Bajet {
+  need(isObject(v), file, 'must be an object');
+  const b = v as Record<string, unknown>;
+  const had = b.had_kad_agent_vault;
+  need(isObject(had) && positive(had.per_bayaran) && positive(had.mingguan) && positive(had.tiga_puluh_hari), file, 'had_kad_agent_vault needs three positive limits');
+  const h = had as Bajet['had_kad_agent_vault'];
+  need(h.per_bayaran <= h.mingguan && h.mingguan <= h.tiga_puluh_hari, file, 'limits must grow: per payment <= weekly <= 30 days');
+  const kuota = b.kuota_dompet_a;
+  need(isObject(kuota) && Number.isInteger(kuota.bayaran) && Number.isInteger(kuota.hari_berguling), file, 'kuota_dompet_a needs whole numbers');
+  need(b.dasar_dompet === 'av-dahulu', file, 'dasar_dompet must be av-dahulu');
+  return v as Bajet;
+}
+
+export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
+  need(isObject(v), file, 'must be an object');
+  const s = v as Record<string, unknown>;
+  need(typeof s.gerbang_buy === 'string' && s.gerbang_buy.startsWith('https://'), file, 'gerbang_buy must be an https URL');
+  need(Array.isArray(s.sumber) && s.sumber.length > 0, file, 'sumber must list at least one source');
+  for (const item of s.sumber as unknown[]) {
+    need(isObject(item) && typeof item.id === 'string' && positive(item.harga_maks), file, 'each source needs id and harga_maks');
+  }
+  return v as Sumber;
+}
+
+export function checkModel(v: unknown, file = 'model.json'): Model {
+  need(isObject(v), file, 'must be an object');
+  const m = v as Record<string, unknown>;
+  need(typeof m.model === 'string' && m.model.startsWith('claude-'), file, 'model must be a Claude model id');
+  need(Number.isInteger(m.panggilan_maks_sehari) && (m.panggilan_maks_sehari as number) > 0, file, 'panggilan_maks_sehari must be a positive integer');
+  return v as Model;
+}
+
+export function checkJadual(v: unknown, file = 'jadual.json'): Jadual {
+  need(isObject(v), file, 'must be an object');
+  const j = v as Record<string, unknown>;
+  need(typeof j.zon_waktu === 'string', file, 'zon_waktu must be a time zone');
+  need(Array.isArray(j.larian) && j.larian.every((t) => typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t)), file, 'larian must be HH:MM times');
+  need(Number.isInteger(j.pemeriksa_minit) && (j.pemeriksa_minit as number) > 0, file, 'pemeriksa_minit must be a positive integer');
+  need(typeof j.tamat === 'string' && !Number.isNaN(Date.parse(j.tamat)), file, 'tamat must be a date');
+  return v as Jadual;
+}
+
+export function checkLaman(v: unknown, file: string): Laman {
+  need(isObject(v), file, 'must be an object');
+  const l = v as Record<string, unknown>;
+  need(typeof l.id === 'string' && /^[a-z0-9-]+$/.test(l.id), file, 'id must be a lowercase slug');
+  need(typeof l.nama === 'string' && l.nama !== '', file, 'nama must be set');
+  need(typeof l.panggil_model === 'boolean', file, 'panggil_model must be true or false');
+  need(isObject(l.slot) && Object.keys(l.slot).length > 0, file, 'slot must name at least one field');
+  for (const [name, slot] of Object.entries(l.slot as Record<string, unknown>)) {
+    need(isObject(slot) && Number.isInteger(slot.panjang_maks) && (slot.panjang_maks as number) > 0, file, `slot ${name} needs panjang_maks`);
+  }
+  return v as Laman;
+}
+
+export function loadRantaian(root = REPO_ROOT): Rantaian {
+  return checkRantaian(readJson('rantaian.json', root));
+}
+
+export function loadBajet(root = REPO_ROOT): Bajet {
+  return checkBajet(readJson('bajet.json', root));
+}
+
+export function loadSumber(root = REPO_ROOT): Sumber {
+  return checkSumber(readJson('sumber.json', root));
+}
+
+export function loadModel(root = REPO_ROOT): Model {
+  return checkModel(readJson('model.json', root));
+}
+
+export function loadJadual(root = REPO_ROOT): Jadual {
+  return checkJadual(readJson('jadual.json', root));
+}
+
+export function loadLaman(id: string, root = REPO_ROOT): Laman {
+  need(/^[a-z0-9-]+$/.test(id), `laman/${id}.json`, 'site id must be a lowercase slug');
+  const laman = checkLaman(readJson(`laman/${id}.json`, root), `laman/${id}.json`);
+  need(laman.id === id, `laman/${id}.json`, 'id must match the file name');
+  return laman;
+}
+
+/** PRD §0.3: no mainnet transaction may leave before the attribution tag is in config/rantaian.json. */
+export function mayTransact(r: Pick<Rantaian, 'kod_atribusi'>): boolean {
+  return typeof r.kod_atribusi === 'string' && r.kod_atribusi.trim() !== '';
+}

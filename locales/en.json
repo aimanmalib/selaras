@@ -1,0 +1,15 @@
+{
+  "app.name": "Selaras",
+  "app.tagline": "Keeps a shop's website in step with what the shop announces on Instagram.",
+  "nav.home": "Overview",
+  "nav.try": "Try it",
+  "nav.ledger": "Ledger",
+  "nav.proof": "Proof",
+  "lang.switch": "Bahasa Melayu",
+  "lang.code": "en",
+  "notice.closed": "Closed on {date}: {reason}",
+  "notice.hours": "Special hours on {date}: {reason}",
+  "status.approved": "Approved",
+  "status.refused": "Refused",
+  "status.limit": "Limit hit"
+}

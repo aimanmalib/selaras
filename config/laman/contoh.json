@@ -1,0 +1,9 @@
+{
+  "id": "contoh",
+  "nama": "Warung Contoh",
+  "jenis": "contoh",
+  "panggil_model": false,
+  "slot": {
+    "notice": { "panjang_maks": 140 }
+  }
+}
