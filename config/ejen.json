@@ -1,0 +1,11 @@
+{
+  "nama": "Selaras",
+  "keterangan": "Keeps a small shop's website in step with what the shop announces on Instagram. It pays for each read over x402 on Celo, proposes a notice, and after the owner approves it signs in to the site admin through Agent Vault without ever seeing the password.",
+  "imej": "https://selaras.sasateguh.com/brand/logo.png",
+  "uri_kad": "https://selaras.sasateguh.com/agent.json",
+  "laman": "https://selaras.sasateguh.com/",
+  "x402": true,
+  "amanah": [
+    "reputation"
+  ]
+}

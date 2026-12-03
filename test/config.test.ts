@@ -62,6 +62,7 @@ describe('config checks (shape, not owner values)', () => {
     registri_identiti: `0x${'2'.repeat(40)}`,
     id_ejen: null,
     usdt_kontrak: `0x${'3'.repeat(40)}`,
+    usdt_perpuluhan: 6,
     penerima_buy: `0x${'4'.repeat(40)}`,
   };
 
@@ -115,8 +116,8 @@ describe('attribution guard (PRD §0.3)', () => {
 });
 
 describe('cli', () => {
-  it('returns 2 for an unknown command and 0 for help', () => {
-    expect(main(['nope'])).toBe(2);
-    expect(main(['help'])).toBe(0);
+  it('returns 2 for an unknown command and 0 for help', async () => {
+    expect(await main(['nope'])).toBe(2);
+    expect(await main(['help'])).toBe(0);
   });
 });

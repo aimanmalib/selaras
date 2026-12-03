@@ -20,7 +20,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "verify": "tsc -p tsconfig.build.json && node dist/cli.js verify"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,5 +31,9 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@celo/attribution-tags": "^0.7.0",
+    "viem": "^2.58.8"
   }
 }

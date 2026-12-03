@@ -30,5 +30,7 @@
   "peti.insecure_page": "Agent Vault hanya membuka halaman HTTPS.",
   "peti.evaluate_disabled": "Skrip halaman dimatikan dalam sesi peti.",
   "peti.payment_released": "Bayaran yang ditahan telah dilepaskan. Tiada caj dibuat.",
-  "peti.egress_unavailable": "Laluan rangkaian peti sedang terputus. Cuba lagi dalam {saat} saat."
+  "peti.egress_unavailable": "Laluan rangkaian peti sedang terputus. Cuba lagi dalam {saat} saat.",
+  "resit.label": "Resit ejen sendiri, bukan penggunaan orang luar",
+  "resit.hash": "Cincang rekod kerja"
 }

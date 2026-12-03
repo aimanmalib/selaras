@@ -22,7 +22,19 @@ export interface Rantaian {
   registri_identiti: string;
   id_ejen: number | null;
   usdt_kontrak: string;
+  usdt_perpuluhan: number;
   penerima_buy: string;
+}
+
+/** Text and links of the ERC-8004 registration file served at /agent.json (config/ejen.json). */
+export interface Kad {
+  nama: string;
+  keterangan: string;
+  imej: string;
+  uri_kad: string;
+  laman: string;
+  x402: boolean;
+  amanah: string[];
 }
 
 export interface Bajet {
@@ -96,7 +108,18 @@ export function checkRantaian(v: unknown, file = 'rantaian.json'): Rantaian {
   need(r.dompet_peti === null || (typeof r.dompet_peti === 'string' && ADDRESS.test(r.dompet_peti)), file, 'dompet_peti must be null or a 0x address');
   need(r.kod_atribusi === null || (typeof r.kod_atribusi === 'string' && r.kod_atribusi.trim() !== ''), file, 'kod_atribusi must be null or a code');
   need(r.id_ejen === null || (Number.isInteger(r.id_ejen) && (r.id_ejen as number) >= 0), file, 'id_ejen must be null or an integer');
+  need(Number.isInteger(r.usdt_perpuluhan) && (r.usdt_perpuluhan as number) >= 0 && (r.usdt_perpuluhan as number) <= 36, file, 'usdt_perpuluhan must be a whole number of decimals');
   return v as Rantaian;
+}
+
+export function checkKad(v: unknown, file = 'ejen.json'): Kad {
+  need(isObject(v), file, 'must be an object');
+  const k = v as Record<string, unknown>;
+  for (const key of ['nama', 'keterangan']) need(typeof k[key] === 'string' && k[key].trim() !== '', file, `${key} must be text`);
+  for (const key of ['imej', 'uri_kad', 'laman']) need(typeof k[key] === 'string' && k[key].startsWith('https://'), file, `${key} must be an https URL`);
+  need(typeof k.x402 === 'boolean', file, 'x402 must be true or false');
+  need(Array.isArray(k.amanah) && k.amanah.every((a) => typeof a === 'string'), file, 'amanah must list trust models');
+  return v as Kad;
 }
 
 export function checkBajet(v: unknown, file = 'bajet.json'): Bajet {
@@ -176,6 +199,10 @@ export function loadPeti(root = REPO_ROOT): PetiConfig {
 
 export function loadRantaian(root = REPO_ROOT): Rantaian {
   return checkRantaian(readJson('rantaian.json', root));
+}
+
+export function loadKad(root = REPO_ROOT): Kad {
+  return checkKad(readJson('ejen.json', root));
 }
 
 export function loadBajet(root = REPO_ROOT): Bajet {

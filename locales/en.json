@@ -30,5 +30,7 @@
   "peti.insecure_page": "Agent Vault only opens HTTPS pages.",
   "peti.evaluate_disabled": "Page scripts are switched off in vault sessions.",
   "peti.payment_released": "The held payment was released. Nothing was charged.",
-  "peti.egress_unavailable": "The vault's network route is down. Try again in {saat} seconds."
+  "peti.egress_unavailable": "The vault's network route is down. Try again in {saat} seconds.",
+  "resit.label": "Agent's own receipt, not outside usage",
+  "resit.hash": "Work record hash"
 }
