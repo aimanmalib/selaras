@@ -42,22 +42,27 @@ export async function verify(root = REPO_ROOT): Promise<number> {
 }
 
 /**
- * `read-test --sandbox --user-id <id>`: one paid posts read through the real payment path (buy sandbox, Celo
+ * `read-test --sandbox --user-id <id>` (posts) or `--username <name>` (profile), or `--smoke` (the
+ * cheap `uji_sandbox` route from another provider, for when Instagram's provider is down): one paid read through the real payment path (buy sandbox, Celo
  * Sepolia test funds), one ledger line. Prints counts and the hash only, never captions (PRD K34).
  */
 export async function bacaanUji(args: string[], root = REPO_ROOT): Promise<number> {
-  const i = args.indexOf('--user-id');
-  const userId = i >= 0 ? args[i + 1] : undefined;
-  if (!args.includes('--sandbox') || !userId || !/^\d+$/.test(userId)) {
-    console.error('read-test needs --sandbox and a numeric --user-id (mainnet reads go through a run, not this command)');
+  const nilai = (f: string): string | undefined => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
+  const userId = nilai('--user-id');
+  const username = nilai('--username');
+  const asap = args.includes('--smoke');
+  const sah = asap ? true : userId ? /^\d+$/.test(userId) : username ? /^[A-Za-z0-9._]{1,30}$/.test(username) : false;
+  if (!args.includes('--sandbox') || !sah) {
+    console.error('read-test needs --sandbox and one of --user-id <digits>, --username <name> or --smoke (mainnet reads go through a run)');
     return 2;
   }
   const bajet = loadBajet(root);
   const folder = path.join(root, bajet.lejar.folder);
   const rahsia = rahsiaEnv(process.env, ['SELF_AGENT_PAY_API_KEY', 'SELARAS_EJEN_KEY', 'ANTHROPIC_API_KEY']);
-  const sumber = loadSumber(root);
-  const s = sumber.sumber.find((x) => x.peranan !== 'ujian-had' && x.laluan.includes('fetch-user-posts'));
-  if (!s) throw new Error('no posts source in sumber.json');
+  const semua = loadSumber(root);
+  const sumber = asap && semua.uji_sandbox ? { ...semua, sumber: [semua.uji_sandbox] } : semua;
+  const s = asap ? semua.uji_sandbox : semua.sumber.find((x) => x.peranan !== 'ujian-had' && x.laluan.includes(userId ? 'fetch-user-posts' : '/instagram/profile'));
+  if (!s) throw new Error('no matching source in sumber.json');
   const kini = new Date();
   const hariIni = baca(folder).filter((b) => b.laman === 'contoh' && b.masa.startsWith(kini.toISOString().slice(0, 10)));
   const k = await bacaBerbayar(
@@ -68,13 +73,13 @@ export async function bacaanUji(args: string[], root = REPO_ROOT): Promise<numbe
       laman: 'contoh',
       jenisLaman: 'contoh',
       sumberId: s.id,
-      input: { queryParams: { user_id: userId, count: 3 } },
+      input: asap ? semua.uji_sandbox?.input : userId ? { queryParams: { user_id: userId, count: 3 } } : { username },
       larianHari: new Set(hariIni.map((b) => b.larian)).size + 1,
       sandbox: true,
       lejar: baca(folder),
     },
   );
-  const pos = k.hasil?.jenis === 'bayar' ? bacaPos(k.hasil.jawapan).pos.length : null;
+  const pos = k.hasil?.jenis === 'bayar' && userId ? bacaPos(k.hasil.jawapan).pos.length : null;
   console.log(JSON.stringify({ jenis: k.baris.jenis, dompet: k.baris.dompet, jumlah: k.baris.jumlah ?? null, hash: k.baris.hash ?? null, kod: k.baris.kod ?? null, pos }));
   return k.baris.jenis === 'bayar' ? 0 : 1;
 }
@@ -95,7 +100,7 @@ export async function main(argv: string[]): Promise<number> {
     return 0;
   }
   if (cmd === 'read-test') return bacaanUji(argv.slice(1));
-  console.log('usage: selaras <version|config|verify|agent-json|read-test --sandbox --user-id <id>>');
+  console.log('usage: selaras <version|config|verify|agent-json|read-test --sandbox --user-id <id>|--username <name>|--smoke>');
   return cmd === 'help' || cmd === '--help' ? 0 : 2;
 }
 

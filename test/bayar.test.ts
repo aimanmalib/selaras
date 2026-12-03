@@ -106,6 +106,14 @@ describe('402 quote', () => {
   });
 });
 
+describe('sandbox smoke route in config', () => {
+  it('accepts a complete uji_sandbox entry and refuses one without input', () => {
+    const asas = { gerbang_buy: 'https://gateway.usebuy.ai', sumber: [{ id: 'a', laluan: '/v1/a', harga_maks: 0.005 }], tempoh_pos_hari: 60 };
+    expect(checkSumber({ ...asas, uji_sandbox: { id: 'x', laluan: '/v1/x', harga_maks: 0.004, input: { query: 'q' } } }).uji_sandbox?.id).toBe('x');
+    expect(() => checkSumber({ ...asas, uji_sandbox: { id: 'x', laluan: '/v1/x', harga_maks: 0.004 } })).toThrow(/uji_sandbox/);
+  });
+});
+
 describe('idempotency keys', () => {
   it('are deterministic, safe and at most 64 characters, even for long buy capability names', () => {
     const panjang = 'monid.instagram.tikhub.api-v1-instagram-v1-fetch-user-posts';

@@ -23,5 +23,14 @@
       "harga_maks": 0.005
     }
   ],
-  "tempoh_pos_hari": 60
+  "tempoh_pos_hari": 60,
+  "uji_sandbox": {
+    "id": "x.posts.search",
+    "laluan": "/v1/social/x/posts/search",
+    "harga_maks": 0.004,
+    "input": {
+      "query": "celo",
+      "type": "latest"
+    }
+  }
 }

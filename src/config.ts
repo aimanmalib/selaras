@@ -53,6 +53,8 @@ const TOKENS: readonly string[] = ['USDC', 'USDT', 'USAT'];
 export interface Sumber {
   gerbang_buy: string;
   sumber: { id: string; laluan: string; harga_maks: number; peranan?: 'ujian-had' }[];
+  /** A cheap route from another provider, used only by `read-test --smoke` in the sandbox to prove the payment path. */
+  uji_sandbox?: { id: string; laluan: string; harga_maks: number; input: unknown };
   tempoh_pos_hari: number;
 }
 
@@ -168,6 +170,12 @@ export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
     const peranan = (item as Record<string, unknown>).peranan;
     need(peranan === undefined || peranan === 'ujian-had', file, 'peranan may only be ujian-had');
   }
+  const u = s.uji_sandbox;
+  need(
+    u === undefined || (isObject(u) && typeof u.id === 'string' && typeof u.laluan === 'string' && u.laluan.startsWith('/v1/') && positive(u.harga_maks) && 'input' in u),
+    file,
+    'uji_sandbox needs id, laluan under /v1/, harga_maks and input',
+  );
   need(Number.isInteger(s.tempoh_pos_hari) && (s.tempoh_pos_hari as number) > 0, file, 'tempoh_pos_hari must be a whole number of days');
   return v as Sumber;
 }

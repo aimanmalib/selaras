@@ -30,9 +30,13 @@ CLI, where the limits live and what the guard may refuse.
 
 ## Measured
 
-- 3 December 2026, sandbox: the posts route answered HTTP 503 on the first paid try (the same route did this on 2
-  December). The CLI marked the payment "not settled yet; do not pay again before" a time five minutes later, so a retry
-  waits for that time. The result of the retry is in the build log.
+- 3 December 2026, 18:32 to 18:40 UTC, sandbox: five paid tries (Instagram posts twice, Instagram profile, X search
+  twice) all came back HTTP 503 with `{"error":"upstream_exhausted","budgetId":"monid-account","paymentSettled":false}`:
+  the gateway's own upstream account was out of budget, for every provider we tried. Nothing settled. The ledger kept
+  each try as a `ralat` line with the gateway's code. The CLI asks for a wait of five minutes before paying the same
+  request again, until the authorisation expires unused.
+- Because of that, `config/sumber.json` also names `uji_sandbox`, a cheap route from another provider, and
+  `selaras read-test --sandbox --smoke` pays it to prove the payment path when the Instagram provider is down.
 
 ## Fallback
 
