@@ -13,3 +13,6 @@ All notable changes to Selaras are listed here. Dates are UTC.
 - 2026-12-02: README, Malay README, MIT licence, AI usage statement, first decision record.
 - 2026-12-03: blind Agent Vault driver with named error codes, a fake vault for tests, the sample-site adapter (dry run and
   write) and a "no secrets" scan (decision 0004).
+- 2026-12-03: chain code with no transactions sent yet: one tagged signing client, ERC-8004 registration that reads the id
+  from the `Registered` event, the `/agent.json` registration file, work receipts for verified work on a real site only,
+  and `npm run verify` over several public nodes (decision 0005).
