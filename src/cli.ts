@@ -2,7 +2,7 @@
 // Command line entry. Later slices add `larian` (a run), `undur` (roll back) and `verify`.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { REPO_ROOT, loadBajet, loadJadual, loadModel, loadRantaian, loadSumber, loadLaman, mayTransact } from './config.js';
+import { REPO_ROOT, loadBajet, loadJadual, loadModel, loadRantaian, loadSumber, loadLaman, loadPeti, mayTransact } from './config.js';
 
 export function version(root = REPO_ROOT): string {
   const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string };
@@ -17,6 +17,7 @@ export function checkConfig(root = REPO_ROOT): string[] {
   loadModel(root);
   loadJadual(root);
   loadLaman('contoh', root);
+  loadPeti(root);
   return [
     'config: OK',
     `chain: ${r.nama} (${r.rantai_id})`,

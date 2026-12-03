@@ -11,3 +11,5 @@ All notable changes to Selaras are listed here. Dates are UTC.
 - 2026-12-02: English and Malay text files with a test that keeps their keys in step.
 - 2026-12-02: a guard that refuses any mainnet transaction until the attribution tag is in `config/rantaian.json`.
 - 2026-12-02: README, Malay README, MIT licence, AI usage statement, first decision record.
+- 2026-12-03: blind Agent Vault driver with named error codes, a fake vault for tests, the sample-site adapter (dry run and
+  write) and a "no secrets" scan (decision 0004).

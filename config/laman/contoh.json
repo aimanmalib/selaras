@@ -5,5 +5,25 @@
   "panggil_model": false,
   "slot": {
     "notice": { "panjang_maks": 140 }
+  },
+  "pandu": {
+    "asas": "https://selaras.sasateguh.com/contoh",
+    "log_masuk": {
+      "laluan": "/admin/login",
+      "emel": "input[name=email]",
+      "kunci": "input[name=password]",
+      "hantar": "form button[type=submit]"
+    },
+    "tanda_masuk": "#selaras-admin",
+    "tab": "#tab-hours",
+    "medan": {
+      "notice": {
+        "ms": { "laluan": "/admin", "pemilih": "#field-notice-ms" },
+        "en": { "laluan": "/admin", "pemilih": "#field-notice-en" }
+      }
+    },
+    "simpan": "#action-save",
+    "tanda_berjaya": "#save-ok",
+    "api_awam": "/api/tetapan"
   }
 }

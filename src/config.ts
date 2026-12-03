@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { masalahPandu, type PanduLaman } from './laman/pandu-jenis.js';
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -55,6 +56,12 @@ export interface Laman {
   jenis: string;
   panggil_model: boolean;
   slot: Record<string, { panjang_maks: number }>;
+  pandu?: PanduLaman;
+}
+
+export interface PetiConfig {
+  tunggu_ms: number;
+  cuba_semula_saat: number;
 }
 
 export function readJson(file: string, root = REPO_ROOT): unknown {
@@ -147,7 +154,24 @@ export function checkLaman(v: unknown, file: string): Laman {
   for (const [name, slot] of Object.entries(l.slot as Record<string, unknown>)) {
     need(isObject(slot) && Number.isInteger(slot.panjang_maks) && (slot.panjang_maks as number) > 0, file, `slot ${name} needs panjang_maks`);
   }
+  if (l.pandu !== undefined) {
+    const masalah = masalahPandu(l.pandu);
+    need(masalah.length === 0, file, masalah.join('; '));
+    for (const slot of Object.keys((l.pandu as PanduLaman).medan)) need(slot in (l.slot as object), file, `pandu.medan.${slot} is not a slot`);
+  }
   return v as Laman;
+}
+
+export function checkPeti(v: unknown, file = 'peti.json'): PetiConfig {
+  need(isObject(v), file, 'must be an object');
+  const p = v as Record<string, unknown>;
+  need(Number.isInteger(p.tunggu_ms) && (p.tunggu_ms as number) >= 1000, file, 'tunggu_ms must be a whole number of milliseconds, at least 1000');
+  need(Number.isInteger(p.cuba_semula_saat) && (p.cuba_semula_saat as number) > 0, file, 'cuba_semula_saat must be a positive whole number');
+  return v as PetiConfig;
+}
+
+export function loadPeti(root = REPO_ROOT): PetiConfig {
+  return checkPeti(readJson('peti.json', root));
 }
 
 export function loadRantaian(root = REPO_ROOT): Rantaian {
