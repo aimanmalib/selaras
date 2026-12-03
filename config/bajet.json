@@ -9,5 +9,20 @@
     "bayaran": 5,
     "hari_berguling": 30
   },
-  "dasar_dompet": "av-dahulu"
+  "dasar_dompet": "av-dahulu",
+  "dompet_b": {
+    "akaun": "selaras",
+    "akaun_sandbox": "sandbox",
+    "had_harian": 0.1,
+    "token": "USDT",
+    "token_sandbox": "USDC"
+  },
+  "agent_vault": {
+    "proksi": "https://proxy.agentvault.io",
+    "laluan_bayar": "/v1/wallet/pay",
+    "had_masa_saat": 25
+  },
+  "lejar": {
+    "folder": "state/lejar"
+  }
 }

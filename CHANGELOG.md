@@ -16,3 +16,6 @@ All notable changes to Selaras are listed here. Dates are UTC.
 - 2026-12-03: chain code with no transactions sent yet: one tagged signing client, ERC-8004 registration that reads the id
   from the `Registered` event, the `/agent.json` registration file, work receipts for verified work on a real site only,
   and `npm run verify` over several public nodes (decision 0005).
+- 2026-12-03: payments: the 402 quote reader, deterministic idempotency keys, wallet A through the Agent Vault proxy,
+  wallet B through the `buy` CLI, the `av-dahulu` wallet policy with a budget guard, the append-only ledger with a
+  credential filter, and `selaras read-test --sandbox` for one test-funds read (decision 0006).

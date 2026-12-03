@@ -12,6 +12,12 @@
       "harga_maks": 0.005
     },
     {
+      "id": "monid.instagram.tikhub.api-v1-instagram-v2-fetch-user-posts",
+      "laluan": "/v1/social/instagram/tools/tikhub-api-v1-instagram-v2-fetch-user-posts",
+      "harga_maks": 0.007,
+      "peranan": "ujian-had"
+    },
+    {
       "id": "tiktok.profile",
       "laluan": "/v1/social/tiktok/profile",
       "harga_maks": 0.005

@@ -42,11 +42,17 @@ export interface Bajet {
   had_kad_agent_vault: { per_bayaran: number; mingguan: number; tiga_puluh_hari: number };
   kuota_dompet_a: { bayaran: number; hari_berguling: number };
   dasar_dompet: 'av-dahulu';
+  dompet_b: { akaun: string; akaun_sandbox: string; had_harian: number; token: Token; token_sandbox: Token };
+  agent_vault: { proksi: string; laluan_bayar: string; had_masa_saat: number };
+  lejar: { folder: string };
 }
+
+export type Token = 'USDC' | 'USDT' | 'USAT';
+const TOKENS: readonly string[] = ['USDC', 'USDT', 'USAT'];
 
 export interface Sumber {
   gerbang_buy: string;
-  sumber: { id: string; laluan: string; harga_maks: number }[];
+  sumber: { id: string; laluan: string; harga_maks: number; peranan?: 'ujian-had' }[];
   tempoh_pos_hari: number;
 }
 
@@ -132,6 +138,21 @@ export function checkBajet(v: unknown, file = 'bajet.json'): Bajet {
   const kuota = b.kuota_dompet_a;
   need(isObject(kuota) && Number.isInteger(kuota.bayaran) && Number.isInteger(kuota.hari_berguling), file, 'kuota_dompet_a needs whole numbers');
   need(b.dasar_dompet === 'av-dahulu', file, 'dasar_dompet must be av-dahulu');
+  const db = b.dompet_b;
+  need(
+    isObject(db) && typeof db.akaun === 'string' && typeof db.akaun_sandbox === 'string' && positive(db.had_harian) &&
+      TOKENS.includes(db.token as string) && TOKENS.includes(db.token_sandbox as string),
+    file,
+    'dompet_b needs akaun, akaun_sandbox, a positive had_harian and tokens USDC, USDT or USAT',
+  );
+  const av = b.agent_vault;
+  need(
+    isObject(av) && typeof av.proksi === 'string' && av.proksi.startsWith('https://') && typeof av.laluan_bayar === 'string' &&
+      av.laluan_bayar.startsWith('/') && positive(av.had_masa_saat),
+    file,
+    'agent_vault needs an https proksi, a laluan_bayar path and had_masa_saat',
+  );
+  need(isObject(b.lejar) && typeof b.lejar.folder === 'string' && b.lejar.folder !== '', file, 'lejar.folder must be a path');
   return v as Bajet;
 }
 
@@ -144,6 +165,8 @@ export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
     need(isObject(item) && typeof item.id === 'string' && positive(item.harga_maks), file, 'each source needs id and harga_maks');
     const laluan = (item as Record<string, unknown>).laluan;
     need(typeof laluan === 'string' && /^\/v1\/[a-z0-9/-]+$/.test(laluan), file, 'each source needs a gateway path laluan under /v1/');
+    const peranan = (item as Record<string, unknown>).peranan;
+    need(peranan === undefined || peranan === 'ujian-had', file, 'peranan may only be ujian-had');
   }
   need(Number.isInteger(s.tempoh_pos_hari) && (s.tempoh_pos_hari as number) > 0, file, 'tempoh_pos_hari must be a whole number of days');
   return v as Sumber;
