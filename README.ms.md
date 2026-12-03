@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen MIT">
 </p>
 
-<p align="center">Oleh Aiman Malib · <a href="README.md">English</a> · Demo hidup: <a href="https://selaras.sasateguh.com/ms">selaras.sasateguh.com/ms</a></p>
+<p align="center">Oleh Aiman Malib · <a href="README.md">English</a></p>
 
 Selaras ialah ejen yang memastikan laman web kedai kecil seiring dengan apa yang kedai itu umumkan di Instagram. Ejen membeli satu
 bacaan profil Instagram kedai melalui x402 di Celo, mencadangkan notis untuk laman, dan selepas pemilik meluluskannya, log masuk ke
@@ -107,8 +107,9 @@ Vault sendiri.
 ## Ujian
 
 `npm test` menjalankan ujian unit dengan Vitest. Hari ini ujian menyemak bahawa fail teks Inggeris dan Melayu membawa kunci dan
-tempat isi yang sama, setiap fail config berbentuk betul, dan tiada transaksi boleh dihantar sebelum tag atribusi ditetapkan.
-Keputusan berangka akan disimpan dalam `docs/TEST-RESULTS.md`.
+tempat isi yang sama, setiap fail config berbentuk betul, tiada transaksi boleh dihantar sebelum tag atribusi ditetapkan, dan
+pemandu Agent Vault menjadi buta selepas isian token pertama: ia menolak skrip halaman, bacaan nilai medan, papan klip dan pemilih
+yang menguji digit, dan hanya token peti boleh sampai ke medan kelayakan.
 
 ## Nota jujur
 

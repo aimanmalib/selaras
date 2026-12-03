@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/licence-MIT-181818" alt="MIT licence">
 </p>
 
-<p align="center">By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a> · Live demo: <a href="https://selaras.sasateguh.com">selaras.sasateguh.com</a></p>
+<p align="center">By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
 
 Selaras is an agent that keeps a small shop's website in step with what the shop announces on Instagram. It buys one read of the
 shop's Instagram profile over x402 on Celo, suggests a website notice, and after the owner approves it, signs in to the website's
@@ -105,8 +105,9 @@ over 30 days. A read costs about USD 0.005, so one normal read passes and a deep
 ## Tests
 
 `npm test` runs the unit tests with Vitest. Today they check that the English and Malay text files carry the same keys and
-placeholders, that every config file has the right shape, and that no transaction can be sent before the attribution tag is set.
-Results with numbers will be kept in `docs/TEST-RESULTS.md`.
+placeholders, that every config file has the right shape, that no transaction can be sent before the attribution tag is set, and
+that the Agent Vault driver goes blind after the first token fill: it refuses page scripts, field reads, clipboard and selectors
+that test for digits, and only a vault token can reach a credential field.
 
 ## Honest notes
 
