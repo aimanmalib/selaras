@@ -21,10 +21,13 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test",
     "start": "node dist/cli.js",
-    "verify": "tsc -p tsconfig.build.json && node dist/cli.js verify"
+    "verify": "tsc -p tsconfig.build.json && node dist/cli.js verify",
+    "e2e": "npm run build && playwright test",
+    "serve": "node dist/cli.js serve"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^22.20.7",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
@@ -35,6 +38,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
     "@celo/attribution-tags": "^0.7.0",
+    "eta": "^4.6.1",
+    "fastify": "^5.12.8",
     "viem": "^2.58.8"
   }
 }

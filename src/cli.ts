@@ -12,6 +12,8 @@ import { ambilSebenar, avDariEnv, jalanBuy } from './bayar/hos.js';
 import { baca, rahsiaEnv, tambah } from './lejar/lejar.js';
 import { bacaPos } from './sumber/instagram.js';
 import { loadSaluran } from './ejen/saluran-config.js';
+import { loadTetapanAwal, loadWeb } from './web/web-config.js';
+import { akaunContoh, hidangkan } from './web/arahan.js';
 
 export function version(root = REPO_ROOT): string {
   const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string };
@@ -27,6 +29,8 @@ export function checkConfig(root = REPO_ROOT): string[] {
   loadJadual(root);
   loadLaman('contoh', root);
   loadPeti(root);
+  loadWeb(root);
+  loadTetapanAwal(root);
   loadKad(root);
   loadSaluran(root);
   return [
@@ -102,7 +106,9 @@ export async function main(argv: string[]): Promise<number> {
     return 0;
   }
   if (cmd === 'read-test') return bacaanUji(argv.slice(1));
-  console.log('usage: selaras <version|config|verify|agent-json|read-test --sandbox --user-id <id>|--username <name>|--smoke>');
+  if (cmd === 'serve') return hidangkan();
+  if (cmd === 'contoh-akaun') return akaunContoh(argv.slice(1));
+  console.log('usage: selaras <version|config|verify|agent-json|serve|contoh-akaun --email <e> --out <file>|read-test --sandbox --user-id <id>|--username <name>|--smoke>');
   return cmd === 'help' || cmd === '--help' ? 0 : 2;
 }
 

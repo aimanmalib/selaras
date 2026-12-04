@@ -1,0 +1,47 @@
+/* Warung Contoh: a plain small-shop site and its admin. Deliberately not Selaras's look: it stands for any shop's CMS. */
+@font-face { font-family: "Figtree"; src: url("/fon/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  --k-bg: #fffcf6; --k-ink: #181818; --k-muted: #5b5a55; --k-line: #e3e1db; --k-band: #181818; --k-band-ink: #fffcf6;
+  --k-notice: #eef3ea; --k-notice-ink: #1f5527; --k-notice-line: #2f7d3a; --k-ok: #1f5527; --k-err: #b42318; --k-err-bg: #fdecea;
+  --k-field: #ffffff; --k-focus: #2f7d3a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.55 "Figtree", system-ui, sans-serif; background: var(--k-bg); color: var(--k-ink); }
+h1, h2, p, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+.mono { font-family: ui-monospace, "Geist Mono", monospace; font-variant-numeric: tabular-nums; }
+.jalur-demo { background: var(--k-band); color: var(--k-band-ink); font-size: 14px; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; }
+.kedai { max-width: 640px; margin: 0 auto; padding: 32px 20px 56px; }
+.k-kepala { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.tag { display: inline-block; font: 500 11px ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; }
+h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.05; letter-spacing: -.02em; margin-top: 10px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+.sub { color: var(--k-muted); margin-top: 4px; }
+.k-lang { font-size: 14px; border: 1px solid var(--k-line); border-radius: 999px; padding: 6px 12px; text-decoration: none; white-space: nowrap; }
+.notice { margin: 24px 0 0; padding: 14px 16px; background: var(--k-notice); color: var(--k-notice-ink); border: 2px solid var(--k-notice-line); border-radius: 8px; font-weight: 650; overflow-wrap: anywhere; }
+.row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--k-line); overflow-wrap: anywhere; }
+.kosong, .dikemas, .bantu { color: var(--k-muted); font-size: 14px; }
+.dikemas { margin-top: 24px; }
+.k-admin { margin-top: 8px; font-size: 14px; }
+form { display: grid; gap: 16px; margin-top: 20px; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+input { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--k-muted); border-radius: 6px; background: var(--k-field); color: var(--k-ink); width: 100%; min-width: 0; min-height: 44px; }
+button { font: 650 16px "Figtree", system-ui, sans-serif; min-height: 44px; padding: 0 20px; border-radius: 6px; border: 2px solid var(--k-ink); background: var(--k-ink); color: var(--k-bg); cursor: pointer; }
+button.pautan { background: none; color: var(--k-ink); border-color: var(--k-line); font-size: 14px; min-height: 36px; padding: 0 12px; }
+.masuk form { max-width: 380px; }
+.ralat { margin-top: 16px; padding: 12px 14px; border-radius: 6px; background: var(--k-err-bg); color: var(--k-err); font-weight: 600; }
+.ok { margin-top: 16px; padding: 12px 14px; border-radius: 6px; background: var(--k-notice); color: var(--k-ok); font-weight: 600; }
+.k-alat { display: flex; gap: 8px; align-items: center; }
+.k-alat form { margin: 0; }
+.tabs { display: flex; gap: 4px; margin-top: 24px; border-bottom: 1px solid var(--k-line); overflow-x: auto; }
+.tabs button { background: none; color: var(--k-muted); border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 0 14px; font-size: 15px; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--k-ink); border-bottom-color: var(--k-ink); }
+fieldset { border: 1px solid var(--k-line); border-radius: 8px; padding: 16px; margin: 0 0 16px; display: grid; gap: 12px; min-width: 0; }
+legend { font-weight: 700; padding: 0 6px; }
+.cuti { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--k-line); }
+.info { display: grid; gap: 12px; padding: 8px 0; }
+.info dt { color: var(--k-muted); font-size: 14px; }
+.simpan { position: sticky; bottom: 0; padding: 12px 0; background: var(--k-bg); border-top: 1px solid var(--k-line); }
+@media (max-width: 560px) { .cuti { grid-template-columns: minmax(0, 1fr); } }

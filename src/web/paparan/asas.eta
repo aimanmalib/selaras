@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="<%= it.lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= it.judul %></title>
+<meta name="description" content="<%= it.huraian %>">
+<meta property="og:title" content="<%= it.judul %>">
+<meta property="og:description" content="<%= it.huraian %>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="<%= it.asal %><%= it.laluan %>">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="<%= it.asal %><%= it.laluan %>">
+<link rel="alternate" hreflang="en" href="<%= it.asal %>/">
+<link rel="alternate" hreflang="ms" href="<%= it.asal %>/ms">
+<link rel="icon" href="<%= it.aset('/logo.svg') %>" type="image/svg+xml">
+<link rel="preload" href="<%= it.aset('/fon/figtree.woff2') %>" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<%= it.aset('/app.css') %>">
+</head>
+<body>
+<a class="langkau" href="#isi"><%= it.t('a11y.skip') %></a>
+<div class="wrap">
+  <header class="hdr">
+    <a class="mark" href="<%= it.lang === 'en' ? '/' : '/ms' %>"><img src="<%= it.aset('/logo.svg') %>" alt="" width="32" height="32">Selaras</a>
+    <nav class="nav" aria-label="<%= it.t('nav.label') %>">
+      <a href="/contoh<%= it.lang === 'en' ? '' : '?lang=ms' %>" class="opt"><%= it.t('nav.demo_shop') %></a>
+      <a class="lang" href="<%= it.lang === 'en' ? '/ms' : '/' %>" hreflang="<%= it.lang === 'en' ? 'ms' : 'en' %>" lang="<%= it.lang === 'en' ? 'ms' : 'en' %>"><%= it.t('lang.switch') %></a>
+    </nav>
+  </header>
+</div>
+<main id="isi">
+<%~ it.body %>
+</main>
+<script src="<%= it.aset('/app.js') %>" defer></script>
+</body>
+</html>

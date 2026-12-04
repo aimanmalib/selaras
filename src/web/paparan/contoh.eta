@@ -1,0 +1,25 @@
+<% layout('./kedai', { ...it, judul: it.kedai.nama + ' · ' + it.t('contoh.demo_label'), tanpaIndeks: false }) %>
+<main class="kedai">
+  <header class="k-kepala">
+    <div>
+      <span class="tag"><%= it.t('contoh.demo_label') %></span>
+      <h1><%= it.kedai.nama %></h1>
+      <p class="sub"><%= it.kedai.tagline[it.lang] %></p>
+    </div>
+    <a class="k-lang" href="<%= it.tukar %>" lang="<%= it.lang === 'en' ? 'ms' : 'en' %>"><%= it.t('lang.switch') %></a>
+  </header>
+  <% if (it.kedai.notice[it.lang]) { %>
+  <p class="notice" id="notice"><%= it.kedai.notice[it.lang] %></p>
+  <% } %>
+  <section aria-labelledby="h-waktu">
+    <h2 id="h-waktu"><%= it.t('contoh.hours') %></h2>
+    <% it.kedai.waktu.forEach(function (w) { %><div class="row"><span><%= w.hari[it.lang] %></span><span class="mono"><%= w.jam %></span></div><% }) %>
+  </section>
+  <section aria-labelledby="h-cuti">
+    <h2 id="h-cuti"><%= it.t('contoh.closures') %></h2>
+    <% if (it.kedai.closures.length === 0) { %><p class="kosong"><%= it.t('contoh.no_closures') %></p><% } %>
+    <% it.kedai.closures.forEach(function (c) { %><div class="row"><span class="mono"><%= c.tarikh %></span><span><%= c.sebab[it.lang] %></span></div><% }) %>
+  </section>
+  <p class="dikemas"><% if (it.kedai.dikemas) { %><%= it.t('contoh.updated') %> <time class="mono" datetime="<%= it.kedai.dikemas %>"><%= it.kedai.dikemas.slice(0, 16).replace('T', ' ') %> UTC</time><% } %></p>
+  <p class="k-admin"><a href="/contoh/admin<%= it.lang === 'en' ? '' : '?lang=ms' %>"><%= it.t('contoh.admin_link') %></a></p>
+</main>

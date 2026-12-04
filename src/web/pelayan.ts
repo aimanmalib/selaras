@@ -1,0 +1,128 @@
+// The web app: dashboard at "/" (English) and "/ms" (Malay), and the demo shop "Warung Contoh" under /contoh (PRD 5.2, 5.6).
+import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
+import { Eta } from 'eta';
+import path from 'node:path';
+import { REPO_ROOT, loadBajet, type Bajet } from '../config.js';
+import { loadMessages, type Lang, type Messages } from '../i18n.js';
+import { muatAset, urlAset, type Aset } from './aset.js';
+import { daftarContoh } from './contoh.js';
+import { StorContoh } from './contoh-stor.js';
+import { HadKadar } from './had.js';
+import { ipPelawat, senaraiBlok, type Pengenal } from './ip.js';
+import { loadTetapanAwal, loadWeb, type WebConfig } from './web-config.js';
+
+export interface Konteks {
+  web: WebConfig;
+  bajet: Bajet;
+  mesej: Record<Lang, Messages>;
+  eta: Eta;
+  aset: Map<string, Aset>;
+  stor: StorContoh;
+  hadMasuk: HadKadar;
+  pengenal: Pengenal;
+}
+
+export interface PilihanApp {
+  root?: string;
+  /** Folder for state/ (default: <root>/<web.contoh.folder>). */
+  folderContoh?: string;
+  jam?: () => number;
+}
+
+const CSP = [
+  "default-src 'self'",
+  "img-src 'self' data:",
+  "style-src 'self'",
+  "script-src 'self'",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'none'",
+].join('; ');
+
+export function ipDari(k: Konteks, req: FastifyRequest): string {
+  const h = req.headers;
+  const satu = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v.join(',') : v);
+  return ipPelawat(k.pengenal, req.socket.remoteAddress ?? '', satu(h['x-forwarded-for']), satu(h['cf-connecting-ip']));
+}
+
+/** Renders a template with the shared helpers every page needs. */
+export function paparkan(k: Konteks, reply: FastifyReply, nama: string, lang: Lang, data: Record<string, unknown>): FastifyReply {
+  const m = k.mesej[lang];
+  const t = (kunci: string): string => {
+    const v = m[kunci];
+    if (v === undefined) throw new Error(`unknown text key: ${kunci}`);
+    return v;
+  };
+  const html = k.eta.render(`./${nama}`, { ...data, lang, t, aset: (f: string) => urlAset(k.aset, f), asal: k.web.asal_awam });
+  return reply.type('text/html; charset=utf-8').header('cache-control', 'no-store, no-transform').send(html);
+}
+
+export function bacaKuki(req: FastifyRequest, nama: string): string | undefined {
+  const raw = req.headers.cookie;
+  if (!raw) return undefined;
+  for (const bahagian of raw.split(';')) {
+    const i = bahagian.indexOf('=');
+    if (i > 0 && bahagian.slice(0, i).trim() === nama) return decodeURIComponent(bahagian.slice(i + 1).trim());
+  }
+  return undefined;
+}
+
+function robots(web: WebConfig): string {
+  const baris = ['User-agent: *', ...web.larang_robot.map((p) => `Disallow: ${p}`), ''];
+  for (const bot of web.bot_pratonton) baris.push(`User-agent: ${bot}`, 'Allow: /', '');
+  return baris.join('\n');
+}
+
+export function binaKonteks(p: PilihanApp = {}): Konteks {
+  const root = p.root ?? REPO_ROOT;
+  const web = loadWeb(root);
+  const jam = p.jam ?? Date.now;
+  const folder = p.folderContoh ?? path.join(root, web.contoh.folder);
+  return {
+    web,
+    bajet: loadBajet(root),
+    mesej: { en: loadMessages('en', root), ms: loadMessages('ms', root) },
+    eta: new Eta({ views: path.join(root, 'src', 'web', 'paparan'), autoEscape: true, cache: true }),
+    aset: muatAset(path.join(root, 'public')),
+    stor: new StorContoh(folder, loadTetapanAwal(root), web.contoh.sesi_jam * 3_600_000, jam),
+    hadMasuk: new HadKadar(web.contoh.had_log_masuk.cubaan, web.contoh.had_log_masuk.minit * 60_000, jam),
+    pengenal: { dipercayai: senaraiBlok(web.proksi_dipercayai), cloudflare: senaraiBlok(web.cloudflare_ip) },
+  };
+}
+
+export function binaApp(k: Konteks): FastifyInstance {
+  const app = Fastify({ logger: false, bodyLimit: 16_384, trustProxy: false });
+
+  app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string' }, (_req, body, done) => {
+    done(null, Object.fromEntries(new URLSearchParams(body as string)));
+  });
+
+  app.addHook('onSend', async (_req, reply, payload) => {
+    reply.header('content-security-policy', CSP);
+    reply.header('x-content-type-options', 'nosniff');
+    reply.header('referrer-policy', 'strict-origin-when-cross-origin');
+    return payload;
+  });
+
+  const utama = (lang: Lang) => async (_req: FastifyRequest, reply: FastifyReply) =>
+    paparkan(k, reply, 'utama', lang, { bajet: k.bajet, kedai: k.stor.tetapan(), laluan: lang === 'en' ? '/' : '/ms' });
+  app.get('/', utama('en'));
+  app.get('/ms', utama('ms'));
+
+  app.get('/robots.txt', async (_req, reply) => reply.type('text/plain; charset=utf-8').send(robots(k.web)));
+  app.get('/healthz', async () => ({ ok: true }));
+
+  app.get('/*', async (req, reply) => {
+    const laluan = (req.params as { '*': string })['*'];
+    const a = k.aset.get('/' + laluan);
+    if (!a) return reply.code(404).type('text/plain; charset=utf-8').send('Not found');
+    const versi = (req.query as Record<string, string>).v;
+    reply.header('cache-control', versi === a.versi ? 'public, max-age=31536000, immutable' : 'no-cache');
+    return reply.type(a.jenis).send(a.isi);
+  });
+
+  daftarContoh(app, k);
+  return app;
+}

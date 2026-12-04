@@ -1,0 +1,67 @@
+<% layout('./asas', { ...it, judul: it.t('home.title'), huraian: it.t('home.description') }) %>
+<% const h = it.bajet.had_kad_agent_vault %>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1><%= it.t('home.h1_a') %><br>
+        <span class="swap" data-swap><span class="on"><%= it.t('home.h1_swap_1') %></span><span><%= it.t('home.h1_swap_2') %></span><span><%= it.t('home.h1_swap_3') %></span></span><br>
+        <%= it.t('home.h1_b') %></h1>
+      <p class="lede"><%= it.t('home.lede') %></p>
+      <div class="acts">
+        <a class="btn utama" href="/contoh<%= it.lang === 'en' ? '' : '?lang=ms' %>"><%= it.t('home.cta_demo') %></a>
+        <a class="btn kedua" href="#lejar"><%= it.t('home.cta_ledger') %></a>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="kanvas-lejar" aria-hidden="true"></canvas>
+      <figure class="phone" aria-label="<%= it.t('home.phone_label') %>"><div class="screen"><div class="notch"></div>
+        <div class="shop">
+          <span class="tag"><%= it.t('contoh.demo_label') %></span>
+          <p class="nama"><%= it.kedai.nama %></p>
+          <p class="sub"><%= it.kedai.tagline[it.lang] %></p>
+          <% if (it.kedai.notice[it.lang]) { %><p class="notice" data-notis><%= it.kedai.notice[it.lang] %></p><% } else { %><p class="notice kosong" data-notis><%= it.t('contoh.no_notice') %></p><% } %>
+          <% it.kedai.waktu.forEach(function (w) { %><div class="row"><span><%= w.hari[it.lang] %></span><span class="mono"><%= w.jam %></span></div><% }) %>
+        </div>
+      </div></figure>
+    </div>
+  </section>
+
+  <section class="had" aria-label="<%= it.t('home.limits_label') %>">
+    <p class="vault-line"><%= it.t('home.vault_line') %></p>
+    <dl class="had-baris">
+      <div><dt><%= it.t('home.limit_payment') %></dt><dd class="mono"><%= h.per_bayaran %> USD₮</dd></div>
+      <div><dt><%= it.t('home.limit_week') %></dt><dd class="mono"><%= h.mingguan %> USD₮</dd></div>
+      <div><dt><%= it.t('home.limit_30d') %></dt><dd class="mono"><%= h.tiga_puluh_hari %> USD₮</dd></div>
+    </dl>
+  </section>
+
+  <section class="ledger" id="lejar">
+    <h2><%= it.t('home.ledger_h2') %></h2>
+    <p class="note"><%= it.t('home.ledger_note') %></p>
+    <div class="jadual">
+    <table>
+      <thead><tr><th><%= it.t('home.col_step') %></th><th><%= it.t('home.col_rule') %></th><th class="n">USD₮</th><th><span class="sr"><%= it.t('home.col_result') %></span></th></tr></thead>
+      <tbody>
+        <tr><td><%= it.t('home.row_read') %></td><td class="mono">x402 · Celo</td><td class="n mono">0.005</td><td><span class="stamp ok"><%= it.t('status.paid') %></span></td></tr>
+        <tr><td><%= it.t('home.row_deep') %></td><td class="mono">≤ <%= h.per_bayaran %></td><td class="n mono">0.007</td><td><span class="stamp no"><%= it.t('status.limit') %></span></td></tr>
+        <tr><td><%= it.t('home.row_approve') %></td><td class="mono"><%= it.t('home.rule_link') %></td><td class="n mono">0</td><td><span class="stamp ok"><%= it.t('status.approved') %></span></td></tr>
+        <tr><td><%= it.t('home.row_save') %></td><td class="mono"><%= it.t('home.rule_token') %></td><td class="n mono">0</td><td><span class="stamp ok"><%= it.t('status.saved') %></span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="vault">
+    <h2><%= it.t('home.vault_h2') %></h2>
+    <ol class="steps">
+      <li><b><%= it.t('home.step1_h') %></b><p><%= it.t('home.step1_p') %></p></li>
+      <li><b><%= it.t('home.step2_h') %></b><p><%= it.t('home.step2_p') %></p></li>
+      <li><b><%= it.t('home.step3_h') %></b><p><%= it.t('home.step3_p') %></p></li>
+    </ol>
+  </section>
+
+  <footer class="kaki">
+    <span><%= it.t('home.footer_event') %></span>
+    <a href="https://github.com/aimanmalib/selaras"><%= it.t('home.footer_source') %></a>
+  </footer>
+</div>

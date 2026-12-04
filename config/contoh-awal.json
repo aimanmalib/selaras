@@ -1,0 +1,11 @@
+{
+  "nama": "Warung Contoh",
+  "tagline": { "en": "Rice, grills and coffee", "ms": "Nasi, bakar dan kopi" },
+  "waktu": [
+    { "hari": { "en": "Mon–Thu", "ms": "Isn–Kha" }, "jam": "8:00–22:00" },
+    { "hari": { "en": "Fri", "ms": "Jum" }, "jam": "8:00–22:00" },
+    { "hari": { "en": "Sat–Sun", "ms": "Sab–Ahd" }, "jam": "8:00–23:00" }
+  ],
+  "notice": { "en": "", "ms": "" },
+  "closures": []
+}

@@ -1,0 +1,44 @@
+<% layout('./kedai', { ...it, judul: it.t('contoh.admin.title'), tanpaIndeks: true }) %>
+<main class="kedai admin" id="selaras-admin">
+  <header class="k-kepala">
+    <h1><%= it.t('contoh.admin.title') %></h1>
+    <div class="k-alat">
+      <a class="k-lang" href="<%= it.tukar %>" lang="<%= it.lang === 'en' ? 'ms' : 'en' %>"><%= it.t('lang.switch') %></a>
+      <form method="post" action="<%= it.keluar %>"><button class="pautan" type="submit"><%= it.t('contoh.admin.logout') %></button></form>
+    </div>
+  </header>
+  <% if (it.disimpan) { %><p class="ok" id="save-ok" role="status"><%= it.t('contoh.admin.saved') %></p><% } %>
+  <% if (it.ralat) { %><p class="ralat" role="alert"><%= it.t(it.ralat) %></p><% } %>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-shop" aria-controls="panel-shop" aria-selected="<%= it.ralat ? 'false' : 'true' %>"><%= it.t('contoh.admin.tab_shop') %></button>
+    <button type="button" role="tab" id="tab-hours" aria-controls="panel-hours" aria-selected="<%= it.ralat ? 'true' : 'false' %>"><%= it.t('contoh.admin.tab_hours') %></button>
+  </div>
+  <form method="post" action="<%= it.tindakan %>">
+    <section role="tabpanel" id="panel-shop" aria-labelledby="tab-shop">
+      <dl class="info">
+        <div><dt><%= it.t('contoh.admin.shop_name') %></dt><dd><%= it.kedai.nama %></dd></div>
+        <div><dt><%= it.t('contoh.admin.tagline') %></dt><dd><%= it.kedai.tagline[it.lang] %></dd></div>
+      </dl>
+    </section>
+    <section role="tabpanel" id="panel-hours" aria-labelledby="tab-hours">
+      <fieldset>
+        <legend><%= it.t('contoh.admin.notice') %></legend>
+        <label><span><%= it.t('contoh.admin.notice_ms') %></span><input id="field-notice-ms" name="notice_ms" maxlength="<%= it.panjang %>" value="<%= it.borang.notice.ms %>"></label>
+        <label><span><%= it.t('contoh.admin.notice_en') %></span><input id="field-notice-en" name="notice_en" maxlength="<%= it.panjang %>" value="<%= it.borang.notice.en %>"></label>
+        <p class="bantu"><%= it.t('contoh.admin.notice_help') %></p>
+      </fieldset>
+      <fieldset>
+        <legend><%= it.t('contoh.admin.closures') %></legend>
+        <% it.baris.forEach(function (c, i) { %>
+        <div class="cuti" id="closure-<%= i %>">
+          <label><span><%= it.t('contoh.admin.closure_date') %></span><input type="date" name="closure_<%= i %>_date" value="<%= c.tarikh %>"></label>
+          <label><span><%= it.t('contoh.admin.closure_ms') %></span><input name="closure_<%= i %>_ms" maxlength="<%= it.panjang %>" value="<%= c.sebab.ms %>"></label>
+          <label><span><%= it.t('contoh.admin.closure_en') %></span><input name="closure_<%= i %>_en" maxlength="<%= it.panjang %>" value="<%= c.sebab.en %>"></label>
+        </div>
+        <% }) %>
+        <p class="bantu"><%= it.t('contoh.admin.closures_help') %></p>
+      </fieldset>
+    </section>
+    <div class="simpan"><button type="submit" id="action-save"><%= it.t('contoh.admin.save') %></button></div>
+  </form>
+</main>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="<%= it.lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= it.judul %></title>
+<meta name="description" content="<%= it.t('contoh.description') %>">
+<% if (it.tanpaIndeks) { %><meta name="robots" content="noindex"><% } %>
+<link rel="icon" href="<%= it.aset('/logo.svg') %>" type="image/svg+xml">
+<link rel="stylesheet" href="<%= it.aset('/kedai.css') %>">
+</head>
+<body>
+<div class="jalur-demo"><span><%= it.t('contoh.demo_banner') %></span> <a href="<%= it.lang === 'en' ? '/' : '/ms' %>"><%= it.t('contoh.back_to_selaras') %></a></div>
+<%~ it.body %>
+<script src="<%= it.aset('/kedai.js') %>" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<% layout('./kedai', { ...it, judul: it.t('contoh.login.title'), tanpaIndeks: true }) %>
+<main class="kedai masuk">
+  <h1><%= it.t('contoh.login.title') %></h1>
+  <p class="sub"><%= it.t('contoh.login.hint') %></p>
+  <% if (it.ralat) { %><p class="ralat" role="alert"><%= it.t(it.ralat) %></p><% } %>
+  <form method="post" action="<%= it.tindakan %>">
+    <label><span><%= it.t('contoh.login.email') %></span><input name="email" type="email" autocomplete="username" required maxlength="140"></label>
+    <label><span><%= it.t('contoh.login.secret_label') %></span><input name="password" type="password" autocomplete="current-password" required maxlength="140"></label>
+    <button type="submit"><%= it.t('contoh.login.submit') %></button>
+  </form>
+</main>
