@@ -1,0 +1,32 @@
+# selaras.sasateguh.com → container `selaras`:3000 on the shared `coolify` network.
+# Copied into coolify-proxy by deploy/deploy.sh only after the name resolves (one unresolved name on a
+# letsencrypt HTTP-01 router fails the certificate). HTML is sent no-transform by the app, so `compress`
+# only touches CSS, JS and JSON.
+http:
+  routers:
+    selaras:
+      entryPoints: [https]
+      service: selaras-svc
+      rule: Host(`selaras.sasateguh.com`)
+      middlewares: [selaras-compress]
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+    selaras-http:
+      entryPoints: [http]
+      service: selaras-svc
+      rule: Host(`selaras.sasateguh.com`)
+      middlewares: [selaras-https]
+      priority: 100
+  middlewares:
+    selaras-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    selaras-compress:
+      compress: {}
+  services:
+    selaras-svc:
+      loadBalancer:
+        servers:
+          - url: http://selaras:3000

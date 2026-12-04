@@ -1,0 +1,27 @@
+# Build context for deploy/Dockerfile: source and config only, never host state or secrets.
+.git
+.github
+node_modules
+dist
+dalaman
+state
+docs
+test
+test-results
+playwright-report
+coverage
+brand
+deck
+video
+demo
+*.env
+.env
+.env.*
+*.key
+*.pem
+*.log
+CLAUDE*.md
+NEXT.md
+PELAN-*.md
+PASTE-*.md
+deploy/*_TAG

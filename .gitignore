@@ -25,3 +25,6 @@ test-results/
 .cache/
 *.log
 .DS_Store
+
+# Deploy tag files (written by deploy/deploy.sh, read by the host rollback job)
+/deploy/*_TAG
