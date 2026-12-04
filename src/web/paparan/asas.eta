@@ -9,7 +9,12 @@
 <meta property="og:description" content="<%= it.huraian %>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<%= it.asal %><%= it.laluan %>">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="<%= it.asal %><%= it.aset('/og.png') %>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<%= it.t('home.og_alt') %>">
+<meta property="og:locale" content="<%= it.lang === 'ms' ? 'ms_MY' : 'en_US' %>">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="<%= it.asal %><%= it.laluan %>">
 <link rel="alternate" hreflang="en" href="<%= it.asal %>/">
 <link rel="alternate" hreflang="ms" href="<%= it.asal %>/ms">

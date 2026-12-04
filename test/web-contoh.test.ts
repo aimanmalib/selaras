@@ -91,6 +91,21 @@ describe('dashboard', () => {
     expect((await app.inject('/tiada.css')).statusCode).toBe(404);
   });
 
+  it('gives link previews an absolute, served 1200 x 630 image with alt text in the page language', async () => {
+    for (const [laluan, lang] of [['/', 'en'], ['/ms', 'ms']] as const) {
+      const html = (await app.inject(laluan)).body;
+      const src = /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1] ?? '';
+      expect(src.startsWith(`${k.web.asal_awam}/og.png?v=`)).toBe(true);
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+      expect(html).toContain(`<meta property="og:image:alt" content="${loadMessages(lang)['home.og_alt']}">`);
+      const img = await app.inject(src.slice(k.web.asal_awam.length));
+      expect(img.statusCode).toBe(200);
+      expect(img.headers['content-type']).toBe('image/png');
+      const png = img.rawPayload;
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    }
+  });
+
   it('robots.txt keeps /lulus/ and the admin out and lets preview bots in', async () => {
     const r = await app.inject('/robots.txt');
     expect(r.body).toContain('Disallow: /lulus/');
