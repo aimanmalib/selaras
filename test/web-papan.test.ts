@@ -6,8 +6,9 @@ import type { FastifyInstance } from 'fastify';
 import { binaApp, binaKonteks, type Konteks } from '../src/web/pelayan.js';
 import { baris as barisLejar, tambah } from '../src/lejar/lejar.js';
 import { ciptaKelulusan } from '../src/ejen/kelulusan.js';
-import { awam, bacaTapisan, loadBukti, pautanHash, ringkasan, statusBukti, tapisLejar, urlBukti } from '../src/web/papan-data.js';
+import { awam, bacaTapisan, kunciKod, loadBukti, pautanHash, ringkasan, statusBukti, tapisLejar, urlBukti } from '../src/web/papan-data.js';
 import { loadWeb } from '../src/web/web-config.js';
+import { loadKad } from '../src/config.js';
 
 const HASH = `0x${'ab'.repeat(32)}`;
 const KINI = Date.parse('2026-12-04T05:00:00Z');
@@ -96,6 +97,58 @@ describe('dashboard pages', () => {
   });
 });
 
+describe('ledger page: mainnet first (JB1)', () => {
+  it('hides testnet lines by default and shows a designed empty state', async () => {
+    tulis('ralat', { kod: 'upstream_exhausted', sandbox: true, rangkaian: 'celo-sepolia' });
+    tulis('ralat', { kod: 'http_503', sandbox: true, rangkaian: 'celo-sepolia' });
+    for (const [url, bukti] of [['/lejar', '/bukti'], ['/ms/lejar', '/ms/bukti']] as const) {
+      const r = await app.inject(url);
+      expect(r.statusCode).toBe(200);
+      expect(r.body).toContain('class="papan-nota kosong"');
+      expect(r.body).toContain(`href="${bukti}"`);
+      expect(r.body).toContain('?rangkaian=testnet');
+      expect(r.body).not.toContain('class="j-ralat"');
+      expect(r.body).not.toMatch(/upstream_exhausted|http_503/);
+    }
+  });
+
+  it('shows testnet lines behind the filter with readable sentences, never raw codes', async () => {
+    tulis('ralat', { kod: 'upstream_exhausted', sandbox: true, rangkaian: 'celo-sepolia' });
+    tulis('ralat', { kod: 'http_503', sandbox: true, rangkaian: 'celo-sepolia' });
+    tulis('ralat', { kod: 'sesuatu_baharu', sandbox: true, rangkaian: 'celo-sepolia' });
+    const r = await app.inject('/lejar?rangkaian=testnet');
+    expect(r.body.match(/class="j-ralat"/g)).toHaveLength(3);
+    expect(r.body).not.toMatch(/upstream_exhausted|http_503|sesuatu_baharu/);
+    expect(r.body).toContain(String(k.mesej.en['kod.upstream_exhausted']).replace(/'/g, '&#39;'));
+    expect(r.body).toContain(String(k.mesej.en['kod.http']).replace(/'/g, '&#39;'));
+    expect(r.body).toContain(k.mesej.en['kod._lain']);
+  });
+
+  it('keeps mainnet lines in the default view', async () => {
+    tulis('ralat', { kod: 'x', sandbox: true });
+    tulis('bayar', { jumlah: '0.005', hash: HASH, rangkaian: 'celo' });
+    const r = await app.inject('/lejar');
+    expect(r.body).toContain('class="j-bayar"');
+    expect(r.body).not.toContain('class="j-ralat"');
+    expect((await app.inject('/lejar?rangkaian=semua')).body).toContain('class="j-ralat"');
+  });
+});
+
+describe('agent card image and favicon (JB1)', () => {
+  it('serves the image the agent card names as a PNG, and /favicon.ico', async () => {
+    const imej = new URL(loadKad().imej);
+    const r = await app.inject(imej.pathname);
+    expect(r.statusCode).toBe(200);
+    expect(r.headers['content-type']).toBe('image/png');
+    expect(r.rawPayload.subarray(1, 4).toString()).toBe('PNG');
+    const kad = (await app.inject('/agent.json')).json() as { image?: string };
+    expect(kad.image).toBe(imej.href);
+    const f = await app.inject('/favicon.ico');
+    expect(f.statusCode).toBe(200);
+    expect(f.headers['content-type']).toBe('image/x-icon');
+  });
+});
+
 describe('approval page', () => {
   it('is not indexed, approves once with edits, then refuses the same link', async () => {
     const { token } = ciptaKelulusan(k.kelulusan, { id: 'k9', laman: 'contoh', slot: 'notice', teks: { ms: 'Tutup', en: 'Closed' }, sumber: 'pos-1' }, new Date(KINI), 72);
@@ -142,6 +195,16 @@ describe('dashboard data', () => {
   it('links hashes only to configured explorers', () => {
     expect(pautanHash(b('bayar', { hash: HASH, rangkaian: 'tiada' }), web)).toBeNull();
     expect(pautanHash(b('bayar', { hash: 'bukan' }), web)).toBeNull();
+  });
+
+  it('maps error codes to text keys, never to the raw code', () => {
+    const ada = (x: string): boolean => ['kod.upstream_exhausted', 'peti.limit_reached'].includes(x);
+    expect(kunciKod('upstream_exhausted', ada)).toBe('kod.upstream_exhausted');
+    expect(kunciKod('limit_reached', ada)).toBe('peti.limit_reached');
+    expect(kunciKod('http_502', ada)).toBe('kod.http');
+    expect(kunciKod('<b>', ada)).toBe('kod._lain');
+    expect(bacaTapisan({ rangkaian: 'testnet' }).rangkaian).toBe('testnet');
+    expect(bacaTapisan({ rangkaian: 'x' }).rangkaian).toBeUndefined();
   });
 
   it('caps and filters rows', () => {

@@ -10,6 +10,9 @@
   </dl>
   <% if (it.contoh) { %><p class="papan-nota contoh-label" role="note"><%= t('lejar.sample') %></p><% } %>
   <form class="tapis" method="get" action="<%= it.laluan %>">
+    <label><span><%= t('lejar.f_network') %></span>
+      <select name="rangkaian">
+      <% it.rangkaianSemua.forEach(function (r) { %><option value="<%= r %>"<%= f.rangkaian === r ? ' selected' : '' %>><%= t('lejar.net_' + r) %></option><% }) %></select></label>
     <label><span><%= t('lejar.f_type') %></span>
       <select name="jenis"><option value=""><%= t('lejar.f_all') %></option>
       <% it.jenisSemua.forEach(function (j) { %><option value="<%= j %>"<%= f.jenis === j ? ' selected' : '' %>><%= t('jenis.' + j) %></option><% }) %></select></label>
@@ -21,7 +24,13 @@
       <% it.hariSemua.forEach(function (h) { %><option value="<%= h %>"<%= f.hari === h ? ' selected' : '' %>><%= h %></option><% }) %></select></label>
     <button class="btn kedua" type="submit"><%= t('lejar.f_apply') %></button>
   </form>
-  <% if (it.baris.length === 0) { %>
+  <% if (it.kosongMainnet) { %>
+    <div class="papan-nota kosong">
+      <p class="kosong-h"><%= t('lejar.empty_mainnet') %></p>
+      <p><%= t('lejar.empty_mainnet_p') %></p>
+      <p class="kosong-aksi"><a class="btn kedua" href="<%= it.p %>/bukti"><%= t('lejar.empty_proof') %></a> <a href="<%= it.laluan %>?rangkaian=testnet"><%= t('lejar.show_testnet') %></a></p>
+    </div>
+  <% } else if (it.baris.length === 0) { %>
     <p class="papan-nota"><%= t('lejar.empty_filter') %> <a href="<%= it.laluan %>"><%= t('lejar.clear') %></a></p>
   <% } else { %>
   <div class="jadual">
@@ -35,7 +44,7 @@
         <td class="mono"><%= b.laman %></td>
         <td class="butir">
           <% if (b.jumlah) { %><span class="mono"><%= b.jumlah %> <%= b.token ?? '' %></span><% } %>
-          <% if (b.kod) { %><span class="mono kod"><%= b.kod %></span><% } %>
+          <% if (b.kod !== undefined && b.kod !== null && b.kod !== '') { %><span class="kod"><%= t(it.kod(b.kod)) %></span><% } %>
           <% if (b.slot) { %><span class="mono"><%= b.slot %></span><% } %>
           <% if (h) { %><a class="mono" href="<%= h %>" rel="noopener"><%= String(b.hash).slice(0, 10) %>…</a><% } %>
           <% if (typeof b.kerja === 'string' && !it.contoh) { %><a href="<%= it.p %>/kerja/<%= b.kerja %>"><%= t('lejar.open_job') %></a><% } %>

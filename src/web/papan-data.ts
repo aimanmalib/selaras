@@ -15,7 +15,12 @@ export interface LejarAwam {
   contoh: boolean;
 }
 
+/** Which network's lines the ledger page shows. Mainnet is the default view; sandbox lines sit behind "testnet". */
+export const RANGKAIAN_TAPIS = ['mainnet', 'testnet', 'semua'] as const;
+export type RangkaianTapis = (typeof RANGKAIAN_TAPIS)[number];
+
 export interface Tapisan {
+  rangkaian?: RangkaianTapis;
   jenis?: JenisBaris;
   laman?: string;
   hari?: string;
@@ -43,6 +48,7 @@ export function lejarAwam(folder: string, web: WebConfig, root = REPO_ROOT): Lej
 /** Reads ?jenis=&laman=&hari= and drops anything that is not a known value. */
 export function bacaTapisan(q: Record<string, unknown>): Tapisan {
   const t: Tapisan = {};
+  if (typeof q.rangkaian === 'string' && (RANGKAIAN_TAPIS as readonly string[]).includes(q.rangkaian)) t.rangkaian = q.rangkaian as RangkaianTapis;
   if (typeof q.jenis === 'string' && (JENIS_BARIS as readonly string[]).includes(q.jenis)) t.jenis = q.jenis as JenisBaris;
   if (typeof q.laman === 'string' && /^[a-z0-9-]{1,40}$/.test(q.laman)) t.laman = q.laman;
   if (typeof q.hari === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(q.hari)) t.hari = q.hari;
@@ -51,8 +57,24 @@ export function bacaTapisan(q: Record<string, unknown>): Tapisan {
 
 export function tapisLejar(baris: readonly Baris[], t: Tapisan, maks: number): Baris[] {
   return baris
+    .filter((b) => padanRangkaian(b, t.rangkaian))
     .filter((b) => (!t.jenis || b.jenis === t.jenis) && (!t.laman || b.laman === t.laman) && (!t.hari || b.masa.startsWith(t.hari)))
     .slice(0, maks);
+}
+
+function padanRangkaian(b: Baris, r: RangkaianTapis | undefined): boolean {
+  if (r === undefined || r === 'semua') return true;
+  return (r === 'testnet') === (b.sandbox === true);
+}
+
+/**
+ * Text key for an error code on a ledger line: a sentence a visitor can read, never the raw code.
+ * Order: kod.<code>, then the Agent Vault refusal text peti.<code>, then kod.http for any http_<n>, else kod._lain.
+ */
+export function kunciKod(kod: unknown, ada: (kunci: string) => boolean): string {
+  const k = String(kod);
+  for (const kunci of [`kod.${k}`, `peti.${k}`]) if (/^[a-z0-9_]{1,60}$/.test(k) && ada(kunci)) return kunci;
+  return /^http_\d{3}$/.test(k) ? 'kod.http' : 'kod._lain';
 }
 
 export interface Ringkasan {

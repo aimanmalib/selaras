@@ -71,6 +71,7 @@
     "peneroka": {
       "celo": "https://celoscan.io/tx/",
       "celo-sepolia": "https://celo-sepolia.blockscout.com/tx/"
-    }
+    },
+    "rangkaian_lalai": "mainnet"
   }
 }

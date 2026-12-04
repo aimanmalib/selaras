@@ -6,7 +6,7 @@ import { cariKelulusan, putuskan, RalatKelulusan, type RekodKelulusan } from '..
 import { isLang, type Lang } from '../i18n.js';
 import { kadEjen } from '../rantaian/identiti.js';
 import {
-  barisKerja, bacaTapisan, hariLejar, lejarAwam, loadBukti, pautanHash, ringkasan, statusBukti, tapisLejar, urlBukti,
+  barisKerja, bacaTapisan, hariLejar, kunciKod, lejarAwam, loadBukti, pautanHash, RANGKAIAN_TAPIS, ringkasan, statusBukti, tapisLejar, urlBukti,
 } from './papan-data.js';
 import { paparkan, type Konteks } from './pelayan.js';
 import { JENIS_BARIS } from '../lejar/lejar.js';
@@ -36,11 +36,14 @@ export function daftarPapan(app: FastifyInstance, k: Konteks): void {
 
     app.get(`${p}/lejar`, async (req, reply) => {
       const l = lejar();
-      const tapisan = bacaTapisan(req.query as Record<string, unknown>);
+      const tapisan = { rangkaian: k.web.papan.rangkaian_lalai, ...bacaTapisan(req.query as Record<string, unknown>) };
       const baris = tapisLejar(l.baris, tapisan, k.web.papan.baris_maks);
+      const lainTiada = !tapisan.jenis && !tapisan.laman && !tapisan.hari;
       return paparkan(k, reply, 'lejar', lang, {
         ...halaman(lang, '/lejar'), contoh: l.contoh, baris, tapisan, jumlah: ringkasan(l.baris),
-        jenisSemua: JENIS_BARIS, lamanSemua: [...new Set(l.baris.map((b) => b.laman))], hariSemua: hariLejar(l.baris),
+        kosongMainnet: baris.length === 0 && tapisan.rangkaian === 'mainnet' && lainTiada,
+        kod: (kod: unknown) => kunciKod(kod, (kunci) => kunci in k.mesej[lang]),
+        rangkaianSemua: RANGKAIAN_TAPIS, jenisSemua: JENIS_BARIS, lamanSemua: [...new Set(l.baris.map((b) => b.laman))], hariSemua: hariLejar(l.baris),
         hash: (b: Parameters<typeof pautanHash>[0]) => pautanHash(b, k.web), p,
       });
     });

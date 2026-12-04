@@ -273,5 +273,20 @@
   "agen.laman_salah": "Hantar {\"laman\": \"<id laman>\"} bagi laman yang disemak titik ini.",
   "agen.kuota": "Had harian dicapai: {had} jawapan setiap orang sehari, dikongsi semua ejen orang itu.",
   "agen.tidak_tersedia": "Semakan tidak tersedia sekarang. Tiada bayaran dibuat; cuba lagi nanti.",
-  "jenis.ejen-luar": "Ejen luar"
+  "jenis.ejen-luar": "Ejen luar",
+  "lejar.f_network": "Rangkaian",
+  "lejar.net_mainnet": "Celo mainnet",
+  "lejar.net_testnet": "Testnet (larian latihan)",
+  "lejar.net_semua": "Kedua-duanya",
+  "lejar.empty_mainnet": "Belum ada aktiviti mainnet",
+  "lejar.empty_mainnet_p": "Bacaan berbayar, simpanan dan penolakan di Celo mainnet akan muncul di sini sebaik berlaku. Halaman bukti menyenaraikan apa yang sudah direkod dan apa yang belum.",
+  "lejar.empty_proof": "Lihat bukti",
+  "lejar.show_testnet": "Tunjuk larian latihan testnet",
+  "kod._lain": "Langkah ini tidak selesai; tiada apa disimpan.",
+  "kod.http": "Pelayan penjual menjawab dengan ralat; bayaran tidak disahkan.",
+  "kod.upstream_exhausted": "Pembekal data di belakang penjual kehabisan kapasiti; bayaran tidak diselesaikan.",
+  "kod.jawapan_bukan_json": "Dompet menjawab dalam bentuk yang Selaras tidak dapat baca; ia berhenti di situ.",
+  "kod.write_outcome_unknown": "Dompet tidak mengesahkan bayaran; Selaras berhenti dan tidak mencuba semula.",
+  "kod.had_harian": "Had belanja hari ini sudah dicapai; bacaan menunggu esok.",
+  "kod.tiada_atribusi": "Kod atribusi acara belum ditetapkan, jadi tiada apa dihantar di mainnet."
 }

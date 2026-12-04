@@ -17,7 +17,7 @@ export interface WebConfig {
   bot_pratonton: string[];
   larang_robot: string[];
   /** Dashboard pages (PRD 5.6): row cap, sites whose captions may show (K34), sample ledger, explorers by network. */
-  papan: { baris_maks: number; kapsyen_awam: string[]; contoh_lejar: string; peneroka: Record<string, string> };
+  papan: { baris_maks: number; kapsyen_awam: string[]; contoh_lejar: string; peneroka: Record<string, string>; rangkaian_lalai: 'mainnet' | 'testnet' | 'semua' };
 }
 
 export interface Dwibahasa {
@@ -72,6 +72,7 @@ export function checkWeb(v: unknown, file = 'web.json'): WebConfig {
   }
   const p = c.papan as Record<string, unknown>;
   need(obj(p) && bulat(p.baris_maks) && senaraiTeks(p.kapsyen_awam) && typeof p.contoh_lejar === 'string', file, 'papan needs baris_maks, kapsyen_awam and contoh_lejar');
+  need(['mainnet', 'testnet', 'semua'].includes(p.rangkaian_lalai as string), file, 'papan.rangkaian_lalai must be mainnet, testnet or semua');
   need(obj(p.peneroka) && Object.values(p.peneroka).every((u) => typeof u === 'string' && u.startsWith('https://')), file, 'papan.peneroka must map networks to https links');
   return v as unknown as WebConfig;
 }

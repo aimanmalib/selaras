@@ -273,5 +273,20 @@
   "agen.laman_salah": "Send {\"laman\": \"<site id>\"} for a site this endpoint checks.",
   "agen.kuota": "Daily limit reached: {had} answers per person per day, shared by all of that person's agents.",
   "agen.tidak_tersedia": "The check is not available right now. Nothing was paid; try again later.",
-  "jenis.ejen-luar": "Outside agent"
+  "jenis.ejen-luar": "Outside agent",
+  "lejar.f_network": "Network",
+  "lejar.net_mainnet": "Celo mainnet",
+  "lejar.net_testnet": "Testnet (practice runs)",
+  "lejar.net_semua": "Both",
+  "lejar.empty_mainnet": "No mainnet activity yet",
+  "lejar.empty_mainnet_p": "Paid reads, saves and refusals on Celo mainnet will appear here as they happen. The proof page lists what is already recorded and what is still to come.",
+  "lejar.empty_proof": "See the proof",
+  "lejar.show_testnet": "Show testnet practice runs",
+  "kod._lain": "The step did not finish; nothing was saved.",
+  "kod.http": "The seller's server answered with an error; the payment was not confirmed.",
+  "kod.upstream_exhausted": "The data provider behind the seller was out of capacity; the payment was not settled.",
+  "kod.jawapan_bukan_json": "The wallet answered in a form Selaras could not read; it stopped there.",
+  "kod.write_outcome_unknown": "The wallet did not confirm the payment; Selaras stopped instead of trying again.",
+  "kod.had_harian": "Today's spending cap was reached; the read waits for tomorrow.",
+  "kod.tiada_atribusi": "No event attribution code was set, so nothing was sent on mainnet."
 }
