@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/licence-MIT-181818" alt="MIT licence">
 </p>
 
-<p align="center">By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
+<p align="center"><a href="https://selaras.sasateguh.com">Live demo</a> · By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
 
 Selaras is an agent that keeps a small shop's website in step with what the shop announces on Instagram. It buys one read of the
 shop's Instagram profile over x402 on Celo, suggests a website notice, and after the owner approves it, signs in to the website's
@@ -16,9 +16,6 @@ admin through Agent Vault to save the change. The agent never sees the password,
 Agent Vault.
 
 This is an entry for **Agents Open for Business** (Loops House × Celo), in the **Agent Vault track**.
-
-> **Status, 2 December 2026:** the project started today. This page describes what the agent does and how each track requirement
-> will be met. Every line in "Evidence at a glance" stays empty until the proof exists; nothing here is claimed before it runs.
 
 ## Evidence at a glance
 
@@ -86,8 +83,8 @@ Vault, and the agent works with tokens.
 
 ## Try it
 
-The project needs Node 22. The commands below install it and run the checks; the live run and the demo shop are added in the next
-steps of the build.
+The live demo at <https://selaras.sasateguh.com> shows the dashboard, the public ledger, the proof page and Warung Contoh, the demo
+shop the agent edits. To run the checks yourself you need Node 22:
 
 ```sh
 git clone https://github.com/aimanmalib/selaras.git
@@ -111,13 +108,14 @@ that test for digits, and only a vault token can reach a credential field.
 
 ## Honest notes
 
-- The project is at day one. No payment, identity or website change has happened yet, and this page claims none.
+- No mainnet payment, agent identity or website change has been recorded yet. Each line of "Evidence at a glance" stays "Not yet
+  recorded" until its proof exists.
 - x402 payments are sent by the facilitator, so they do not carry our attribution tag; the transactions the agent sends itself do.
 - The first user is a client of the builder's studio, not an independent customer.
 
 ## How AI was used
 
-The code and documents are written by an AI coding agent under the owner's direction. Inside the product, a model only extracts a
+The code and documents are written with Claude Code (Anthropic), an AI coding agent, under the owner's direction. Inside the product, a model only extracts a
 candidate notice; code checks it and the owner approves it. Details are in [AI_USAGE.md](AI_USAGE.md).
 
 ## Documentation

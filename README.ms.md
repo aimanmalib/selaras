@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen MIT">
 </p>
 
-<p align="center">Oleh Aiman Malib · <a href="README.md">English</a></p>
+<p align="center"><a href="https://selaras.sasateguh.com">Demo langsung</a> · Oleh Aiman Malib · <a href="README.md">English</a></p>
 
 Selaras ialah ejen yang memastikan laman web kedai kecil seiring dengan apa yang kedai itu umumkan di Instagram. Ejen membeli satu
 bacaan profil Instagram kedai melalui x402 di Celo, mencadangkan notis untuk laman, dan selepas pemilik meluluskannya, log masuk ke
@@ -16,9 +16,6 @@ admin laman melalui Agent Vault untuk menyimpan perubahan itu. Ejen tidak pernah
 peraturan yang ditetapkan dalam Agent Vault.
 
 Ini entri untuk **Agents Open for Business** (Loops House × Celo), dalam **trek Agent Vault**.
-
-> **Keadaan, 2 Disember 2026:** projek bermula hari ini. Halaman ini menerangkan apa yang ejen buat dan bagaimana setiap syarat trek
-> akan dipenuhi. Setiap baris dalam «Bukti sekilas» kekal kosong sehingga buktinya wujud; tiada apa yang didakwa sebelum ia berjalan.
 
 ## Bukti sekilas
 
@@ -87,8 +84,8 @@ pemilik menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 
 ## Cuba
 
-Projek ini memerlukan Node 22. Arahan di bawah memasang dan menjalankan semakan; larian hidup dan kedai demo ditambah dalam langkah
-binaan seterusnya.
+Demo langsung di <https://selaras.sasateguh.com> memaparkan papan pemuka, lejar awam, halaman bukti dan Warung Contoh, kedai demo
+yang ejen sunting. Untuk menjalankan semakan sendiri, anda perlukan Node 22:
 
 ```sh
 git clone https://github.com/aimanmalib/selaras.git
@@ -113,13 +110,14 @@ yang menguji digit, dan hanya token peti boleh sampai ke medan kelayakan.
 
 ## Nota jujur
 
-- Projek ini pada hari pertama. Belum ada bayaran, identiti atau perubahan laman, dan halaman ini tidak mendakwa satu pun.
+- Belum ada bayaran mainnet, identiti ejen atau perubahan laman yang direkod. Setiap baris «Bukti sekilas» kekal «Belum direkod»
+  sehingga buktinya wujud.
 - Bayaran x402 dihantar oleh fasilitator, jadi ia tidak membawa tag atribusi kami; transaksi yang ejen hantar sendiri membawanya.
 - Pengguna pertama ialah klien studio pembina, bukan pelanggan bebas.
 
 ## Cara AI dipakai
 
-Kod dan dokumen ditulis oleh ejen pengekodan AI di bawah arahan pemilik. Dalam produk, model hanya mengekstrak calon notis; kod
+Kod dan dokumen ditulis dengan Claude Code (Anthropic), ejen pengekodan AI, di bawah arahan pemilik. Dalam produk, model hanya mengekstrak calon notis; kod
 menyemaknya dan pemilik meluluskannya. Butiran dalam [AI_USAGE.md](AI_USAGE.md).
 
 ## Dokumentasi
