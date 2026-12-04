@@ -47,6 +47,7 @@ const rantaian = (kod: string | null) =>
     usdt_kontrak: '0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e',
     usdt_perpuluhan: 6,
     penerima_buy: '0x20faAca5F980E29639A0FCC6dcA6988E18ed333B',
+    laluan_kunci: '~/.config/selaras/ejen.key',
   });
 
 const KINI = new Date('2026-12-04T03:00:00Z');

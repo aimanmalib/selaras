@@ -1,6 +1,7 @@
 // Chain receipts for verified work (PRD K31 as amended by REDTEAM R9): a value-0 transaction from the agent wallet to
 // itself whose data is keccak256 of the canonical work record (the attribution tag is appended by the client).
 // Only for real, verified work on a site that is not the sample site; never for /cuba.
+// `dompet` must come from bukaPenandatangan (src/rantaian/tandatangan.ts): guarded, tagged, mainnet only with SELARAS_HIDUP=1.
 import { getAddress, keccak256, toBytes, type Hash } from 'viem';
 import type { Laman, Rantaian } from '../config.js';
 import { RantaianError } from './klien.js';

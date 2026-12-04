@@ -1,5 +1,6 @@
 // Loads the editable values in config/*.json. Code reads values; it does not hold them (PRD K19).
 import { readFileSync } from 'node:fs';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { masalahPandu, type PanduLaman } from './laman/pandu-jenis.js';
@@ -8,6 +9,17 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 
 export class ConfigError extends Error {
   override name = 'ConfigError';
+}
+
+/** Expand a leading `~/` to the home folder; other paths are resolved as given. */
+export function kembangRumah(p: string, rumah = os.homedir()): string {
+  return path.resolve(p === '~' ? rumah : p.startsWith('~/') ? path.join(rumah, p.slice(2)) : p);
+}
+
+/** True when `p` is `dir` itself or inside it (after resolving `..`). */
+export function diBawah(p: string, dir: string): boolean {
+  const rel = path.relative(path.resolve(dir), path.resolve(p));
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
@@ -24,6 +36,8 @@ export interface Rantaian {
   usdt_kontrak: string;
   usdt_perpuluhan: number;
   penerima_buy: string;
+  /** Where the agent key file lives on the host (`~/` or absolute, never inside the repo). Only src/rantaian/tandatangan.ts opens it. */
+  laluan_kunci: string;
 }
 
 /** Text and links of the ERC-8004 registration file served at /agent.json (config/ejen.json). */
@@ -117,6 +131,9 @@ export function checkRantaian(v: unknown, file = 'rantaian.json'): Rantaian {
   need(r.kod_atribusi === null || (typeof r.kod_atribusi === 'string' && r.kod_atribusi.trim() !== ''), file, 'kod_atribusi must be null or a code');
   need(r.id_ejen === null || (Number.isInteger(r.id_ejen) && (r.id_ejen as number) >= 0), file, 'id_ejen must be null or an integer');
   need(Number.isInteger(r.usdt_perpuluhan) && (r.usdt_perpuluhan as number) >= 0 && (r.usdt_perpuluhan as number) <= 36, file, 'usdt_perpuluhan must be a whole number of decimals');
+  const k = r.laluan_kunci;
+  need(typeof k === 'string' && (k.startsWith('~/') || k.startsWith('/')), file, 'laluan_kunci must start with ~/ or /');
+  need(!diBawah(kembangRumah(k as string), REPO_ROOT), file, 'laluan_kunci must be outside the repository');
   return v as Rantaian;
 }
 

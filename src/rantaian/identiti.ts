@@ -52,7 +52,7 @@ export interface PenungguResit {
   waitForTransactionReceipt(a: { hash: Hash }): Promise<{ status: 'success' | 'reverted'; logs: Log[] }>;
 }
 
-/** Register the agent. `dompet` must come from bukaDompet (tagged). Returns the tx hash and the new id. */
+/** Register the agent. `dompet` must come from bukaPenandatangan (guarded and tagged). Returns the tx hash and the new id. */
 export async function daftar(dompet: Penghantar, baca: PenungguResit, r: Rantaian, uri: string): Promise<{ hash: Hash; id: number }> {
   const hash = await dompet.writeContract({
     address: getAddress(r.registri_identiti),

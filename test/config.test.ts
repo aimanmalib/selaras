@@ -64,6 +64,7 @@ describe('config checks (shape, not owner values)', () => {
     usdt_kontrak: `0x${'3'.repeat(40)}`,
     usdt_perpuluhan: 6,
     penerima_buy: `0x${'4'.repeat(40)}`,
+    laluan_kunci: '~/.config/selaras/ejen.key',
   };
 
   it('accepts a well-formed chain file', () => {

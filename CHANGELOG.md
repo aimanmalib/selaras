@@ -21,6 +21,8 @@ All notable changes to Selaras are listed here. Dates are UTC.
   credential filter, and `selaras read-test --sandbox` for one test-funds read (decision 0006).
 - 2026-12-04: the run pipeline (steps 0–10) with owner approval links, a stop switch and crash-safe intents for
   payments and site writes, a model extractor checked by code, and roll-back (decision 0007).
+- 2026-12-04: one guarded way to open the agent key for mainnet signing: refused during a dry run, on mainnet only with
+  `SELARAS_HIDUP=1`, and never outside the temp folder under tests; the key-from-environment loader is removed (decision 0014).
 
 ### Fixed
 

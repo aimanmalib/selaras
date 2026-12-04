@@ -1,19 +1,42 @@
 // Chain client (PRD §5.8, §0.3): no transaction without the attribution tag; every transaction ends with it.
-// Runs against a fake RPC transport; nothing reaches a network.
+// Runs against a fake RPC transport; nothing reaches a network. Dry run (SELARAS_KERING) is cleared only inside the
+// blocks that need a sending client, and mainnet sending is opened by an injected env object, never process.env.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fromDataSuffix, toDataSuffix } from '@celo/attribution-tags';
 import { custom, encodeAbiParameters, encodeEventTopics, getAddress, parseTransaction, type Hex, type Log } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { REPO_ROOT, loadKad, loadRantaian, type Rantaian } from '../src/config.js';
 import { ABI_REGISTRI } from '../src/rantaian/abi.js';
 import { daftar, idDariResit, kadEjen } from '../src/rantaian/identiti.js';
-import { ENV_KUNCI, RantaianError, akaunDariEnv, bukaDompet } from '../src/rantaian/klien.js';
+import { RantaianError, bukaDompet } from '../src/rantaian/klien.js';
 import { cincangKerja, hantarResit, kanun } from '../src/rantaian/resit.js';
+import { PagarKunciError } from '../src/rantaian/tandatangan.js';
 
 const KOD = 'celo_ujian123';
 const akaun = privateKeyToAccount(generatePrivateKey());
+const HIDUP = { SELARAS_HIDUP: '1' };
+
+/** Clear the dry-run flag the test runner sets, for the tests in this block only. */
+function tanpaKering(): void {
+  beforeEach(() => {
+    vi.stubEnv('SELARAS_KERING', '');
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+}
+
+function kodPagar(f: () => unknown): string | undefined {
+  try {
+    f();
+  } catch (e) {
+    if (e instanceof PagarKunciError) return e.kod;
+    throw e;
+  }
+  return undefined;
+}
 
 function rantaian(kod: string | null): Rantaian {
   return { ...loadRantaian(), kod_atribusi: kod, dompet_ejen: akaun.address };
@@ -58,17 +81,19 @@ function dataTx(raw: Hex | undefined): Hex {
 }
 
 describe('chain client', () => {
+  tanpaKering();
+
   it('refuses to build a sending client without the attribution tag, before any RPC call', () => {
     const rpc = rpcPalsu();
     for (const kod of [null, '   ']) {
-      expect(() => bukaDompet(rantaian(kod), akaun, rpc.angkut)).toThrowError(RantaianError);
+      expect(() => bukaDompet(rantaian(kod), akaun, rpc.angkut, HIDUP)).toThrowError(RantaianError);
     }
     expect(rpc.panggilan).toEqual([]);
   });
 
   it('tags a plain value-0 transaction with our code', async () => {
     const rpc = rpcPalsu();
-    const w = bukaDompet(rantaian(KOD), akaun, rpc.angkut);
+    const w = bukaDompet(rantaian(KOD), akaun, rpc.angkut, HIDUP);
     await w.sendTransaction({ to: akaun.address, value: 0n });
     const data = dataTx(rpc.mentah[0]);
     expect(data.toLowerCase().endsWith(toDataSuffix(KOD).slice(2).toLowerCase())).toBe(true);
@@ -78,18 +103,26 @@ describe('chain client', () => {
   it('tags the ERC-8004 register call and keeps its selector', async () => {
     const rpc = rpcPalsu();
     const r = rantaian(KOD);
-    const w = bukaDompet(r, akaun, rpc.angkut);
+    const w = bukaDompet(r, akaun, rpc.angkut, HIDUP);
     await w.writeContract({ address: getAddress(r.registri_identiti), abi: ABI_REGISTRI, functionName: 'register', args: ['https://example.test/agent.json'] });
     const data = dataTx(rpc.mentah[0]);
     expect(data.slice(0, 10)).toBe('0xf2c298be');
     expect(fromDataSuffix(data)?.codes).toEqual([KOD]);
   });
 
-  it('reads the key only from the environment and rejects a missing one', () => {
-    expect(() => akaunDariEnv({})).toThrowError(/SELARAS_EJEN_KEY/);
-    expect(() => akaunDariEnv({ [ENV_KUNCI]: 'not-a-key' })).toThrowError(RantaianError);
-    const k = generatePrivateKey();
-    expect(akaunDariEnv({ [ENV_KUNCI]: k }).address).toBe(privateKeyToAccount(k).address);
+  it('refuses a mainnet sending client without SELARAS_HIDUP=1, before any RPC call', () => {
+    const rpc = rpcPalsu();
+    expect(kodPagar(() => bukaDompet(rantaian(KOD), akaun, rpc.angkut, {}))).toBe('hidup_perlu');
+    expect(kodPagar(() => bukaDompet(rantaian(KOD), akaun, rpc.angkut, { SELARAS_HIDUP: 'true' }))).toBe('hidup_perlu');
+    expect(rpc.panggilan).toEqual([]);
+  });
+
+  it('refuses while dry run is set, even with SELARAS_HIDUP=1, before any RPC call', () => {
+    const rpc = rpcPalsu();
+    expect(kodPagar(() => bukaDompet(rantaian(KOD), akaun, rpc.angkut, { ...HIDUP, SELARAS_KERING: '1' }))).toBe('kering');
+    vi.stubEnv('SELARAS_KERING', '1');
+    expect(kodPagar(() => bukaDompet(rantaian(KOD), akaun, rpc.angkut, HIDUP))).toBe('kering');
+    expect(rpc.panggilan).toEqual([]);
   });
 
   it('is the only place that builds a signing client or adds the tag', () => {
@@ -102,8 +135,13 @@ describe('chain client', () => {
       }
     };
     jalan(path.join(REPO_ROOT, 'src'));
-    const pelaku = fail.filter((p) => /createWalletClient|withAttribution|sendRawTransaction|signTransaction|privateKeyToAccount/.test(readFileSync(p, 'utf8')));
-    expect(pelaku.map((p) => path.relative(REPO_ROOT, p))).toEqual([path.join('src', 'rantaian', 'klien.ts')]);
+    const rel = (p: string) => path.relative(REPO_ROOT, p);
+    const pelaku = fail.filter((p) => /createWalletClient|withAttribution|sendRawTransaction|signTransaction/.test(readFileSync(p, 'utf8')));
+    expect(pelaku.map(rel)).toEqual([path.join('src', 'rantaian', 'klien.ts')]);
+    const akaunKunci = fail.filter((p) => /privateKeyToAccount|mnemonicToAccount|hdKeyToAccount|laluan_kunci\b|bukaDompet\(/.test(readFileSync(p, 'utf8')));
+    expect(akaunKunci.map(rel).sort()).toEqual(
+      [path.join('src', 'config.ts'), path.join('src', 'rantaian', 'klien.ts'), path.join('src', 'rantaian', 'tandatangan.ts')].sort(),
+    );
   });
 });
 
@@ -147,6 +185,8 @@ describe('ERC-8004 identity', () => {
 });
 
 describe('work receipts (K31 + R9)', () => {
+  tanpaKering();
+
   const rekod = { id: 'k1', laman: 'kedai', slot: 'notice', sah: true, nilai: { b: 1, a: 2 } };
 
   it('hashes a canonical record: key order does not change the hash', () => {
@@ -158,7 +198,7 @@ describe('work receipts (K31 + R9)', () => {
 
   it('refuses receipts for the sample site and for unverified work, before sending', async () => {
     const rpc = rpcPalsu();
-    const w = bukaDompet(rantaian(KOD), akaun, rpc.angkut);
+    const w = bukaDompet(rantaian(KOD), akaun, rpc.angkut, HIDUP);
     await expect(hantarResit(w, rantaian(KOD), { ...rekod, laman: 'contoh' }, { id: 'contoh', jenis: 'contoh' })).rejects.toThrowError(RantaianError);
     await expect(hantarResit(w, rantaian(KOD), { ...rekod, sah: false }, { id: 'kedai', jenis: 'payload3-global' })).rejects.toThrowError(/verified/);
     await expect(hantarResit(w, rantaian(KOD), rekod, { id: 'lain', jenis: 'payload3-global' })).rejects.toThrowError(RantaianError);
@@ -168,7 +208,7 @@ describe('work receipts (K31 + R9)', () => {
   it('sends value 0 to itself with the record hash followed by our tag', async () => {
     const rpc = rpcPalsu();
     const r = rantaian(KOD);
-    const { cincang } = await hantarResit(bukaDompet(r, akaun, rpc.angkut), r, rekod, { id: 'kedai', jenis: 'payload3-global' });
+    const { cincang } = await hantarResit(bukaDompet(r, akaun, rpc.angkut, HIDUP), r, rekod, { id: 'kedai', jenis: 'payload3-global' });
     const raw = rpc.mentah[0];
     if (!raw) throw new Error('nothing sent');
     const tx = parseTransaction(raw);
