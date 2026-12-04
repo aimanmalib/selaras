@@ -3,7 +3,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { FastifyInstance } from 'fastify';
-import { binaApp, binaKonteks, type Konteks } from '../src/web/pelayan.js';
+import { binaApp, binaKonteks, contohLejar, type Konteks } from '../src/web/pelayan.js';
+import { loadSumber } from '../src/config.js';
 import { bacaBorang, RalatBorang } from '../src/web/contoh-stor.js';
 import { loadMessages } from '../src/i18n.js';
 
@@ -56,6 +57,30 @@ describe('dashboard', () => {
   it('shows the card limits from config/bajet.json', async () => {
     const r = await app.inject('/');
     expect(r.body).toContain(`${k.bajet.had_kad_agent_vault.per_bayaran} USD₮`);
+  });
+
+  it('draws the ledger sample from config and the canvas labels from the page language', async () => {
+    const s = loadSumber().sumber;
+    expect(contohLejar().dalam).toBe(s.find((x) => x.peranan === 'ujian-had')?.harga_maks);
+    k.contoh = { baca: 0.0042, dalam: 0.0099, rantai: 'Testnet', rantai_id: 7 };
+    const en = (await app.inject('/')).body;
+    expect(en).toContain('x402 · Testnet');
+    expect(en).toContain('<td class="n mono">0.0042</td>');
+    expect(en).toContain('<td class="n mono">0.0099</td>');
+    const kanvas = (body: string) => {
+      const m = /data-lejar="([^"]*)"/.exec(body);
+      expect(m).not.toBeNull();
+      return JSON.parse((m?.[1] ?? '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')) as {
+        tajuk: string; had: string; baris: [string, string, string, number][];
+      };
+    };
+    const ms = loadMessages('ms');
+    const cms = kanvas((await app.inject('/ms')).body);
+    expect(cms.tajuk).toBe(ms['home.cv_title']);
+    expect(cms.had).toBe(ms['home.cv_limit']);
+    expect(cms.baris.map((b) => b[2]).filter(Boolean)).toEqual(['0.0042', '0.0042', '0.0099']);
+    expect(cms.baris.at(-1)?.[1]).toBe('testnet 7');
+    expect(kanvas(en).had).toBe(loadMessages('en')['home.cv_limit']);
   });
 
   it('serves hashed assets and 404 for anything else', async () => {

@@ -2,7 +2,7 @@
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { Eta } from 'eta';
 import path from 'node:path';
-import { REPO_ROOT, loadBajet, type Bajet } from '../config.js';
+import { REPO_ROOT, loadBajet, loadRantaian, loadSumber, type Bajet } from '../config.js';
 import { loadMessages, type Lang, type Messages } from '../i18n.js';
 import { muatAset, urlAset, type Aset } from './aset.js';
 import { daftarContoh } from './contoh.js';
@@ -14,12 +14,33 @@ import { loadTetapanAwal, loadWeb, type WebConfig } from './web-config.js';
 export interface Konteks {
   web: WebConfig;
   bajet: Bajet;
+  /** Sample amounts for the home-page ledger, read from config/sumber.json and config/rantaian.json (not results). */
+  contoh: ContohLejar;
   mesej: Record<Lang, Messages>;
   eta: Eta;
   aset: Map<string, Aset>;
   stor: StorContoh;
   hadMasuk: HadKadar;
   pengenal: Pengenal;
+}
+
+export interface ContohLejar {
+  /** Price cap of the routine Instagram read. */
+  baca: number;
+  /** Price cap of the route kept above the card rule to show a refusal. */
+  dalam: number;
+  rantai: string;
+  rantai_id: number;
+}
+
+/** The ledger sample on "/" shows the configured price caps, so the page never states a number the config does not hold. */
+export function contohLejar(root = REPO_ROOT): ContohLejar {
+  const s = loadSumber(root).sumber;
+  const r = loadRantaian(root);
+  const biasa = s.filter((x) => x.peranan !== 'ujian-had');
+  const had = s.find((x) => x.peranan === 'ujian-had');
+  if (biasa.length === 0 || !had) throw new Error('config/sumber.json needs a routine source and an ujian-had source');
+  return { baca: Math.max(...biasa.map((x) => x.harga_maks)), dalam: had.harga_maks, rantai: r.nama.split(' ')[0] ?? r.nama, rantai_id: r.rantai_id };
 }
 
 export interface PilihanApp {
@@ -83,6 +104,7 @@ export function binaKonteks(p: PilihanApp = {}): Konteks {
   return {
     web,
     bajet: loadBajet(root),
+    contoh: contohLejar(root),
     mesej: { en: loadMessages('en', root), ms: loadMessages('ms', root) },
     eta: new Eta({ views: path.join(root, 'src', 'web', 'paparan'), autoEscape: true, cache: true }),
     aset: muatAset(path.join(root, 'public')),
@@ -107,7 +129,7 @@ export function binaApp(k: Konteks): FastifyInstance {
   });
 
   const utama = (lang: Lang) => async (_req: FastifyRequest, reply: FastifyReply) =>
-    paparkan(k, reply, 'utama', lang, { bajet: k.bajet, kedai: k.stor.tetapan(), laluan: lang === 'en' ? '/' : '/ms' });
+    paparkan(k, reply, 'utama', lang, { bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), laluan: lang === 'en' ? '/' : '/ms' });
   app.get('/', utama('en'));
   app.get('/ms', utama('ms'));
 
