@@ -1,0 +1,30 @@
+<% layout('./asas', { ...it, judul: it.t('kerja.title'), huraian: it.t('kerja.description') }) %>
+<% const t = it.t %>
+<div class="wrap halaman">
+  <p class="balik"><a href="<%= it.p %>/lejar"><%= t('kerja.back') %></a></p>
+  <h1 class="tajuk"><%= t('kerja.h1') %> <span class="mono id"><%= it.id %></span></h1>
+  <% if (it.lulus) { %>
+  <dl class="fakta">
+    <div><dt><%= t('kerja.site') %></dt><dd class="mono"><%= it.lulus.laman %> · <%= it.lulus.slot %></dd></div>
+    <div><dt><%= t('kerja.source') %></dt><dd class="mono"><%= it.lulus.sumber %></dd></div>
+    <div><dt><%= t('kerja.approval') %></dt><dd><span class="stamp <%= it.lulus.status === 'ditolak' ? 'no' : 'ok' %>"><%= t('kelulusan.' + it.lulus.status) %></span> <time class="mono" datetime="<%= it.lulus.dicipta %>"><%= it.lulus.dicipta.slice(0, 16).replace('T', ' ') %></time></dd></div>
+  </dl>
+  <% } %>
+  <ol class="garis-masa">
+  <% it.baris.forEach(function (b) { const h = it.hash(b) %>
+    <li class="j-<%= b.jenis %>">
+      <time class="mono" datetime="<%= b.masa %>"><%= b.masa.slice(11, 19) %></time>
+      <b><%= t('jenis.' + b.jenis) %></b>
+      <% if (b.nilai_baharu && typeof b.nilai_baharu === 'object') { %>
+        <p class="nilai"><span><%= t('kerja.before') %></span> <%= (b.nilai_lama && b.nilai_lama[it.lang]) || t('kerja.empty') %></p>
+        <p class="nilai"><span><%= t('kerja.after') %></span> <%= b.nilai_baharu[it.lang] ?? '' %></p>
+      <% } %>
+      <% if (b.nilai && typeof b.nilai === 'object') { %><p class="nilai"><span><%= t('kerja.public_api') %></span> <%= b.nilai[it.lang] ?? '' %></p><% } %>
+      <% if (b.rekod_sesi) { %><p class="nilai"><span><%= t('kerja.session') %></span> <code class="mono"><%= typeof b.rekod_sesi === 'string' ? b.rekod_sesi : JSON.stringify(b.rekod_sesi) %></code></p><% } %>
+      <% if (b.kod) { %><p class="nilai mono"><%= b.kod %></p><% } %>
+      <% if (h) { %><a class="mono" href="<%= h %>" rel="noopener"><%= b.hash %></a><% } %>
+    </li>
+  <% }) %>
+  </ol>
+  <p class="note"><%= t('kerja.recompute') %> <a class="mono" href="/lejar.json"><%= '/lejar.json' %></a></p>
+</div>

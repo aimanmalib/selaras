@@ -32,7 +32,7 @@ fail() { echo "deploy FAILED: $*" >&2; exit 1; }
 step() { echo "· $*"; }
 label() { docker inspect -f "{{index .Config.Labels \"$2\"}}" "$1" 2>/dev/null || true; }
 RUN_FS=(--read-only --tmpfs /tmp:size=16m)
-MOUNTS=(-v "$STATE_DIR/contoh:/app/state/contoh" -v "$STATE_DIR/lejar:/app/state/lejar:ro")
+MOUNTS=(-v "$STATE_DIR/contoh:/app/state/contoh" -v "$STATE_DIR/lejar:/app/state/lejar:ro" -v "$STATE_DIR/kelulusan:/app/state/kelulusan")
 
 hold() {
   local prev
@@ -134,7 +134,7 @@ deploy() {
     echo "WARNING: uncommitted changes are NOT shipped (build uses git archive HEAD)" >&2
   local tag
   tag="$(git rev-parse --short=12 HEAD)"
-  mkdir -p "$STATE_DIR/contoh" "$STATE_DIR/lejar"
+  mkdir -p "$STATE_DIR/contoh" "$STATE_DIR/lejar" "$STATE_DIR/kelulusan"
 
   step "building $NAME:$tag from git archive HEAD (free ${free} GB)"
   git archive --format=tar HEAD | "$HOME/bin/bina-imej.sh" -f deploy/Dockerfile -t "$NAME:$tag" - || fail "image build"

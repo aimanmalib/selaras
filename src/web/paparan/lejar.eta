@@ -1,0 +1,50 @@
+<% layout('./asas', { ...it, judul: it.t('lejar.title'), huraian: it.t('lejar.description') }) %>
+<% const t = it.t, f = it.tapisan %>
+<div class="wrap halaman">
+  <h1 class="tajuk"><%= t('lejar.h1') %></h1>
+  <p class="lede"><%= t('lejar.lede') %></p>
+  <dl class="angka">
+    <div><dt><%= t('lejar.n_paid') %></dt><dd class="mono"><%= it.jumlah.bayar %></dd></div>
+    <div><dt><%= t('lejar.n_verified') %></dt><dd class="mono"><%= it.jumlah.sah %></dd></div>
+    <div><dt><%= t('lejar.n_limit') %></dt><dd class="mono"><%= it.jumlah.had %></dd></div>
+  </dl>
+  <% if (it.contoh) { %><p class="papan-nota contoh-label" role="note"><%= t('lejar.sample') %></p><% } %>
+  <form class="tapis" method="get" action="<%= it.laluan %>">
+    <label><span><%= t('lejar.f_type') %></span>
+      <select name="jenis"><option value=""><%= t('lejar.f_all') %></option>
+      <% it.jenisSemua.forEach(function (j) { %><option value="<%= j %>"<%= f.jenis === j ? ' selected' : '' %>><%= t('jenis.' + j) %></option><% }) %></select></label>
+    <label><span><%= t('lejar.f_site') %></span>
+      <select name="laman"><option value=""><%= t('lejar.f_all') %></option>
+      <% it.lamanSemua.forEach(function (l) { %><option value="<%= l %>"<%= f.laman === l ? ' selected' : '' %>><%= l %></option><% }) %></select></label>
+    <label><span><%= t('lejar.f_day') %></span>
+      <select name="hari"><option value=""><%= t('lejar.f_all') %></option>
+      <% it.hariSemua.forEach(function (h) { %><option value="<%= h %>"<%= f.hari === h ? ' selected' : '' %>><%= h %></option><% }) %></select></label>
+    <button class="btn kedua" type="submit"><%= t('lejar.f_apply') %></button>
+  </form>
+  <% if (it.baris.length === 0) { %>
+    <p class="papan-nota"><%= t('lejar.empty_filter') %> <a href="<%= it.laluan %>"><%= t('lejar.clear') %></a></p>
+  <% } else { %>
+  <div class="jadual">
+  <table class="lejar">
+    <thead><tr><th><%= t('lejar.col_time') %></th><th><%= t('lejar.col_type') %></th><th><%= t('lejar.col_site') %></th><th><%= t('lejar.col_detail') %></th></tr></thead>
+    <tbody>
+    <% it.baris.forEach(function (b) { const h = it.hash(b) %>
+      <tr class="j-<%= b.jenis %>">
+        <td class="mono masa"><time datetime="<%= b.masa %>"><%= b.masa.slice(0, 16).replace('T', ' ') %></time></td>
+        <td><span class="jenis"><%= t('jenis.' + b.jenis) %></span><% if (b.sandbox === true) { %> <span class="cip"><%= t('lejar.testnet') %></span><% } %></td>
+        <td class="mono"><%= b.laman %></td>
+        <td class="butir">
+          <% if (b.jumlah) { %><span class="mono"><%= b.jumlah %> <%= b.token ?? '' %></span><% } %>
+          <% if (b.kod) { %><span class="mono kod"><%= b.kod %></span><% } %>
+          <% if (b.slot) { %><span class="mono"><%= b.slot %></span><% } %>
+          <% if (h) { %><a class="mono" href="<%= h %>" rel="noopener"><%= String(b.hash).slice(0, 10) %>…</a><% } %>
+          <% if (typeof b.kerja === 'string' && !it.contoh) { %><a href="<%= it.p %>/kerja/<%= b.kerja %>"><%= t('lejar.open_job') %></a><% } %>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  </div>
+  <% } %>
+  <p class="note"><%= t('lejar.export') %> <a class="mono" href="/lejar.json">/lejar.json</a></p>
+</div>

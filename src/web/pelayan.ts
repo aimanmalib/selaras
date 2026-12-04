@@ -10,6 +10,9 @@ import { StorContoh } from './contoh-stor.js';
 import { HadKadar } from './had.js';
 import { ipPelawat, senaraiBlok, type Pengenal } from './ip.js';
 import { loadTetapanAwal, loadWeb, type WebConfig } from './web-config.js';
+import { StorKelulusan } from '../ejen/kelulusan.js';
+import { laluanKeadaan, loadSaluran, type Saluran } from '../ejen/saluran-config.js';
+import { daftarPapan, halaman } from './papan.js';
 
 export interface Konteks {
   web: WebConfig;
@@ -22,6 +25,12 @@ export interface Konteks {
   stor: StorContoh;
   hadMasuk: HadKadar;
   pengenal: Pengenal;
+  root: string;
+  /** The ledger folder (read-only in the container). */
+  folderLejar: string;
+  kelulusan: StorKelulusan;
+  saluran: Saluran;
+  jam: () => number;
 }
 
 export interface ContohLejar {
@@ -47,6 +56,8 @@ export interface PilihanApp {
   root?: string;
   /** Folder for state/ (default: <root>/<web.contoh.folder>). */
   folderContoh?: string;
+  folderLejar?: string;
+  failKelulusan?: string;
   jam?: () => number;
 }
 
@@ -101,9 +112,16 @@ export function binaKonteks(p: PilihanApp = {}): Konteks {
   const web = loadWeb(root);
   const jam = p.jam ?? Date.now;
   const folder = p.folderContoh ?? path.join(root, web.contoh.folder);
+  const bajet = loadBajet(root);
+  const saluran = loadSaluran(root);
   return {
+    root,
+    folderLejar: p.folderLejar ?? path.join(root, bajet.lejar.folder),
+    kelulusan: new StorKelulusan(p.failKelulusan ?? laluanKeadaan(saluran, 'kelulusan', root)),
+    saluran,
+    jam,
     web,
-    bajet: loadBajet(root),
+    bajet,
     contoh: contohLejar(root),
     mesej: { en: loadMessages('en', root), ms: loadMessages('ms', root) },
     eta: new Eta({ views: path.join(root, 'src', 'web', 'paparan'), autoEscape: true, cache: true }),
@@ -129,7 +147,7 @@ export function binaApp(k: Konteks): FastifyInstance {
   });
 
   const utama = (lang: Lang) => async (_req: FastifyRequest, reply: FastifyReply) =>
-    paparkan(k, reply, 'utama', lang, { bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), laluan: lang === 'en' ? '/' : '/ms' });
+    paparkan(k, reply, 'utama', lang, { bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), ...halaman(lang, '') });
   app.get('/', utama('en'));
   app.get('/ms', utama('ms'));
 
@@ -145,6 +163,7 @@ export function binaApp(k: Konteks): FastifyInstance {
     return reply.type(a.jenis).send(a.isi);
   });
 
+  daftarPapan(app, k);
   daftarContoh(app, k);
   return app;
 }

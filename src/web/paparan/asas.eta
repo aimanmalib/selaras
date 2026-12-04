@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= it.judul %></title>
-<meta name="description" content="<%= it.huraian %>">
-<meta property="og:title" content="<%= it.judul %>">
-<meta property="og:description" content="<%= it.huraian %>">
+<% if (it.noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+<title><%= it.judul ?? it.t('app.name') %></title>
+<% const judul = it.judul ?? it.t('app.name'), huraian = it.huraian ?? it.t('app.tagline') %>
+<meta name="description" content="<%= huraian %>">
+<meta property="og:title" content="<%= judul %>">
+<meta property="og:description" content="<%= huraian %>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<%= it.asal %><%= it.laluan %>">
 <meta property="og:image" content="<%= it.asal %><%= it.aset('/og.png') %>">
@@ -16,8 +18,8 @@
 <meta property="og:locale" content="<%= it.lang === 'ms' ? 'ms_MY' : 'en_US' %>">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="<%= it.asal %><%= it.laluan %>">
-<link rel="alternate" hreflang="en" href="<%= it.asal %>/">
-<link rel="alternate" hreflang="ms" href="<%= it.asal %>/ms">
+<% if (it.laluanEn) { %><link rel="alternate" hreflang="en" href="<%= it.asal %><%= it.laluanEn %>">
+<link rel="alternate" hreflang="ms" href="<%= it.asal %><%= it.laluanMs %>"><% } %>
 <link rel="icon" href="<%= it.aset('/logo.svg') %>" type="image/svg+xml">
 <link rel="preload" href="<%= it.aset('/fon/figtree.woff2') %>" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<%= it.aset('/app.css') %>">
@@ -28,8 +30,11 @@
   <header class="hdr">
     <a class="mark" href="<%= it.lang === 'en' ? '/' : '/ms' %>"><img src="<%= it.aset('/logo.svg') %>" alt="" width="32" height="32">Selaras</a>
     <nav class="nav" aria-label="<%= it.t('nav.label') %>">
-      <a href="/contoh<%= it.lang === 'en' ? '' : '?lang=ms' %>" class="opt"><%= it.t('nav.demo_shop') %></a>
-      <a class="lang" href="<%= it.lang === 'en' ? '/ms' : '/' %>" hreflang="<%= it.lang === 'en' ? 'ms' : 'en' %>" lang="<%= it.lang === 'en' ? 'ms' : 'en' %>"><%= it.t('lang.switch') %></a>
+      <% const pa = it.lang === 'en' ? '' : '/ms' %>
+      <a href="<%= pa %>/cuba" class="opt"<%= it.laluan === pa + '/cuba' ? ' aria-current=page' : '' %>><%= it.t('nav.try') %></a>
+      <a href="<%= pa %>/lejar" class="opt"<%= it.laluan === pa + '/lejar' ? ' aria-current=page' : '' %>><%= it.t('nav.ledger') %></a>
+      <a href="<%= pa %>/bukti" class="opt"<%= it.laluan === pa + '/bukti' ? ' aria-current=page' : '' %>><%= it.t('nav.proof') %></a>
+      <% if (it.laluanEn) { %><a class="lang" href="<%= it.lang === 'en' ? it.laluanMs : it.laluanEn %>" hreflang="<%= it.lang === 'en' ? 'ms' : 'en' %>" lang="<%= it.lang === 'en' ? 'ms' : 'en' %>"><%= it.t('lang.switch') %></a><% } %>
     </nav>
   </header>
 </div>

@@ -1,0 +1,41 @@
+<% layout('./asas', { ...it, judul: it.t('bukti.title'), huraian: it.t('bukti.description') }) %>
+<% const t = it.t, h = it.bajet.had_kad_agent_vault %>
+<div class="wrap halaman">
+  <h1 class="tajuk"><%= t('bukti.h1') %></h1>
+  <p class="lede"><%= t('bukti.lede') %></p>
+  <% [['trek', 'bukti.h2_track'], ['umum', 'bukti.h2_general']].forEach(function (g) { %>
+  <section class="bukti-kump">
+    <h2><%= t(g[1]) %></h2>
+    <div class="jadual">
+    <table class="bukti">
+      <thead><tr><th><%= t('bukti.col_rule') %></th><th><%= t('bukti.col_where') %></th><th><span class="sr"><%= t('bukti.col_status') %></span></th></tr></thead>
+      <tbody>
+      <% it.baris.filter(function (r) { return r.kumpulan === g[0] }).forEach(function (r) { %>
+        <tr>
+          <td><span class="mono kod"><%= r.id %></span> <%= t('bukti.' + r.id) %></td>
+          <td><% if (r.url) { %><a href="<%= r.url %>"><%= t('bukti.' + r.id + '_link') %></a><% } else { %><span class="pudar"><%= t('bukti.no_link') %></span><% } %></td>
+          <td class="n"><% if (r.status === 'ada') { %><span class="stamp ok"><%= t('bukti.s_recorded') %></span><% } else if (r.status === 'lihat') { %><span class="cip"><%= t('bukti.s_check') %></span><% } else { %><span class="cip belum"><%= t('bukti.s_not_yet') %></span><% } %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <% }) %>
+  <section class="bukti-kump" id="had">
+    <h2><%= t('bukti.h2_limits') %></h2>
+    <p class="note"><%= t('bukti.limits_note') %></p>
+    <dl class="had-baris">
+      <div><dt><%= t('home.limit_payment') %></dt><dd class="mono"><%= h.per_bayaran %> USD₮</dd></div>
+      <div><dt><%= t('home.limit_week') %></dt><dd class="mono"><%= h.mingguan %> USD₮</dd></div>
+      <div><dt><%= t('home.limit_30d') %></dt><dd class="mono"><%= h.tiga_puluh_hari %> USD₮</dd></div>
+    </dl>
+    <% if (it.ditolak.length === 0) { %>
+      <p class="papan-nota"><%= t('bukti.no_refusals') %></p>
+    <% } else { %>
+    <ul class="tolak">
+      <% it.ditolak.forEach(function (b) { %><li><span class="stamp no"><%= t('status.limit') %></span> <time class="mono" datetime="<%= b.masa %>"><%= b.masa.slice(0, 16).replace('T', ' ') %></time> <span class="mono"><%= b.kod ?? b.jenis %></span></li><% }) %>
+    </ul>
+    <% } %>
+  </section>
+</div>

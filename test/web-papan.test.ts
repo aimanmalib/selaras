@@ -1,0 +1,166 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import type { FastifyInstance } from 'fastify';
+import { binaApp, binaKonteks, type Konteks } from '../src/web/pelayan.js';
+import { baris as barisLejar, tambah } from '../src/lejar/lejar.js';
+import { ciptaKelulusan } from '../src/ejen/kelulusan.js';
+import { awam, bacaTapisan, loadBukti, pautanHash, ringkasan, statusBukti, tapisLejar, urlBukti } from '../src/web/papan-data.js';
+import { loadWeb } from '../src/web/web-config.js';
+
+const HASH = `0x${'ab'.repeat(32)}`;
+const KINI = Date.parse('2026-12-04T05:00:00Z');
+
+let tmp: string;
+let k: Konteks;
+let app: FastifyInstance;
+
+function bina(): void {
+  k = binaKonteks({
+    folderContoh: path.join(tmp, 'contoh'),
+    folderLejar: path.join(tmp, 'lejar'),
+    failKelulusan: path.join(tmp, 'kelulusan', 'kelulusan.json'),
+    jam: () => KINI,
+  });
+  app = binaApp(k);
+}
+
+beforeEach(() => {
+  tmp = mkdtempSync(path.join(tmpdir(), 'selaras-papan-'));
+  bina();
+});
+
+afterEach(async () => {
+  await app.close();
+  rmSync(tmp, { recursive: true, force: true });
+});
+
+function tulis(jenis: Parameters<typeof barisLejar>[0], medan: Record<string, unknown>, laman = 'contoh', masa = '2026-12-04T01:00:00Z'): void {
+  tambah(path.join(tmp, 'lejar'), barisLejar(jenis, 'r1', laman, medan, new Date(masa)));
+}
+
+describe('dashboard pages', () => {
+  it('serves every page in English and Malay with full meta', async () => {
+    tulis('sah', { kerja: 'k1', slot: 'notice', nilai: { ms: 'Tutup Isnin', en: 'Closed Monday' } });
+    for (const url of ['/lejar', '/ms/lejar', '/bukti', '/ms/bukti', '/cuba', '/ms/cuba', '/kerja/k1', '/ms/kerja/k1']) {
+      const r = await app.inject(url);
+      expect(r.statusCode, url).toBe(200);
+      expect(r.body, url).toMatch(/<meta name="description" content="[^"]+">/);
+      expect(r.body, url).toMatch(/<meta property="og:image" content="https:\/\/[^"]+\/og\.png\?v=/);
+      expect(r.body, url).toContain('<meta name="twitter:card" content="summary_large_image">');
+      expect(r.body, url).toContain(`rel="canonical" href="${k.web.asal_awam}${url}"`);
+      expect(r.body, url).toContain(`<html lang="${url.startsWith('/ms') ? 'ms' : 'en'}">`);
+    }
+  });
+
+  it('shows labelled sample rows only while the ledger is empty', async () => {
+    const kosong = await app.inject('/lejar');
+    expect(kosong.body).toContain('contoh-label');
+    expect((await app.inject('/lejar.json')).json().contoh).toBe(true);
+    tulis('ralat', { kod: 'upstream_exhausted', sandbox: true });
+    const ada = await app.inject('/lejar');
+    expect(ada.body).not.toContain('contoh-label');
+    const j = (await app.inject('/lejar.json')).json();
+    expect(j.contoh).toBe(false);
+    expect(j.baris).toHaveLength(1);
+  });
+
+  it('filters by type and ignores unknown filter values', async () => {
+    tulis('ralat', { kod: 'x' });
+    tulis('bayar', { jumlah: '0.005', hash: HASH, rangkaian: 'celo' }, 'contoh', '2026-12-03T01:00:00Z');
+    const j = (await app.inject('/lejar.json?jenis=bayar')).json();
+    expect(j.baris.map((b: { jenis: string }) => b.jenis)).toEqual(['bayar']);
+    expect((await app.inject('/lejar.json?jenis=<script>')).json().baris).toHaveLength(2);
+    const html = (await app.inject('/lejar')).body;
+    expect(html).toContain(`https://celoscan.io/tx/${HASH}`);
+  });
+
+  it('answers 404 for a job the ledger does not hold', async () => {
+    expect((await app.inject('/kerja/tiada-ini')).statusCode).toBe(404);
+    expect((await app.inject('/kerja/..%2Fetc')).statusCode).toBe(404);
+  });
+
+  it('serves the ERC-8004 registration file', async () => {
+    const r = await app.inject('/agent.json');
+    expect(r.statusCode).toBe(200);
+    expect(r.json().type).toContain('eip-8004');
+    expect(Array.isArray(r.json().registrations)).toBe(true);
+  });
+
+  it('proof page says recorded only when the evidence exists', async () => {
+    const html = (await app.inject('/bukti')).body;
+    expect(html).toContain('T1');
+    expect(html).toContain('U5');
+    expect(html).toContain('id="had"');
+  });
+});
+
+describe('approval page', () => {
+  it('is not indexed, approves once with edits, then refuses the same link', async () => {
+    const { token } = ciptaKelulusan(k.kelulusan, { id: 'k9', laman: 'contoh', slot: 'notice', teks: { ms: 'Tutup', en: 'Closed' }, sumber: 'pos-1' }, new Date(KINI), 72);
+    const g = await app.inject(`/lulus/${token}`);
+    expect(g.statusCode).toBe(200);
+    expect(g.headers['x-robots-tag']).toMatch(/noindex/);
+    expect(g.body).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(g.body).toContain('Tutup');
+    const borang = new URLSearchParams({ keputusan: 'lulus', ms: 'Tutup Isnin', en: 'Closed Monday' }).toString();
+    const p = await app.inject({ method: 'POST', url: `/lulus/${token}`, payload: borang, headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+    expect(p.statusCode).toBe(200);
+    expect(k.kelulusan.semua()[0]?.status).toBe('lulus');
+    expect(k.kelulusan.semua()[0]?.kerja.teks.en).toBe('Closed Monday');
+    const lagi = await app.inject({ method: 'POST', url: `/lulus/${token}`, payload: borang, headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+    expect(lagi.statusCode).toBe(410);
+  });
+
+  it('answers 404 for an unknown token', async () => {
+    expect((await app.inject('/lulus/bukan-token')).statusCode).toBe(404);
+  });
+
+  it('robots.txt keeps /lulus/ out and lets preview bots in', async () => {
+    const r = (await app.inject('/robots.txt')).body;
+    expect(r).toContain('Disallow: /lulus/');
+    expect(r).toMatch(/User-agent: WhatsApp\nAllow: \//);
+  });
+});
+
+describe('dashboard data', () => {
+  const web = loadWeb();
+  const b = (jenis: string, medan: Record<string, unknown> = {}, laman = 'contoh') =>
+    ({ masa: '2026-12-04T00:00:00Z', id: jenis, larian: 'r', laman, jenis, ...medan }) as Parameters<typeof awam>[0];
+
+  it('drops caption text for sites without permission (K34)', () => {
+    expect(awam(b('pos', { kapsyen: 'x' }, 'lain'), web).kapsyen).toBeUndefined();
+    expect(awam(b('pos', { kapsyen: 'x' }, web.papan.kapsyen_awam[0]), web).kapsyen).toBe('x');
+  });
+
+  it('counts only real (non-sandbox) payments with a hash', () => {
+    const r = ringkasan([b('bayar', { hash: HASH }), b('bayar', { hash: HASH, sandbox: true }), b('bayar'), b('sah'), b('ditolak-had')]);
+    expect(r).toEqual({ bayar: 1, sah: 1, had: 1 });
+  });
+
+  it('links hashes only to configured explorers', () => {
+    expect(pautanHash(b('bayar', { hash: HASH, rangkaian: 'tiada' }), web)).toBeNull();
+    expect(pautanHash(b('bayar', { hash: 'bukan' }), web)).toBeNull();
+  });
+
+  it('caps and filters rows', () => {
+    const semua = [b('ralat'), b('bayar'), b('ralat')];
+    expect(tapisLejar(semua, bacaTapisan({ jenis: 'ralat' }), 1)).toHaveLength(1);
+    expect(bacaTapisan({ hari: '2026-12-04', laman: 'A B' })).toEqual({ hari: '2026-12-04' });
+  });
+
+  it('proof status needs real evidence', () => {
+    const bukti = loadBukti();
+    const t2 = bukti.baris.find((r) => r.id === 'T2');
+    const u4 = bukti.baris.find((r) => r.id === 'U4');
+    expect(t2 && u4).toBeTruthy();
+    if (!t2 || !u4) return;
+    expect(statusBukti(t2, [b('bayar', { sandbox: true, rangkaian: 'celo-sepolia' })], null)).toBe('belum');
+    expect(statusBukti(t2, [b('bayar', { rangkaian: 'celo', hash: HASH })], null)).toBe('ada');
+    expect(statusBukti(u4, [], null)).toBe('belum');
+    expect(statusBukti(u4, [], 'kod')).toBe('ada');
+    expect(urlBukti('repo:docs/x', 'https://g/r')).toBe('https://g/r/tree/main/docs/x');
+    expect(urlBukti('repo:', 'https://g/r')).toBe('https://g/r');
+  });
+});

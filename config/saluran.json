@@ -17,7 +17,7 @@
   "keadaan": {
     "notis": "state/notis-keluar.jsonl",
     "niat": "state/niat.json",
-    "kelulusan": "state/kelulusan.json",
+    "kelulusan": "state/kelulusan/kelulusan.json",
     "panggilan_model": "state/panggilan-model.json",
     "nota_diproses": "state/nota-diproses.json"
   },

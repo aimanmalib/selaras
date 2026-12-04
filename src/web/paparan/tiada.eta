@@ -1,0 +1,6 @@
+<% layout('./asas', { ...it, judul: it.t('tiada.title') }) %>
+<div class="wrap halaman">
+  <h1 class="tajuk"><%= it.t('tiada.h1') %></h1>
+  <p class="lede"><%= it.t('tiada.lede') %></p>
+  <div class="acts"><a class="btn kedua" href="<%= it.p %>/lejar"><%= it.t('cuba.see_ledger') %></a></div>
+</div>

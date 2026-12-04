@@ -1,0 +1,16 @@
+<% layout('./asas', { ...it, judul: it.t('cuba.title'), huraian: it.t('cuba.description') }) %>
+<% const t = it.t %>
+<div class="wrap halaman">
+  <h1 class="tajuk"><%= t('cuba.h1') %></h1>
+  <p class="lede"><%= t('cuba.lede') %></p>
+  <ol class="steps cuba-langkah">
+    <% ['quote', 'pay', 'propose', 'vault', 'verify'].forEach(function (s) { %>
+    <li><b><%= t('cuba.s_' + s) %></b><p><%= t('cuba.s_' + s + '_p') %></p></li>
+    <% }) %>
+  </ol>
+  <p class="papan-nota" role="status"><%= t('cuba.not_live') %></p>
+  <div class="acts">
+    <a class="btn utama" href="/contoh<%= it.lang === 'en' ? '' : '?lang=ms' %>"><%= t('home.cta_demo') %></a>
+    <a class="btn kedua" href="<%= it.p %>/lejar"><%= t('cuba.see_ledger') %></a>
+  </div>
+</div>

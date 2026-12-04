@@ -1,0 +1,7 @@
+[
+  { "masa": "2026-12-01T01:10:00.000Z", "id": "contoh-1", "larian": "contoh-larian", "laman": "contoh", "jenis": "bayar", "dompet": "B", "jumlah": "0.005", "token": "USDC", "rangkaian": "celo-sepolia", "sandbox": true, "hash": null },
+  { "masa": "2026-12-01T01:10:05.000Z", "id": "contoh-2", "larian": "contoh-larian", "laman": "contoh", "jenis": "cadangan", "kerja": "contoh-kerja" },
+  { "masa": "2026-12-01T01:10:06.000Z", "id": "contoh-3", "larian": "contoh-larian", "laman": "contoh", "jenis": "ditolak-had", "kod": "limit_reached", "jumlah": "0.007" },
+  { "masa": "2026-12-01T02:00:00.000Z", "id": "contoh-4", "larian": "contoh-larian", "laman": "contoh", "jenis": "ubah", "kerja": "contoh-kerja", "slot": "notice" },
+  { "masa": "2026-12-01T02:00:03.000Z", "id": "contoh-5", "larian": "contoh-larian", "laman": "contoh", "jenis": "sah", "kerja": "contoh-kerja", "slot": "notice" }
+]

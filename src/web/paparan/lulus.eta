@@ -1,0 +1,30 @@
+<% layout('./asas', { ...it, judul: it.t('lulus.title') }) %>
+<% const t = it.t %>
+<div class="wrap halaman sempit">
+  <% if (it.ralat) { %>
+    <h1 class="tajuk"><%= t('lulus.err_h1') %></h1>
+    <p class="lede"><%= t('lulus.err_' + it.ralat) %></p>
+  <% } else if (it.selesai) { %>
+    <p><span class="stamp besar <%= it.selesai === 'lulus' ? 'ok' : 'no' %>"><%= t('kelulusan.' + it.selesai) %></span></p>
+    <h1 class="tajuk"><%= t('lulus.done_' + it.selesai) %></h1>
+    <% if (it.selesai === 'lulus') { %><p class="lede"><%= t('lulus.done_next') %></p><% } %>
+  <% } else { const k = it.rekod.kerja %>
+    <h1 class="tajuk"><%= t('lulus.h1') %></h1>
+    <dl class="fakta">
+      <div><dt><%= t('kerja.site') %></dt><dd class="mono"><%= k.laman %> · <%= k.slot %></dd></div>
+      <div><dt><%= t('kerja.source') %></dt><dd class="mono"><%= k.sumber %></dd></div>
+      <div><dt><%= t('lulus.expires') %></dt><dd class="mono"><time datetime="<%= it.rekod.tamat %>"><%= it.rekod.tamat.slice(0, 16).replace('T', ' ') %> UTC</time></dd></div>
+    </dl>
+    <form class="borang-lulus" method="post" action="/lulus/<%= it.token %>?lang=<%= it.lang %>">
+      <label for="teks-ms"><%= t('lulus.text_ms') %></label>
+      <textarea id="teks-ms" name="ms" maxlength="<%= it.panjang %>" rows="3" lang="ms" required><%= k.teks.ms %></textarea>
+      <label for="teks-en"><%= t('lulus.text_en') %></label>
+      <textarea id="teks-en" name="en" maxlength="<%= it.panjang %>" rows="3" lang="en" required><%= k.teks.en %></textarea>
+      <p class="note"><%= t('lulus.limit_note').replace('{n}', String(it.panjang)) %></p>
+      <div class="acts">
+        <button class="btn utama" type="submit" name="keputusan" value="lulus"><%= t('lulus.approve') %></button>
+        <button class="btn kedua" type="submit" name="keputusan" value="tolak" formnovalidate><%= t('lulus.refuse') %></button>
+      </div>
+    </form>
+  <% } %>
+</div>

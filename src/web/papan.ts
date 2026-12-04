@@ -1,0 +1,110 @@
+// Dashboard routes (PRD 5.6 with R8): /lejar, /kerja/<id>, /bukti (spending rules included), /cuba, /agent.json and the
+// owner's approval page /lulus/<token>. English at the bare path, Malay under /ms.
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { loadKad, loadRantaian } from '../config.js';
+import { cariKelulusan, putuskan, RalatKelulusan, type RekodKelulusan } from '../ejen/kelulusan.js';
+import { isLang, type Lang } from '../i18n.js';
+import { kadEjen } from '../rantaian/identiti.js';
+import {
+  barisKerja, bacaTapisan, hariLejar, lejarAwam, loadBukti, pautanHash, ringkasan, statusBukti, tapisLejar, urlBukti,
+} from './papan-data.js';
+import { paparkan, type Konteks } from './pelayan.js';
+import { JENIS_BARIS } from '../lejar/lejar.js';
+
+/** Paths for one page in both languages, for canonical and hreflang links. */
+export function halaman(lang: Lang, rel: string): { laluan: string; laluanEn: string; laluanMs: string } {
+  const en = rel === '' ? '/' : rel;
+  const ms = rel === '' ? '/ms' : `/ms${rel}`;
+  return { laluan: lang === 'en' ? en : ms, laluanEn: en, laluanMs: ms };
+}
+
+const awalan = (lang: Lang): string => (lang === 'en' ? '' : '/ms');
+
+function bahasaLulus(req: FastifyRequest): Lang {
+  const q = (req.query as Record<string, unknown>).lang;
+  return typeof q === 'string' && isLang(q) ? q : 'ms';
+}
+
+export function daftarPapan(app: FastifyInstance, k: Konteks): void {
+  const rantaian = loadRantaian(k.root);
+  const kad = loadKad(k.root);
+  const bukti = loadBukti(k.root);
+  const lejar = () => lejarAwam(k.folderLejar, k.web, k.root);
+
+  for (const lang of ['en', 'ms'] as const) {
+    const p = awalan(lang);
+
+    app.get(`${p}/lejar`, async (req, reply) => {
+      const l = lejar();
+      const tapisan = bacaTapisan(req.query as Record<string, unknown>);
+      const baris = tapisLejar(l.baris, tapisan, k.web.papan.baris_maks);
+      return paparkan(k, reply, 'lejar', lang, {
+        ...halaman(lang, '/lejar'), contoh: l.contoh, baris, tapisan, jumlah: ringkasan(l.baris),
+        jenisSemua: JENIS_BARIS, lamanSemua: [...new Set(l.baris.map((b) => b.laman))], hariSemua: hariLejar(l.baris),
+        hash: (b: Parameters<typeof pautanHash>[0]) => pautanHash(b, k.web), p,
+      });
+    });
+
+    app.get(`${p}/kerja/:id`, async (req, reply) => {
+      const id = (req.params as { id: string }).id;
+      const l = lejar();
+      const baris = /^[A-Za-z0-9_-]{1,80}$/.test(id) ? barisKerja(l.baris, id) : [];
+      if (baris.length === 0) return paparkan(k, reply.code(404), 'tiada', lang, { ...halaman(lang, `/kerja/${id}`), p });
+      const lulus = k.kelulusan.semua().find((r) => r.kerja.id === id);
+      return paparkan(k, reply, 'kerja', lang, {
+        ...halaman(lang, `/kerja/${id}`), id, baris, contoh: l.contoh, p,
+        lulus: lulus ? { status: lulus.status, dicipta: lulus.dicipta, sumber: lulus.kerja.sumber, laman: lulus.kerja.laman, slot: lulus.kerja.slot } : null,
+        hash: (b: Parameters<typeof pautanHash>[0]) => pautanHash(b, k.web),
+      });
+    });
+
+    app.get(`${p}/bukti`, async (_req, reply) => {
+      const l = lejar();
+      const sebenar = l.contoh ? [] : l.baris;
+      const baris = bukti.baris.map((r) => ({ ...r, status: statusBukti(r, sebenar, rantaian.kod_atribusi, k.root), url: urlBukti(r.pautan, bukti.repo) }));
+      const ditolak = sebenar.filter((b) => b.jenis === 'ditolak-had' || b.jenis === 'ditolak-bajet').slice(0, k.web.papan.baris_maks);
+      return paparkan(k, reply, 'bukti', lang, { ...halaman(lang, '/bukti'), baris, ditolak, bajet: k.bajet, p });
+    });
+
+    app.get(`${p}/cuba`, async (_req, reply) => paparkan(k, reply, 'cuba', lang, { ...halaman(lang, '/cuba'), p }));
+  }
+
+  app.get('/lejar.json', async (req, reply) => {
+    const l = lejar();
+    const baris = tapisLejar(l.baris, bacaTapisan(req.query as Record<string, unknown>), k.web.papan.baris_maks);
+    return reply.header('cache-control', 'no-store').send({ contoh: l.contoh, baris });
+  });
+
+  app.get('/agent.json', async (_req, reply) => reply.header('cache-control', 'no-cache').send(kadEjen(kad, rantaian)));
+
+  const tolakIndeks = (reply: FastifyReply): FastifyReply => reply.header('x-robots-tag', 'noindex, nofollow').header('referrer-policy', 'no-referrer');
+
+  app.get('/lulus/:token', async (req, reply) => {
+    const lang = bahasaLulus(req);
+    const token = (req.params as { token: string }).token;
+    let rekod: RekodKelulusan;
+    try {
+      rekod = cariKelulusan(k.kelulusan, token, new Date(k.jam()));
+    } catch (e) {
+      if (!(e instanceof RalatKelulusan)) throw e;
+      return paparkan(k, tolakIndeks(reply.code(e.kod === 'tiada' ? 404 : 410)), 'lulus', lang, { laluan: '/lulus/', noindex: true, ralat: e.kod });
+    }
+    return paparkan(k, tolakIndeks(reply), 'lulus', lang, { laluan: '/lulus/', noindex: true, rekod, token, panjang: k.saluran.kelulusan.panjang_maks });
+  });
+
+  app.post('/lulus/:token', async (req, reply) => {
+    const lang = bahasaLulus(req);
+    const token = (req.params as { token: string }).token;
+    const b = (req.body ?? {}) as Record<string, unknown>;
+    const lulus = b.keputusan === 'lulus';
+    const suntingan = typeof b.ms === 'string' && typeof b.en === 'string' ? { ms: b.ms, en: b.en } : undefined;
+    try {
+      const kerja = putuskan(k.kelulusan, token, lulus, new Date(k.jam()), k.saluran.kelulusan.panjang_maks, lulus ? suntingan : undefined);
+      return paparkan(k, tolakIndeks(reply), 'lulus', lang, { laluan: '/lulus/', noindex: true, selesai: lulus ? 'lulus' : 'ditolak', kerja });
+    } catch (e) {
+      if (!(e instanceof RalatKelulusan)) throw e;
+      const kod = e.kod === 'tiada' ? 404 : e.kod === 'sudah_diguna' || e.kod === 'luput' ? 410 : 400;
+      return paparkan(k, tolakIndeks(reply.code(kod)), 'lulus', lang, { laluan: '/lulus/', noindex: true, ralat: e.kod });
+    }
+  });
+}
