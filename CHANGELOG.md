@@ -27,3 +27,6 @@ All notable changes to Selaras are listed here. Dates are UTC.
 - 2026-12-04: the automatic roll-back now passes the stop switch and writes an intent like any other site write; a failed
   roll-back is logged as an error and reported truthfully, and a save with an unknown outcome is no longer reported as
   "nothing changed". Approval edits that empty either language are refused.
+- 2026-12-04: web app. Dashboard shell at `/` (English) and `/ms` (Malay) with the live demo shop in a phone frame and the
+  Agent Vault spending rules; demo shop "Warung Contoh" at `/contoh` with a sign-in, a tabbed settings form and a public
+  settings API; Playwright E2E in CI (decision 0008).
