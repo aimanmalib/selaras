@@ -15,7 +15,9 @@
     "akaun_sandbox": "sandbox",
     "had_harian": 0.1,
     "token": "USDT",
-    "token_sandbox": "USDC"
+    "token_sandbox": "USDC",
+    "home": "~/.config/selaras/buy-home-mainnet",
+    "home_sandbox": "dalaman/pasang/buy-home"
   },
   "agent_vault": {
     "proksi": "https://proxy.agentvault.io",

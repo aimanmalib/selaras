@@ -22,6 +22,17 @@ export function diBawah(p: string, dir: string): boolean {
   return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 
+export interface HomeBuy {
+  mainnet: string;
+  sandbox: string;
+}
+
+/** The two BUY_HOME folders as absolute paths: `~/` from the home folder, relative ones from the repository root. */
+export function homeBuy(b: Pick<Bajet['dompet_b'], 'home' | 'home_sandbox'>, root = REPO_ROOT, rumah = os.homedir()): HomeBuy {
+  const mutlak = (p: string): string => (p === '~' || p.startsWith('~/') ? kembangRumah(p, rumah) : path.resolve(root, p));
+  return { mainnet: mutlak(b.home), sandbox: mutlak(b.home_sandbox) };
+}
+
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 
 export interface Rantaian {
@@ -56,7 +67,17 @@ export interface Bajet {
   had_kad_agent_vault: { per_bayaran: number; mingguan: number; tiga_puluh_hari: number };
   kuota_dompet_a: { bayaran: number; hari_berguling: number };
   dasar_dompet: 'av-dahulu';
-  dompet_b: { akaun: string; akaun_sandbox: string; had_harian: number; token: Token; token_sandbox: Token };
+  dompet_b: {
+    akaun: string;
+    akaun_sandbox: string;
+    had_harian: number;
+    token: Token;
+    token_sandbox: Token;
+    /** BUY_HOME for mainnet (holds the imported agent key): `~/…` or `/…`, outside the repository. */
+    home: string;
+    /** BUY_HOME for the sandbox account, relative to the repository (or absolute). */
+    home_sandbox: string;
+  };
   agent_vault: { proksi: string; laluan_bayar: string; had_masa_saat: number };
   lejar: { folder: string };
 }
@@ -164,6 +185,15 @@ export function checkBajet(v: unknown, file = 'bajet.json'): Bajet {
     file,
     'dompet_b needs akaun, akaun_sandbox, a positive had_harian and tokens USDC, USDT or USAT',
   );
+  const d = db as Record<string, unknown>;
+  need(
+    typeof d.home === 'string' && /^(~\/|\/)/.test(d.home) && typeof d.home_sandbox === 'string' && d.home_sandbox !== '',
+    file,
+    'dompet_b needs home (starting ~/ or /) and home_sandbox',
+  );
+  const homes = homeBuy(d as unknown as Bajet['dompet_b']);
+  need(!diBawah(homes.mainnet, REPO_ROOT), file, 'dompet_b.home must be outside the repository (it holds the imported key)');
+  need(homes.mainnet !== homes.sandbox, file, 'dompet_b.home and home_sandbox must be different folders');
   const av = b.agent_vault;
   need(
     isObject(av) && typeof av.proksi === 'string' && av.proksi.startsWith('https://') && typeof av.laluan_bayar === 'string' &&

@@ -22,7 +22,7 @@ const bajet = checkBajet({
   had_kad_agent_vault: { per_bayaran: 0.006, mingguan: 0.25, tiga_puluh_hari: 1 },
   kuota_dompet_a: { bayaran: 2, hari_berguling: 30 },
   dasar_dompet: 'av-dahulu',
-  dompet_b: { akaun: 'utama', akaun_sandbox: 'ujian', had_harian: 0.01, token: 'USDT', token_sandbox: 'USDC' },
+  dompet_b: { akaun: 'utama', akaun_sandbox: 'ujian', had_harian: 0.01, token: 'USDT', token_sandbox: 'USDC', home: '~/.config/selaras/buy-home-mainnet', home_sandbox: 'dalaman/pasang/buy-home' },
   agent_vault: { proksi: 'https://proksi.contoh', laluan_bayar: '/v1/wallet/pay', had_masa_saat: 1 },
   lejar: { folder: 'state/lejar' },
 });

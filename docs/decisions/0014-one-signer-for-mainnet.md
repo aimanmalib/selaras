@@ -29,8 +29,22 @@ wallet B import are about to be wired to this key, so the door has to be fixed f
   key. Tests that need the live path clear the dry-run flag with `vi.stubEnv` (only `test/tandatangan.test.ts`,
   `test/rantaian-klien.test.ts`, `test/buy-hos.test.ts`) and pass `SELARAS_HIDUP: '1'` in an injected env object,
   never in `process.env`. Keys in tests are generated per run and written to a fresh temp folder.
-- **Each guard is one marked line** (`// PAGAR:kering`, `hidup`, `ujian`, `hidup-klien`). The project gate deletes
+- **Each guard is one marked line** (`// PAGAR:kering`, `hidup`, `ujian`, `hidup-klien`, `hidup-buy`, `buy-home`). The project gate deletes
   each marked line in a copy and requires the targeted tests to fail.
+- **Wallet B (buy CLI).** `config/bajet.json` `dompet_b` names two BUY_HOME folders: `home` for mainnet
+  (`~/.config/selaras/buy-home-mainnet`, checked at load to be outside the repository, because it will hold the
+  imported key and the repository is going public) and `home_sandbox` (`dalaman/pasang/buy-home`, relative to the
+  repository, the folder the sandbox account already uses). `jalanBuy` always sets `BUY_HOME` itself, so an inherited
+  value cannot point mainnet at the sandbox folder or the other way round. Calls whose first argument is `--sandbox`
+  run as before with no new guard. Every other call is mainnet: the two switches run first (`// PAGAR:hidup-buy`),
+  then a mainnet folder equal to the sandbox one is refused (`// PAGAR:buy-home`), before buy is started.
+- **Guarded import.** `node dist/cli.js buy-import` opens the key through `kunciEjenUntukImportBuy` (every guard
+  above), creates the mainnet folder with mode 0700 and runs
+  `buy setup --import --name <dompet_b.akaun> --network mainnet` with `BUY_KEYSTORE_BACKEND=file`. The key goes on
+  stdin only: never an argument and never the `BUY_IMPORT_KEY` variable; the child gets only `PATH`, `HOME`,
+  `BUY_HOME` and the backend. No overwrite flag is passed, so buy refuses an account name that already exists and
+  the command reports it instead of replacing a key. It prints the address buy reports and whether it matches
+  `dompet_ejen`; the key is never printed. It is built and tested against a fake buy binary only.
 - After the guards, the file must hold a `0x` private key whose address equals `dompet_ejen`; error messages name the
   path or the derived address, never the file contents.
 - `laluan_kunci` is checked at load: it starts with `~/` or `/` and resolves outside the repository.
@@ -42,8 +56,10 @@ line.
 
 - Registration: `daftar(bukaPenandatangan(r, { env: process.env }), klienBaca(r), r, kad.uri_kad)`, run on the host
   with `SELARAS_HIDUP=1` set for that one command.
-- Wallet B import and payments: covered by the buy part of this decision, added with the guarded `buy-import` command.
-  A scheduled run that pays with wallet B needs `SELARAS_HIDUP=1` passed to that container on purpose.
+- Wallet B import: run `node dist/cli.js buy-import` once on the host with `SELARAS_BUY_BIN` and `SELARAS_HIDUP=1`
+  set for that one command, then `buy account cap` for the mainnet account. Never `cat` the key file into buy.
+- Wallet B payments: a scheduled run that pays on mainnet needs `SELARAS_HIDUP=1` passed to that container on
+  purpose, and the mainnet BUY_HOME mounted at the path in `dompet_b.home`.
 - Nothing in the repo (scripts, config, Dockerfile, `vitest.config.ts`) sets `SELARAS_HIDUP=1`.
 
 ## Consequences

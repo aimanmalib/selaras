@@ -23,6 +23,8 @@ All notable changes to Selaras are listed here. Dates are UTC.
   payments and site writes, a model extractor checked by code, and roll-back (decision 0007).
 - 2026-12-04: one guarded way to open the agent key for mainnet signing: refused during a dry run, on mainnet only with
   `SELARAS_HIDUP=1`, and never outside the temp folder under tests; the key-from-environment loader is removed (decision 0014).
+- 2026-12-04: wallet B keeps mainnet and sandbox in separate buy folders set from `config/bajet.json`; mainnet buy calls
+  need the live switch, and a guarded `buy-import` command hands the agent key to buy on stdin (decision 0014).
 
 ### Fixed
 

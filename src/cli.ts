@@ -2,13 +2,15 @@
 // Command line entry. `larian --semua` is the scheduled run (PRD K23); `undur` (roll back) arrives with the vault (P5).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { REPO_ROOT, loadBajet, loadJadual, loadKad, loadModel, loadRantaian, loadSumber, loadLaman, loadPeti, mayTransact } from './config.js';
+import { REPO_ROOT, homeBuy, loadBajet, loadJadual, loadKad, loadModel, loadRantaian, loadSumber, loadLaman, loadPeti, mayTransact } from './config.js';
 import { kadEjen } from './rantaian/identiti.js';
 import { klienBaca } from './rantaian/klien.js';
 import { bacaBukti, cetak, sahkan, type Nod } from './rantaian/sahkan.js';
 import { http } from 'viem';
 import { bacaBerbayar } from './bayar/bayar.js';
 import { ambilSebenar, avDariEnv, jalanBuy } from './bayar/hos.js';
+import { importKunciBuy } from './bayar/buy-import.js';
+import { PagarKunciError } from './rantaian/tandatangan.js';
 import { baca, rahsiaEnv, tambah } from './lejar/lejar.js';
 import { bacaPos } from './sumber/instagram.js';
 import { loadSaluran } from './ejen/saluran-config.js';
@@ -74,7 +76,7 @@ export async function bacaanUji(args: string[], root = REPO_ROOT): Promise<numbe
   const hariIni = baca(folder).filter((b) => b.laman === 'contoh' && b.masa.startsWith(kini.toISOString().slice(0, 10)));
   const k = await bacaBerbayar(
     { bajet, sumber, rantaian: loadRantaian(root) },
-    { ambil: ambilSebenar, jalan: jalanBuy(), av: avDariEnv(), tulis: (b) => tambah(folder, b, rahsia), kini: () => kini },
+    { ambil: ambilSebenar, jalan: jalanBuy(process.env, homeBuy(bajet.dompet_b, root)), av: avDariEnv(), tulis: (b) => tambah(folder, b, rahsia), kini: () => kini },
     {
       larian: `uji-${kini.toISOString()}`,
       laman: 'contoh',
@@ -89,6 +91,24 @@ export async function bacaanUji(args: string[], root = REPO_ROOT): Promise<numbe
   const pos = k.hasil?.jenis === 'bayar' && userId ? bacaPos(k.hasil.jawapan).pos.length : null;
   console.log(JSON.stringify({ jenis: k.baris.jenis, dompet: k.baris.dompet, jumlah: k.baris.jumlah ?? null, hash: k.baris.hash ?? null, kod: k.baris.kod ?? null, pos }));
   return k.baris.jenis === 'bayar' ? 0 : 1;
+}
+
+/**
+ * `buy-import`: puts the agent key into the mainnet BUY_HOME for wallet B (decision 0014). Every guard of the key module
+ * applies; it is meant to be run once on the host by whoever sets the live switch. Prints the address, never the key.
+ */
+export async function importBuy(root = REPO_ROOT): Promise<number> {
+  const bajet = loadBajet(root);
+  try {
+    const h = await importKunciBuy(loadRantaian(root), bajet.dompet_b, homeBuy(bajet.dompet_b, root));
+    console.log(JSON.stringify({ kod: h.kod, alamat: h.alamat, sepadan: h.sepadan }));
+    if (h.kod !== 0) console.error(h.stderr);
+    return h.kod === 0 && h.sepadan ? 0 : 1;
+  } catch (e) {
+    if (!(e instanceof PagarKunciError)) throw e;
+    console.error(`buy-import refused (${e.kod}): ${e.message}`);
+    return 2;
+  }
 }
 
 export async function main(argv: string[]): Promise<number> {
@@ -118,7 +138,8 @@ export async function main(argv: string[]): Promise<number> {
     return h.rc;
   }
   if (cmd === 'contoh-akaun') return akaunContoh(argv.slice(1));
-  console.log('usage: selaras <version|config|verify|agent-json|serve|larian --semua|contoh-akaun --email <e> --out <file>|read-test --sandbox --user-id <id>|--username <name>|--smoke>');
+  if (cmd === 'buy-import') return importBuy();
+  console.log('usage: selaras <version|config|verify|agent-json|serve|larian --semua|contoh-akaun --email <e> --out <file>|read-test --sandbox --user-id <id>|--username <name>|--smoke|buy-import>');
   return cmd === 'help' || cmd === '--help' ? 0 : 2;
 }
 
