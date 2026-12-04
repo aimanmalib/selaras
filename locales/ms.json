@@ -37,5 +37,7 @@
   "owner.approve": "⏰ Selaras: notis baharu sedia untuk {laman}. Semak dan luluskan: {url}",
   "owner.done": "Selaras: notis {laman} disimpan dan disemak dari luar.",
   "owner.verify_failed": "Selaras: notis {laman} tidak kelihatan selepas disimpan. Teks lama dipulihkan sekali; sila semak laman.",
-  "owner.stopped": "Selaras: larian untuk {laman} berhenti ({sebab}). Tiada apa diubah."
+  "owner.stopped": "Selaras: larian untuk {laman} berhenti ({sebab}). Tiada apa diubah.",
+  "owner.unknown": "Selaras: simpanan notis {laman} tidak selesai dengan bersih ({sebab}), jadi ia mungkin sudah atau belum ada di laman. Larian seterusnya menyemak laman dahulu sebelum berbuat apa-apa; sila semak juga.",
+  "owner.rollback_failed": "Selaras: notis {laman} tidak kelihatan selepas disimpan, dan teks lama tidak berjaya dipulihkan ({sebab}). Sila semak laman sekarang."
 }

@@ -78,7 +78,7 @@ export function putuskan(stor: StorKelulusan, token: string, lulus: boolean, kin
   if (lulus && suntingan) {
     const teks = { ms: suntingan.ms.trim(), en: suntingan.en.trim() };
     if ([teks.ms, teks.en].some((s) => [...s].length > panjangMaks)) throw new RalatKelulusan('teks_terlalu_panjang');
-    if (teks.ms === '' && teks.en !== '') throw new RalatKelulusan('teks_kosong');
+    if (teks.ms === '' || teks.en === '') throw new RalatKelulusan('teks_kosong');
     r.kerja.teks = teks;
   }
   const semua = stor.semua().map((x) => (x.cincang === r.cincang ? { ...r, status: (lulus ? 'lulus' : 'ditolak') as StatusKelulusan } : x));

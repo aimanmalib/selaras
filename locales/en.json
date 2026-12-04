@@ -37,5 +37,7 @@
   "owner.approve": "⏰ Selaras: a new notice is ready for {laman}. Check and approve: {url}",
   "owner.done": "Selaras: the {laman} notice was saved and checked from outside.",
   "owner.verify_failed": "Selaras: the {laman} notice did not show up after saving. The old text was put back once; please check the website.",
-  "owner.stopped": "Selaras: the run for {laman} stopped ({sebab}). Nothing was changed."
+  "owner.stopped": "Selaras: the run for {laman} stopped ({sebab}). Nothing was changed.",
+  "owner.unknown": "Selaras: saving the {laman} notice did not finish cleanly ({sebab}), so it may or may not be on the website. The next run checks the website before doing anything; please have a look too.",
+  "owner.rollback_failed": "Selaras: the {laman} notice did not show up after saving, and putting the old text back did not succeed ({sebab}). Please check the website now."
 }

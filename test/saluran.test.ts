@@ -114,6 +114,15 @@ describe('approval tokens (5.7)', () => {
     expect(() => putuskan(stor, token, true, kini, 120)).toThrow(expect.objectContaining({ kod: 'sudah_diguna' }));
   });
 
+  it('refuses an edit that empties either language', () => {
+    const stor = new StorKelulusan(path.join(sementara(), 'kel.json'));
+    const { token } = ciptaKelulusan(stor, kerja, kini, 72);
+    for (const suntingan of [{ ms: 'Tutup esok', en: ' ' }, { ms: '', en: 'Closed' }, { ms: '', en: '' }]) {
+      expect(() => putuskan(stor, token, true, kini, 120, suntingan)).toThrow(expect.objectContaining({ kod: 'teks_kosong' }));
+    }
+    expect(lulusBelumDilaksana(stor, 'ujian')).toEqual([]);
+  });
+
   it('expires after the configured hours and refuses unknown tokens', () => {
     const stor = new StorKelulusan(path.join(sementara(), 'kel.json'));
     const { token } = ciptaKelulusan(stor, kerja, kini, 72);

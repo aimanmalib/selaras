@@ -8,7 +8,7 @@ import { t, type Lang, type Messages } from '../i18n.js';
 import type { Keluaran } from '../bayar/bayar.js';
 import { baris as buatBaris, type Baris, type JenisBaris } from '../lejar/lejar.js';
 import { bacaPos, dalamTempoh, type Pos } from '../sumber/instagram.js';
-import { Dihentikan, KOD_HENTI, damaiTertunggak, laksanaSekali, type StorNiat } from '../dasar/pintu.js';
+import { Dihentikan, KOD_HENTI, damaiTertunggak, laksanaSekali, type StatusNiat, type StorNiat } from '../dasar/pintu.js';
 import { RalatEkstrak } from '../ekstrak/model.js';
 import { hariIni, masalahCalon, tarikhPanjang, teksNotis, type Calon } from '../ekstrak/sahkan.js';
 import type { HasilPandu } from '../laman/pandu.js';
@@ -84,47 +84,86 @@ function larianHariIni(d: Bergantung): number {
   return new Set(d.lejar().filter((b) => b.laman === d.laman.id && b.masa.startsWith(hari) && b.jenis === 'larian').map((b) => b.larian)).size;
 }
 
+interface HasilTulis {
+  /** null = the save itself failed or timed out: the outcome is unknown until the next run reconciles it. */
+  status: StatusNiat | null;
+  rekod: unknown;
+  kod: string | null;
+}
+
+/** Every site write goes through here: the stop switch right before the save and an intent on disk (K24). */
+async function tulisPintu(d: Bergantung, teks: Teks, kunci: string): Promise<HasilTulis> {
+  let rekod: unknown = null;
+  let kod: string | null = null;
+  const status = await laksanaSekali(d.storNiat, {
+    pintu: 'selaras-ubah-laman',
+    kunci,
+    laluanHenti: d.laluanHenti,
+    jangka: cincangTeks(teks),
+    kini: d.kini,
+    hantar: async () => {
+      const h = await d.tulis(teks);
+      rekod = h.rekod;
+      if (!h.ok) {
+        kod = h.kod_ralat ?? 'tulis_gagal';
+        throw new Error(kod);
+      }
+    },
+    sudahKeluar: async () => sama(await d.bacaAwam(), teks),
+  }).catch((err: unknown) => {
+    if (err instanceof Dihentikan) throw err;
+    return null;
+  });
+  return { status, rekod, kod };
+}
+
+/** K15: one attempt to put the old value back through the same door; the owner is told what really happened. */
+async function pulihkan(k: Konteks, kerja: Kerja, lama: Teks, dibaca: Teks): Promise<void> {
+  const { d } = k;
+  const kunci = kunciUbah(d.laman.id, `g${kerja.id}`, lama);
+  let g: HasilTulis;
+  try {
+    g = await tulisPintu(d, lama, kunci);
+  } catch (err) {
+    if (err instanceof Dihentikan) {
+      k.tulis('ralat', { kerja: kerja.id, kod: 'undur-ditahan' });
+      k.pemilik('owner.rollback_failed', { sebab: 'henti' }, true);
+    }
+    throw err;
+  }
+  if (g.status !== 'selesai') {
+    k.tulis('ralat', { kerja: kerja.id, kod: 'undur-gagal', sebab: g.kod ?? g.status ?? 'tulis_gagal', rekod_sesi: g.rekod });
+    k.pemilik('owner.rollback_failed', { sebab: g.kod ?? g.status ?? 'tulis_gagal' }, true);
+    return;
+  }
+  k.tulis('ubah', { kerja: kerja.id, slot: SLOT, nilai_lama: dibaca, nilai_baharu: lama, kunci_niat: kunci, rekod_sesi: g.rekod, undur: true, sebab: 'gagal-sah' });
+  if (!sama(await d.bacaAwam(), lama)) {
+    k.tulis('ralat', { kerja: kerja.id, kod: 'undur-gagal-sah' });
+    k.pemilik('owner.rollback_failed', { sebab: 'gagal-sah' }, true);
+    return;
+  }
+  k.pemilik('owner.verify_failed', {}, true);
+}
+
 /** Steps 7–9 for one job: write through the vault (behind the stop switch and an intent), check, roll back once, receipt. */
 async function laksana(k: Konteks, kerja: Kerja, undur = false): Promise<boolean> {
   const { d } = k;
   const lama = await d.bacaAwam();
   const kunci = kunciUbah(d.laman.id, undur ? `u${kerja.id}` : kerja.id, kerja.teks);
-  let rekod: unknown = null;
-  let kodRalat: string | null = null;
-  const status = await laksanaSekali(d.storNiat, {
-    pintu: 'selaras-ubah-laman',
-    kunci,
-    laluanHenti: d.laluanHenti,
-    jangka: cincangTeks(kerja.teks),
-    kini: d.kini,
-    hantar: async () => {
-      const h = await d.tulis(kerja.teks);
-      rekod = h.rekod;
-      if (!h.ok) {
-        kodRalat = h.kod_ralat ?? 'tulis_gagal';
-        throw new Error(kodRalat);
-      }
-    },
-    sudahKeluar: async () => sama(await d.bacaAwam(), kerja.teks),
-  }).catch((err: unknown) => {
-    if (err instanceof Dihentikan) throw err;
-    return null;
-  });
-  if (status === null || status === 'perlu-semakan') {
-    k.tulis('ralat', { kerja: kerja.id, kod: kodRalat ?? 'perlu-semakan', rekod_sesi: rekod });
-    k.pemilik('owner.stopped', { sebab: kodRalat ?? 'perlu-semakan' }, true);
+  const w = await tulisPintu(d, kerja.teks, kunci);
+  if (w.status !== 'selesai') {
+    const sebab = w.kod ?? w.status ?? 'tulis_gagal';
+    k.tulis('ralat', { kerja: kerja.id, kod: sebab, rekod_sesi: w.rekod });
+    // The save may or may not have reached the site: never say "nothing was changed" here.
+    k.pemilik('owner.unknown', { sebab }, true);
     return false;
   }
-  k.tulis('ubah', { kerja: kerja.id, slot: SLOT, nilai_lama: lama, nilai_baharu: kerja.teks, kunci_niat: kunci, rekod_sesi: rekod, undur });
+  k.tulis('ubah', { kerja: kerja.id, slot: SLOT, nilai_lama: lama, nilai_baharu: kerja.teks, kunci_niat: kunci, rekod_sesi: w.rekod, undur });
   const selepas = await d.bacaAwam();
   if (!sama(selepas, kerja.teks)) {
     k.tulis('ralat', { kerja: kerja.id, kod: 'gagal-sah', dijangka: kerja.teks, dibaca: selepas });
-    if (!undur) {
-      // K15: one attempt to put the old value back, then stop and tell the owner.
-      await d.tulis(lama).catch(() => null);
-      k.tulis('ubah', { kerja: kerja.id, slot: SLOT, nilai_lama: selepas, nilai_baharu: lama, undur: true, sebab: 'gagal-sah' });
-    }
-    k.pemilik('owner.verify_failed', {}, true);
+    if (undur) k.pemilik('owner.rollback_failed', { sebab: 'gagal-sah' }, true);
+    else await pulihkan(k, kerja, lama, selepas);
     return false;
   }
   k.tulis('sah', { kerja: kerja.id, slot: SLOT, nilai: selepas });

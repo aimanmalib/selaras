@@ -18,6 +18,10 @@ leaves open where each outside effect lives, how an intent is keyed, and how not
   `ubah-<site>-notice-<value hash>-<job id>`, so one job never writes twice while a later job may write an earlier value
   again (needed by `undur`). An intent left "sending" by a crash is settled at the start of the next run by asking the
   outside: the ledger's payment line, or the hash of the public site value. Unconfirmed = held for checking, never resent.
+- The automatic roll-back after a failed outside check (K15) is a write like any other: it goes through the
+  `selaras-ubah-laman` door with its own intent key (`g<job id>`), so the stop switch can still halt it. The ledger gets a
+  roll-back `ubah` line only when that save succeeded; otherwise a `ralat` line, and the owner is told the old text was
+  not put back. A save whose outcome is unknown (timeout, error after the click) is never reported as "nothing changed".
 - The model (`config/model.json`, Haiku class) reads one caption as tagged data and answers in a JSON schema. A counter in
   `state/` caps calls per UTC day. Its candidates pass `src/ekstrak/sahkan.ts`: the quote must be in the caption, the
   date a real day from today to 60 days ahead in shop time, the reason short and free of links and handles. Notice text

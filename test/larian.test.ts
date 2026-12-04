@@ -30,6 +30,8 @@ interface Pilihan {
   laman?: Laman;
   ekstrak?: Bergantung['ekstrak'];
   tulisRosak?: 'selepas-simpan' | 'tidak-kekal';
+  /** Turn the owner's stop switch on at a point inside the run (after the paid read, or after the first save). */
+  hentiSelepas?: 'baca' | 'tulis';
 }
 
 function sedia(p: Pilihan = {}) {
@@ -63,6 +65,7 @@ function sedia(p: Pilihan = {}) {
       bayaran += 1;
       const b = baris('bayar', 'x', laman.id, { dompet: 'B', kunci_idempoten: `baca-${laman.id}-posts-20261204-${n}`, hash: '0xabc' }, kini);
       lejar.push(b);
+      if (p.hentiSelepas === 'baca') writeFileSync(path.join(dir, 'henti'), '');
       return { baris: b, hasil: { jenis: 'bayar', dompet: 'B', hash: '0xabc', jumlah: '0.005', token: 'USDC', rangkaian: 'celo-sepolia', statusHttp: 200, jawapan } };
     },
     ...(p.ekstrak ? { ekstrak: p.ekstrak } : {}),
@@ -71,6 +74,7 @@ function sedia(p: Pilihan = {}) {
       const h = await tulisSlot(peti, pandu, 'notice', nilai, 140);
       if (p.tulisRosak === 'selepas-simpan') return { ...h, ok: false, kod_ralat: 'request_timeout' };
       if (p.tulisRosak === 'tidak-kekal') delete palsu.tetapan.notice;
+      if (p.hentiSelepas === 'tulis') writeFileSync(path.join(dir, 'henti'), '');
       return h;
     },
     resit: async (r) => {
@@ -206,6 +210,49 @@ describe('outside check and roll-back (K6, K15)', () => {
     expect(s.lejar.some((b) => b.jenis === 'ralat' && b.kod === 'gagal-sah')).toBe(true);
     expect(s.simpan()).toBe(2);
     expect(s.notis.at(-1)).toMatchObject({ tahap: 'warn', pemilik: 'suruh-hantar' });
+    // The roll-back is a write like any other: it has its own intent on disk.
+    expect(Object.values(s.d.storNiat.baca()).filter((n) => n.pintu === 'selaras-ubah-laman')).toHaveLength(2);
+    expect(s.lejar.filter((b) => b.jenis === 'ubah').map((b) => b.undur)).toEqual([false, true]);
+  });
+
+  it('a roll-back whose save fails is not logged as a change, and the owner is not told the old text is back', async () => {
+    const s = sedia({ tulisRosak: 'tidak-kekal' });
+    let kali = 0;
+    const asal = s.d.tulis;
+    s.d.tulis = async (n) => ((kali += 1), kali === 1 ? asal(n) : { ...(await asal(n)), ok: false, kod_ralat: 'request_timeout' });
+    await larian(s.d, 'r1');
+    expect(s.lejar.filter((b) => b.jenis === 'ubah').map((b) => b.undur)).toEqual([false]);
+    expect(s.lejar.some((b) => b.jenis === 'ralat' && b.kod === 'undur-gagal')).toBe(true);
+    expect(s.notis.at(-1)?.mesej).toContain('tidak berjaya dipulihkan');
+  });
+});
+
+describe('stop switch right before each outside action (K24)', () => {
+  it('stop turned on during the paid read: no write, exit 5', async () => {
+    const s = sedia({ hentiSelepas: 'baca' });
+    const h = await larian(s.d, 'r1');
+    expect(s.bayaran()).toBe(1);
+    expect(h.rc).toBe(KOD_HENTI);
+    expect(s.simpan()).toBe(0);
+    expect(jenis(s.lejar).at(-1)).toBe('ditahan');
+  });
+
+  it('stop turned on after a save that failed its check: no roll-back write, exit 5, owner told', async () => {
+    const s = sedia({ tulisRosak: 'tidak-kekal', hentiSelepas: 'tulis' });
+    const h = await larian(s.d, 'r1');
+    expect(h.rc).toBe(KOD_HENTI);
+    expect(s.simpan()).toBe(1);
+    expect(s.lejar.filter((b) => b.jenis === 'ubah')).toHaveLength(1);
+    expect(s.lejar.some((b) => b.jenis === 'ralat' && b.kod === 'undur-ditahan')).toBe(true);
+    expect(s.notis.at(-1)?.mesej).toContain('tidak berjaya dipulihkan');
+  });
+
+  it('a save that may have gone through is not reported as "nothing changed"', async () => {
+    const s = sedia({ tulisRosak: 'selepas-simpan' });
+    await larian(s.d, 'r1');
+    const m = s.notis.at(-1)?.mesej ?? '';
+    expect(m).not.toContain('Tiada apa diubah');
+    expect(m).toContain('mungkin sudah atau belum');
   });
 
   it('`undur` puts back the value a job replaced', async () => {

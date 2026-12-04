@@ -21,3 +21,9 @@ All notable changes to Selaras are listed here. Dates are UTC.
   credential filter, and `selaras read-test --sandbox` for one test-funds read (decision 0006).
 - 2026-12-04: the run pipeline (steps 0–10) with owner approval links, a stop switch and crash-safe intents for
   payments and site writes, a model extractor checked by code, and roll-back (decision 0007).
+
+### Fixed
+
+- 2026-12-04: the automatic roll-back now passes the stop switch and writes an intent like any other site write; a failed
+  roll-back is logged as an error and reported truthfully, and a save with an unknown outcome is no longer reported as
+  "nothing changed". Approval edits that empty either language are refused.
