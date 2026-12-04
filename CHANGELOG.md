@@ -19,3 +19,5 @@ All notable changes to Selaras are listed here. Dates are UTC.
 - 2026-12-03: payments: the 402 quote reader, deterministic idempotency keys, wallet A through the Agent Vault proxy,
   wallet B through the `buy` CLI, the `av-dahulu` wallet policy with a budget guard, the append-only ledger with a
   credential filter, and `selaras read-test --sandbox` for one test-funds read (decision 0006).
+- 2026-12-04: the run pipeline (steps 0–10) with owner approval links, a stop switch and crash-safe intents for
+  payments and site writes, a model extractor checked by code, and roll-back (decision 0007).

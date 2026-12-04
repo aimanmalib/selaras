@@ -32,5 +32,10 @@
   "peti.payment_released": "Bayaran yang ditahan telah dilepaskan. Tiada caj dibuat.",
   "peti.egress_unavailable": "Laluan rangkaian peti sedang terputus. Cuba lagi dalam {saat} saat.",
   "resit.label": "Resit ejen sendiri, bukan penggunaan orang luar",
-  "resit.hash": "Cincang rekod kerja"
+  "resit.hash": "Cincang rekod kerja",
+  "notice.checked": "Selaras menyemak @{akaun} pada {masa}: pos terkini {tarikh}.",
+  "owner.approve": "⏰ Selaras: notis baharu sedia untuk {laman}. Semak dan luluskan: {url}",
+  "owner.done": "Selaras: notis {laman} disimpan dan disemak dari luar.",
+  "owner.verify_failed": "Selaras: notis {laman} tidak kelihatan selepas disimpan. Teks lama dipulihkan sekali; sila semak laman.",
+  "owner.stopped": "Selaras: larian untuk {laman} berhenti ({sebab}). Tiada apa diubah."
 }

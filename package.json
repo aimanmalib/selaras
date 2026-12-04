@@ -33,6 +33,7 @@
     "vitest": "^3.2.7"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@celo/attribution-tags": "^0.7.0",
     "viem": "^2.58.8"
   }

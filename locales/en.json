@@ -32,5 +32,10 @@
   "peti.payment_released": "The held payment was released. Nothing was charged.",
   "peti.egress_unavailable": "The vault's network route is down. Try again in {saat} seconds.",
   "resit.label": "Agent's own receipt, not outside usage",
-  "resit.hash": "Work record hash"
+  "resit.hash": "Work record hash",
+  "notice.checked": "Selaras checked @{akaun} at {masa}: latest post {tarikh}.",
+  "owner.approve": "⏰ Selaras: a new notice is ready for {laman}. Check and approve: {url}",
+  "owner.done": "Selaras: the {laman} notice was saved and checked from outside.",
+  "owner.verify_failed": "Selaras: the {laman} notice did not show up after saving. The old text was put back once; please check the website.",
+  "owner.stopped": "Selaras: the run for {laman} stopped ({sebab}). Nothing was changed."
 }

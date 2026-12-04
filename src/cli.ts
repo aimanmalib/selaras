@@ -11,6 +11,7 @@ import { bacaBerbayar } from './bayar/bayar.js';
 import { ambilSebenar, avDariEnv, jalanBuy } from './bayar/hos.js';
 import { baca, rahsiaEnv, tambah } from './lejar/lejar.js';
 import { bacaPos } from './sumber/instagram.js';
+import { loadSaluran } from './ejen/saluran-config.js';
 
 export function version(root = REPO_ROOT): string {
   const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string };
@@ -27,6 +28,7 @@ export function checkConfig(root = REPO_ROOT): string[] {
   loadLaman('contoh', root);
   loadPeti(root);
   loadKad(root);
+  loadSaluran(root);
   return [
     'config: OK',
     `chain: ${r.nama} (${r.rantai_id})`,

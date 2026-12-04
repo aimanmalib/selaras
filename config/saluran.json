@@ -1,0 +1,25 @@
+{
+  "kelulusan": {
+    "tamat_jam": 72,
+    "panjang_maks": 120,
+    "url_asas": "https://selaras.sasateguh.com/lulus/"
+  },
+  "ekstrak": {
+    "hari_depan_maks": 60,
+    "sebab_maks": 60,
+    "token_maks": 1024
+  },
+  "nota": {
+    "env": "SELARAS_NOTA",
+    "sejak": "2026-12-02T07:00:00Z",
+    "awalan": "selaras "
+  },
+  "keadaan": {
+    "notis": "state/notis-keluar.jsonl",
+    "niat": "state/niat.json",
+    "kelulusan": "state/kelulusan.json",
+    "panggilan_model": "state/panggilan-model.json",
+    "nota_diproses": "state/nota-diproses.json"
+  },
+  "henti_lalai": "~/.local/state/peranan/henti"
+}
