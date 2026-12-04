@@ -1,6 +1,6 @@
-# 0009 — First deploy: one container, Traefik file route, held rollback image
+# 0009: First deploy: one container, Traefik file route, held rollback image
 
-Date: 2026-12-04 · Status: accepted
+Date: 2026-12-04. Status: accepted.
 
 ## Context
 The demo has to answer at `https://selaras.sasateguh.com` on a host shared with many other sites. The plan asks for a
