@@ -6,7 +6,7 @@ import path from 'node:path';
 
 export const JENIS_BARIS = [
   'larian', 'bayar', 'pos', 'cadangan', 'kelulusan', 'ubah', 'sah', 'resit', 'ditahan', 'ditolak-bajet', 'ditolak-had',
-  'menunggu-pemilik', 'harga-berubah', 'tiada-tindakan', 'sudah-selaras', 'ralat',
+  'menunggu-pemilik', 'harga-berubah', 'tiada-tindakan', 'sudah-selaras', 'ralat', 'ejen-luar',
 ] as const;
 export type JenisBaris = (typeof JENIS_BARIS)[number];
 

@@ -1,0 +1,11 @@
+{
+  "hidup": false,
+  "rangkaian": "mainnet",
+  "umur_min": 18,
+  "ofac": true,
+  "sybil_had": 10,
+  "kuota_sehari_per_manusia": 3,
+  "laluan_kunci_ejen": "~/.config/selaras/self-agent.key",
+  "fail_kuota": "state/identiti/kuota.json",
+  "laman_dibenar": ["contoh"]
+}

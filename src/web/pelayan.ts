@@ -13,6 +13,10 @@ import { loadTetapanAwal, loadWeb, type WebConfig } from './web-config.js';
 import { StorKelulusan } from '../ejen/kelulusan.js';
 import { laluanKeadaan, loadSaluran, type Saluran } from '../ejen/saluran-config.js';
 import { daftarPapan, halaman } from './papan.js';
+import { tambah } from '../lejar/lejar.js';
+import { loadIdentiti } from '../identiti/identiti-config.js';
+import { buatPengesah, daftarGerbangManusia, type GerbangDeps, type Pengesah, type SemakLaman } from '../identiti/gerbang-manusia.js';
+import { StorKuota } from '../identiti/kuota.js';
 
 export interface Konteks {
   web: WebConfig;
@@ -31,6 +35,8 @@ export interface Konteks {
   kelulusan: StorKelulusan;
   saluran: Saluran;
   jam: () => number;
+  /** POST /api/agen/semak (Self Agent ID gate); folder of its ledger lines is folderLejar. */
+  agen: Omit<GerbangDeps, 'mesej' | 'tulisLejar' | 'kini'>;
 }
 
 export interface ContohLejar {
@@ -59,6 +65,11 @@ export interface PilihanApp {
   folderLejar?: string;
   failKelulusan?: string;
   jam?: () => number;
+  /** Test seams for the Self Agent ID gate; production builds the SDK verifier from config/identiti.json. */
+  pengesah?: Pengesah | null;
+  semakAgen?: SemakLaman | null;
+  failKuota?: string;
+  identitiHidup?: boolean;
 }
 
 const CSP = [
@@ -114,7 +125,16 @@ export function binaKonteks(p: PilihanApp = {}): Konteks {
   const folder = p.folderContoh ?? path.join(root, web.contoh.folder);
   const bajet = loadBajet(root);
   const saluran = loadSaluran(root);
+  const asal = loadIdentiti(root);
+  const identiti = p.identitiHidup === undefined ? asal : { ...asal, hidup: p.identitiHidup };
   return {
+    agen: {
+      identiti,
+      pengesah: p.pengesah !== undefined ? p.pengesah : identiti.hidup ? buatPengesah(identiti) : null,
+      // The paid check is wired when the mainnet payment path exists (PS3); until then a verified agent gets 503, nothing is paid.
+      semak: p.semakAgen ?? null,
+      kuota: new StorKuota(p.failKuota ?? path.join(root, identiti.fail_kuota), identiti.kuota_sehari_per_manusia),
+    },
     root,
     folderLejar: p.folderLejar ?? path.join(root, bajet.lejar.folder),
     kelulusan: new StorKelulusan(p.failKelulusan ?? laluanKeadaan(saluran, 'kelulusan', root)),
@@ -165,5 +185,6 @@ export function binaApp(k: Konteks): FastifyInstance {
 
   daftarPapan(app, k);
   daftarContoh(app, k);
+  daftarGerbangManusia(app, { ...k.agen, mesej: k.mesej, tulisLejar: (b) => tambah(k.folderLejar, b), kini: () => new Date(k.jam()) });
   return app;
 }

@@ -265,5 +265,13 @@
   "lulus.err_sudah_diguna": "Pautan ini sudah digunakan. Setiap pautan berfungsi sekali.",
   "lulus.err_luput": "Pautan ini sudah luput. Ejen akan menghantar yang baharu pada larian seterusnya.",
   "lulus.err_teks_terlalu_panjang": "Satu teks terlalu panjang. Kembali dan pendekkan.",
-  "lulus.err_teks_kosong": "Satu teks kosong. Kembali dan isi kedua-duanya."
+  "lulus.err_teks_kosong": "Satu teks kosong. Kembali dan isi kedua-duanya.",
+  "agen.tutup": "Titik ini belum dibuka.",
+  "agen.tiada_bukti": "Pengepala Self Agent ID bertandatangan diperlukan: hanya ejen yang ada manusia disahkan di belakangnya mendapat jawapan.",
+  "agen.tidak_sah": "Ejen tidak diterima: {sebab}",
+  "agen.tiada_manusia": "Tiada bukti manusia dipautkan kepada ejen ini.",
+  "agen.laman_salah": "Hantar {\"laman\": \"<id laman>\"} bagi laman yang disemak titik ini.",
+  "agen.kuota": "Had harian dicapai: {had} jawapan setiap orang sehari, dikongsi semua ejen orang itu.",
+  "agen.tidak_tersedia": "Semakan tidak tersedia sekarang. Tiada bayaran dibuat; cuba lagi nanti.",
+  "jenis.ejen-luar": "Ejen luar"
 }

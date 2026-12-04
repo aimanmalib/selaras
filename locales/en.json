@@ -265,5 +265,13 @@
   "lulus.err_sudah_diguna": "This link was already used. Each link works once.",
   "lulus.err_luput": "This link has expired. The agent will send a new one on its next run.",
   "lulus.err_teks_terlalu_panjang": "A text is too long. Go back and shorten it.",
-  "lulus.err_teks_kosong": "A text is empty. Go back and fill in both."
+  "lulus.err_teks_kosong": "A text is empty. Go back and fill in both.",
+  "agen.tutup": "This endpoint is not open.",
+  "agen.tiada_bukti": "Signed Self Agent ID headers are required: only agents with a verified human behind them get an answer.",
+  "agen.tidak_sah": "Agent not accepted: {sebab}",
+  "agen.tiada_manusia": "No human proof is linked to this agent.",
+  "agen.laman_salah": "Send {\"laman\": \"<site id>\"} for a site this endpoint checks.",
+  "agen.kuota": "Daily limit reached: {had} answers per person per day, shared by all of that person's agents.",
+  "agen.tidak_tersedia": "The check is not available right now. Nothing was paid; try again later.",
+  "jenis.ejen-luar": "Outside agent"
 }
