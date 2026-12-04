@@ -1,7 +1,7 @@
 // The ONE way to open the agent key (decision 0014). Every mainnet signature starts here.
 // Three guards run before the key file is touched, each its own line so a mutation test can remove it:
 //   SELARAS_KERING set (dry run, tests) → refuse before any file is read;
-//   mainnet without SELARAS_HIDUP=1 from the caller → refuse;
+//   mainnet unless the caller sets SELARAS_HIDUP to "1" → refuse;
 //   under Vitest, a key path outside the system temp folder → refuse (tests never reach the real key).
 import { readFileSync } from 'node:fs';
 import os from 'node:os';

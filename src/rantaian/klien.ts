@@ -37,7 +37,7 @@ export function klienBaca(r: Pick<Rantaian, 'rantai_id' | 'rpc'>, angkut: Transp
 
 /**
  * Build the agent's signing client. Throws before any network call while dry-run is set, on mainnet without
- * SELARAS_HIDUP=1, or when the attribution tag is missing, so no untagged or unintended transaction can be sent
+ * SELARAS_HIDUP set to "1", or when the attribution tag is missing, so no untagged or unintended transaction can be sent
  * whatever the source of the account. Callers outside tests go through bukaPenandatangan.
  */
 export function bukaDompet(r: Pick<Rantaian, 'rantai_id' | 'rpc' | 'kod_atribusi'>, akaun: Account, angkut: Transport = angkutBaca(r), env: NodeJS.ProcessEnv = process.env) {
