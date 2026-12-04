@@ -36,12 +36,17 @@
       cx.fillStyle = ink; cx.font = "400 13px 'Geist Mono', monospace";
       cx.fillText(txt.slice(0, Math.ceil(txt.length * p)), left, yy);
       if (p < 1) return;
-      var ax = left + colW + 64; cx.textAlign = "right"; cx.fillText(r[2], ax, yy); cx.textAlign = "left";
+      // The stamp is as wide as its label and the amount column moves left when the canvas is narrow,
+      // so the stamp never runs past the right edge (phones, and the longer Malay labels).
+      var label = r[3] ? data.ok : data.had;
+      cx.font = "800 12px Figtree, sans-serif"; var sw = cx.measureText(label).width + 16;
+      cx.font = "400 13px 'Geist Mono', monospace";
+      var ax = Math.min(left + colW + 64, w - sw - 26); cx.textAlign = "right"; cx.fillText(r[2], ax, yy); cx.textAlign = "left";
       var s = Math.min(1, (k - start - 600) / 220); if (s <= 0) return;
       var sc = 1.6 - .6 * s, col = r[3] ? accent : refuse;
       cx.save(); cx.translate(ax + 14, yy - 5); cx.rotate(-.09); cx.scale(sc, sc); cx.globalAlpha = Math.min(1, s * 1.4);
-      cx.strokeStyle = col; cx.fillStyle = col; cx.lineWidth = 2.5; cx.strokeRect(0, -11, 62, 22);
-      cx.font = "800 12px Figtree, sans-serif"; cx.fillText(r[3] ? data.ok : data.had, 8, 5); cx.restore();
+      cx.strokeStyle = col; cx.fillStyle = col; cx.lineWidth = 2.5; cx.strokeRect(0, -11, sw, 22);
+      cx.font = "800 12px Figtree, sans-serif"; cx.fillText(label, 8, 5); cx.restore();
     });
     if (!still) requestAnimationFrame(draw);
   }
