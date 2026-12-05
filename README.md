@@ -145,7 +145,8 @@ Vault, and the agent works with tokens.
 - **Quality of the integration:** Agent Vault holds the only key to the website and the card; see "What Agent Vault does here"
   and `src/peti/`.
 - **Innovation and value:** a shop updates its website by doing what it already does, posting on Instagram.
-- **Named user and a real job:** the restaurant above, once it agrees; the job is keeping closures and special hours correct.
+- **Named user and a real job:** the restaurant above, once it agrees; the job is putting each closure or change of hours it
+  announces onto its website as the shop notice.
 - **Real use:** each run pays for its read on Celo; the [ledger](https://selaras.sasateguh.com/lejar) lists every payment with
   its hash.
 
@@ -154,6 +155,8 @@ Vault, and the agent works with tokens.
 - No mainnet payment, agent identity or website change has been recorded yet. Each row of "Evidence at a glance" stays "Not yet
   recorded" until its proof exists.
 - x402 payments are sent by the facilitator, so they do not carry our attribution tag; the transactions the agent sends itself do.
+- Selaras changes one field, the shop notice. A dated closure row on the website was planned but not built before code freeze,
+  so this entry makes no claim about booking forms or search listings.
 - The first user is a client of the builder's studio, not an independent customer. Nobody pays for Selaras.
 - Until the Agent Vault account is connected, the try-it page runs on the fake vault driver and says so on the page.
 

@@ -147,7 +147,8 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 - **Kualiti integrasi:** Agent Vault memegang satu-satunya kunci ke laman dan kad; lihat "Peranan Agent Vault di sini" dan
   `src/peti/`.
 - **Inovasi dan nilai:** kedai mengemas kini lamannya dengan melakukan apa yang sudah dibuatnya, iaitu mengepos di Instagram.
-- **Pengguna bernama dan kerja sebenar:** restoran di atas, selepas ia bersetuju; kerjanya memastikan cuti dan waktu khas betul.
+- **Pengguna bernama dan kerja sebenar:** restoran di atas, selepas ia bersetuju; kerjanya meletakkan setiap pengumuman cuti atau
+  perubahan waktu ke laman sebagai notis kedai.
 - **Penggunaan sebenar:** setiap larian membayar bacaannya di Celo; [lejar](https://selaras.sasateguh.com/ms/lejar) menyenaraikan
   setiap bayaran dengan hashnya.
 
@@ -156,6 +157,8 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 - Belum ada bayaran mainnet, identiti ejen atau perubahan laman yang direkod. Setiap baris "Bukti sekilas" kekal "Belum direkod"
   sehingga buktinya wujud.
 - Bayaran x402 dihantar oleh fasilitator, jadi ia tidak membawa tag atribusi kami; transaksi yang ejen hantar sendiri membawanya.
+- Selaras mengubah satu medan, notis kedai. Baris cuti bertarikh di laman dirancang tetapi tidak dibina sebelum beku kod, jadi
+  entri ini tidak membuat dakwaan tentang borang tempahan atau senarai carian.
 - Pengguna pertama ialah klien studio pembina, bukan pelanggan bebas. Tiada sesiapa membayar untuk Selaras.
 - Selagi akaun Agent Vault belum disambung, halaman cuba berjalan atas pemandu peti palsu dan menyatakannya di halaman itu.
 
