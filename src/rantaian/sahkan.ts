@@ -1,6 +1,7 @@
 // `npm run verify` (PRD §5.8): no keys, public RPC only. Checks the ERC-8004 owner, that every recorded transaction
-// succeeded, that our own transactions carry our attribution code, and that each payment is a token transfer from
-// wallet A or B to the buy recipient for the recorded amount. Several nodes are tried before a check FAILs, because
+// succeeded, that our own transactions carry our attribution code, that the registration emitted the configured id
+// for the agent wallet, and that each payment is a token transfer from wallet A or B to the buy recipient for the
+// recorded amount, sent on chain by the x402 facilitator in config/rantaian.json. Several nodes are tried before a check FAILs, because
 // some nodes return an empty receipt for older transactions (measured 2 Dec 2026).
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -8,6 +9,7 @@ import { verifyTx, type TxClient } from '@celo/attribution-tags';
 import { decodeEventLog, getAddress, parseUnits, type Hash, type Log } from 'viem';
 import { REPO_ROOT, type Rantaian } from '../config.js';
 import { ABI_REGISTRI, ABI_TOKEN } from './abi.js';
+import { idDariResit } from './identiti.js';
 
 export type Dompet = 'ejen' | 'A' | 'B';
 export interface TxBukti {
@@ -20,6 +22,7 @@ export interface TxBukti {
 
 /** One RPC node as verify sees it. A viem PublicClient satisfies this. */
 export interface Nod extends TxClient {
+  getTransaction(a: { hash: Hash }): Promise<{ input?: string; to?: string | null; from?: string } | null | undefined>;
   getTransactionReceipt(a: { hash: Hash }): Promise<{ status: 'success' | 'reverted'; logs: Log[] } | null>;
   readContract(a: { address: `0x${string}`; abi: typeof ABI_REGISTRI; functionName: 'ownerOf'; args: [bigint] }): Promise<`0x${string}`>;
 }
@@ -101,9 +104,24 @@ export async function sahkan(r: Rantaian, bukti: TxBukti[], nod: Nod[]): Promise
       const ok = kod !== null && tag !== null && tag.codes.includes(kod);
       out.push({ ok, teks: `${label}: attribution ${tag ? tag.codes.join(',') : 'none'}${ok ? '' : ` (want ${kod ?? 'a configured code'})`}` });
     }
+    if (t.jenis === 'daftar') {
+      let id: number | null = null;
+      try {
+        id = idDariResit(resit.logs, r);
+      } catch {
+        // no Registered event for the agent wallet
+      }
+      const ok = id !== null && id === r.id_ejen;
+      out.push({ ok, teks: `${label}: Registered id ${id ?? 'none'}${ok ? ' = id_ejen' : ` (want ${r.id_ejen ?? 'id_ejen in config'})`}` });
+    }
     if (t.jenis === 'bayar') {
-      const dari = alamatDompet(t.dompet, r);
-      const ok = dari !== null && t.jumlah !== undefined && adaPindahan(resit.logs, r, dari, t.jumlah);
+      const tx = await pertama(nod, (n) => n.getTransaction({ hash: t.hash }));
+      const dari = tx?.from ? getAddress(tx.from) : null;
+      const okF = dari !== null && dari === getAddress(r.fasilitator_x402);
+      out.push({ ok: okF, teks: `${label}: sent by ${dari ?? 'unreadable'}${okF ? ' = x402 facilitator' : ` (want ${getAddress(r.fasilitator_x402)})`}` });
+
+      const pembayar = alamatDompet(t.dompet, r);
+      const ok = pembayar !== null && t.jumlah !== undefined && adaPindahan(resit.logs, r, pembayar, t.jumlah);
       out.push({ ok, teks: `${label}: transfer ${t.jumlah ?? '?'} from wallet ${t.dompet} to the buy recipient${ok ? '' : ' not found'}` });
     }
   }

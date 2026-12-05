@@ -35,7 +35,7 @@ function nod(d: Dunia): Nod {
   return {
     async getTransaction({ hash }) {
       const t = d.tx?.[hash];
-      return t ? { input: t.input, to: EJEN } : null;
+      return t ? { input: t.input, to: EJEN, from: loadRantaian().fasilitator_x402 } : null;
     },
     async getTransactionReceipt({ hash }) {
       const t = d.tx?.[hash];

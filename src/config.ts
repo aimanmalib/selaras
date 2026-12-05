@@ -47,6 +47,8 @@ export interface Rantaian {
   usdt_kontrak: string;
   usdt_perpuluhan: number;
   penerima_buy: string;
+  /** The address the x402 facilitator settles from (GET https://api.x402.celo.org/supported, `signers`); verify checks every payment against it. */
+  fasilitator_x402: string;
   /** Where the agent key file lives on the host (`~/` or absolute, never inside the repo). Only src/rantaian/tandatangan.ts opens it. */
   laluan_kunci: string;
 }
@@ -145,7 +147,7 @@ export function checkRantaian(v: unknown, file = 'rantaian.json'): Rantaian {
   const r = v as Record<string, unknown>;
   need(r.rantai_id === 42220, file, 'rantai_id must be 42220 (Celo mainnet)');
   need(Array.isArray(r.rpc) && r.rpc.length > 0 && r.rpc.every((u) => typeof u === 'string' && u.startsWith('https://')), file, 'rpc must list https URLs');
-  for (const key of ['dompet_ejen', 'registri_identiti', 'usdt_kontrak', 'penerima_buy']) {
+  for (const key of ['dompet_ejen', 'registri_identiti', 'usdt_kontrak', 'penerima_buy', 'fasilitator_x402']) {
     need(typeof r[key] === 'string' && ADDRESS.test(r[key]), file, `${key} must be a 0x address`);
   }
   need(r.dompet_peti === null || (typeof r.dompet_peti === 'string' && ADDRESS.test(r.dompet_peti)), file, 'dompet_peti must be null or a 0x address');

@@ -1,0 +1,60 @@
+{
+  "nota": "Synthetic receipts shaped like Celo mainnet ones (no real hashes). Used by test/rantaian-daftar.test.ts.",
+  "rantaian": {
+    "kod_atribusi": "celo_fixture01",
+    "dompet_ejen": "0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1",
+    "dompet_peti": "0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2",
+    "id_ejen": 1234,
+    "fasilitator_x402": "0x0d74D5Cefd2e7F24E623330ebE3d8D4cB45fFB48"
+  },
+  "transaksi": [
+    {
+      "hash": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+      "jenis": "daftar",
+      "dompet": "ejen"
+    },
+    {
+      "hash": "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "jenis": "bayar",
+      "dompet": "A",
+      "jumlah": "0.005"
+    }
+  ],
+  "pemilik": "0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1",
+  "rantai": {
+    "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1": {
+      "from": "0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1",
+      "to": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+      "input": "0xf2c298be63656c6f5f6669787475726530310e0080218021802180218021802180218021",
+      "status": "success",
+      "logs": [
+        {
+          "address": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+          "topics": [
+            "0xca52e62c367d81bb2e328eb795f7c7ba24afb478408a26c0e201d155c449bc4a",
+            "0x00000000000000000000000000000000000000000000000000000000000004d2",
+            "0x000000000000000000000000a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002868747470733a2f2f73656c617261732e7361736174656775682e636f6d2f6167656e742e6a736f6e000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1": {
+      "from": "0x0d74D5Cefd2e7F24E623330ebE3d8D4cB45fFB48",
+      "to": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+      "input": "0xe3ee160e",
+      "status": "success",
+      "logs": [
+        {
+          "address": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+            "0x00000000000000000000000020faaca5f980e29639a0fcc6dca6988e18ed333b"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000001388"
+        }
+      ]
+    }
+  }
+}

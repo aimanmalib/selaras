@@ -47,6 +47,7 @@ const rantaian = (kod: string | null) =>
     usdt_kontrak: '0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e',
     usdt_perpuluhan: 6,
     penerima_buy: '0x20faAca5F980E29639A0FCC6dcA6988E18ed333B',
+    fasilitator_x402: '0x0d74D5Cefd2e7F24E623330ebE3d8D4cB45fFB48',
     laluan_kunci: '~/.config/selaras/ejen.key',
   });
 

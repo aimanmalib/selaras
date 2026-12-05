@@ -3,14 +3,17 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, homeBuy, loadBajet, loadJadual, loadKad, loadModel, loadRantaian, loadSumber, loadLaman, loadPeti, mayTransact } from './config.js';
-import { kadEjen } from './rantaian/identiti.js';
+import { ABI_REGISTRI } from './rantaian/abi.js';
+import { arahanDaftar } from './rantaian/daftar-arahan.js';
+import { daftar, kadEjen } from './rantaian/identiti.js';
 import { klienBaca } from './rantaian/klien.js';
 import { bacaBukti, cetak, sahkan, type Nod } from './rantaian/sahkan.js';
-import { http } from 'viem';
+import { getAddress, http } from 'viem';
+import { toDataSuffix } from '@celo/attribution-tags';
 import { bacaBerbayar } from './bayar/bayar.js';
 import { ambilSebenar, avDariEnv, jalanBuy } from './bayar/hos.js';
 import { importKunciBuy } from './bayar/buy-import.js';
-import { PagarKunciError } from './rantaian/tandatangan.js';
+import { PagarKunciError, bukaPenandatangan } from './rantaian/tandatangan.js';
 import { baca, rahsiaEnv, tambah } from './lejar/lejar.js';
 import { bacaPos } from './sumber/instagram.js';
 import { loadSaluran } from './ejen/saluran-config.js';
@@ -48,6 +51,38 @@ export async function verify(root = REPO_ROOT): Promise<number> {
   const r = loadRantaian(root);
   const nod = r.rpc.map((u) => klienBaca(r, http(u, { timeout: 15_000 })) as unknown as Nod);
   return cetak(await sahkan(r, bacaBukti(root), nod));
+}
+
+/** `daftar [--kering]`: ERC-8004 registration from the agent wallet (src/rantaian/daftar-arahan.ts holds the checks). */
+export async function daftarEjen(args: string[], root = REPO_ROOT): Promise<number> {
+  try {
+    return await arahanDaftar(args, {
+      root,
+      semakUrl: async (url) => {
+        try {
+          return (await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15_000) })).status;
+        } catch {
+          return 0;
+        }
+      },
+      anggar: (r, kad) =>
+        klienBaca(r).estimateContractGas({
+          address: getAddress(r.registri_identiti),
+          abi: ABI_REGISTRI,
+          functionName: 'register',
+          args: [kad.uri_kad],
+          account: getAddress(r.dompet_ejen),
+          dataSuffix: toDataSuffix((r.kod_atribusi as string).trim()),
+        }),
+      hantar: (r, kad) => daftar(bukaPenandatangan(r), klienBaca(r), r, kad.uri_kad),
+      log: (s) => console.log(s),
+      ralat: (s) => console.error(s),
+    });
+  } catch (e) {
+    if (!(e instanceof PagarKunciError)) throw e;
+    console.error(`daftar refused (${e.kod}): ${e.message}`);
+    return 2;
+  }
 }
 
 /**
@@ -122,6 +157,7 @@ export async function main(argv: string[]): Promise<number> {
     return 0;
   }
   if (cmd === 'verify') return verify();
+  if (cmd === 'daftar') return daftarEjen(argv.slice(1));
   if (cmd === 'agent-json') {
     console.log(JSON.stringify(kadEjen(loadKad(), loadRantaian()), null, 2));
     return 0;
@@ -139,7 +175,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   if (cmd === 'contoh-akaun') return akaunContoh(argv.slice(1));
   if (cmd === 'buy-import') return importBuy();
-  console.log('usage: selaras <version|config|verify|agent-json|serve|larian --semua|contoh-akaun --email <e> --out <file>|read-test --sandbox --user-id <id>|--username <name>|--smoke|buy-import>');
+  console.log('usage: selaras <version|config|verify|daftar [--kering]|agent-json|serve|larian --semua|contoh-akaun --email <e> --out <file>|read-test --sandbox --user-id <id>|--username <name>|--smoke|buy-import>');
   return cmd === 'help' || cmd === '--help' ? 0 : 2;
 }
 
