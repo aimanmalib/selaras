@@ -5,8 +5,9 @@ did the work and where a person did.
 
 ## Building the project
 
-- The code, tests and documentation in this repository are written by an AI coding agent (Claude Code), working under the
-  instructions of the owner, Aiman Malib, who reviews the result.
+- The code, tests and documentation in this repository are written by an AI coding agent (Claude Code) running in my own
+  automation. I set the rules it works under, hold the accounts, approve each change to the restaurant's site, and decide what is
+  submitted. (I am Aiman Malib, the owner.)
 - The code was written new during the hackathon, from 2 December 2026. No code was copied from other projects. Libraries are
   ordinary dependencies listed in `package.json`.
 
@@ -22,12 +23,12 @@ did the work and where a person did.
 - Runs on the demo shop ("Warung Contoh") do not call the model at all. They use fixed templates.
 - The code caps model calls at 40 a day (`config/model.json`).
 
-## Video, slides and submission text
+## Submission text
 
-- The narration in the demo video is an AI clone of the owner's own voice, made with the owner's consent. The video says so.
-- The submission text is drafted by AI from the figures in the project's ledger and checked by the owner before it is sent.
+- The submission text is drafted by the AI coding agent from the figures in the project's ledger. I decide what is submitted.
 
-## What the owner does
+## What only the owner can do
 
-The owner creates and signs in to the accounts (Agent Vault, Loops House, X), types the website password into Agent Vault, agrees
-the work with the restaurant, approves each website change, posts on X, and decides when to submit.
+These steps are mine, and the agent has no way to take them: creating and signing in to the accounts (Agent Vault, Loops House,
+X), typing a website password into Agent Vault, asking a shop for permission, approving each website change, posting on X, and
+submitting the entry.
