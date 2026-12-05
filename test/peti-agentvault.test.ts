@@ -86,7 +86,8 @@ describe('adapter edges', () => {
 
   it('the adapter source calls no script runner, field read, snapshot or clipboard', () => {
     const teks = readFileSync(path.join(REPO_ROOT, 'src/peti/agentvault.ts'), 'utf8');
-    for (const dilarang of ['.evaluate(', '.inputValue(', '.textContent(', '.innerText(', '.innerHTML(', '.snapshot(', '.content(', 'clipboard', '.networkLog(', '.getAttribute(']) {
+    const panggilan = ['evaluate', 'inputValue', 'textContent', 'innerText', 'innerHTML', 'snapshot', 'content', 'networkLog', 'getAttribute'].map((n) => `.${n}(`);
+    for (const dilarang of [...panggilan, 'clipboard']) {
       expect(teks).not.toContain(dilarang);
     }
   });
