@@ -7,7 +7,7 @@ import { binaApp, binaKonteks, type Konteks } from '../src/web/pelayan.js';
 import { baris as barisLejar, tambah } from '../src/lejar/lejar.js';
 import { ciptaKelulusan } from '../src/ejen/kelulusan.js';
 import { awam, bacaTapisan, kunciKod, loadBukti, pautanHash, ringkasan, statusBukti, tapisLejar, urlBukti } from '../src/web/papan-data.js';
-import { loadWeb } from '../src/web/web-config.js';
+import { checkWeb, loadWeb } from '../src/web/web-config.js';
 import { loadKad } from '../src/config.js';
 
 const HASH = `0x${'ab'.repeat(32)}`;
@@ -225,5 +225,45 @@ describe('dashboard data', () => {
     expect(statusBukti(u4, [], 'kod')).toBe('ada');
     expect(urlBukti('repo:docs/x', 'https://g/r')).toBe('https://g/r/tree/main/docs/x');
     expect(urlBukti('repo:', 'https://g/r')).toBe('https://g/r');
+  });
+});
+
+describe('home page judge sections (JB5)', () => {
+  it('links every track row T1–T6 to its row on /bukti and claims nothing without evidence', async () => {
+    for (const [url, p, belum] of [['/', '', 'Not yet recorded'], ['/ms', '/ms', 'Belum direkod']] as const) {
+      const html = (await app.inject(url)).body;
+      for (const id of ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']) expect(html, `${url} ${id}`).toContain(`href="${p}/bukti#${id}" data-bukti="${id}"`);
+      // An empty ledger and no proof files for T6: at least that row must say "not yet", never "Recorded".
+      expect(html).toContain(belum);
+      expect(html).not.toMatch(/data-bukti="T6">[\s\S]{0,400}stamp ok/);
+    }
+    const bukti = (await app.inject('/bukti')).body;
+    for (const id of ['T1', 'T6']) expect(bukti).toContain(`<tr id="${id}">`);
+  });
+
+  it('asks the five FAQ questions with prices taken from config, in both languages', async () => {
+    for (const url of ['/', '/ms']) {
+      const html = (await app.inject(url)).body;
+      expect(html.match(/<details>/g)?.length, url).toBe(5);
+      expect(html).toContain(`${k.contoh.baca} USD₮`);
+      expect(html).toContain(`${k.bajet.had_kad_agent_vault.per_bayaran} USD₮`);
+      expect(html).toContain(String(k.saluran.kelulusan.tamat_jam));
+      expect(html).not.toMatch(/\{\w+\}/);
+      expect(html).toContain('id="jujur-h"');
+    }
+  });
+
+  it('keeps the video link hidden until a video URL is configured', async () => {
+    expect((await app.inject('/')).body).not.toContain('data-video');
+    await app.close();
+    k = binaKonteks({ folderContoh: path.join(tmp, 'contoh'), folderLejar: path.join(tmp, 'lejar'), failKelulusan: path.join(tmp, 'kelulusan', 'kelulusan.json'), jam: () => KINI });
+    k.web = { ...k.web, papan: { ...k.web.papan, video_url: 'https://www.youtube.com/watch?v=abc' } };
+    app = binaApp(k);
+    expect((await app.inject('/')).body).toContain('href="https://www.youtube.com/watch?v=abc" data-video');
+  });
+
+  it('rejects a video URL that is not https', () => {
+    const w = loadWeb();
+    expect(() => checkWeb({ ...w, papan: { ...w.papan, video_url: 'http://x' } })).toThrow(/video_url/);
   });
 });

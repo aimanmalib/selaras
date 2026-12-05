@@ -7,7 +7,9 @@ import { isLang, type Lang } from '../i18n.js';
 import { kadEjen } from '../rantaian/identiti.js';
 import {
   barisKerja, bacaTapisan, hariLejar, kunciKod, lejarAwam, loadBukti, pautanHash, RANGKAIAN_TAPIS, ringkasan, statusBukti, tapisLejar, urlBukti,
+  type BarisBukti, type StatusBukti,
 } from './papan-data.js';
+import type { Baris } from '../lejar/lejar.js';
 import { paparkan, type Konteks } from './pelayan.js';
 import { JENIS_BARIS } from '../lejar/lejar.js';
 
@@ -25,10 +27,22 @@ function bahasaLulus(req: FastifyRequest): Lang {
   return typeof q === 'string' && isLang(q) ? q : 'ms';
 }
 
-export function daftarPapan(app: FastifyInstance, k: Konteks): void {
-  const rantaian = loadRantaian(k.root);
-  const kad = loadKad(k.root);
+/** Proof rows with their status, from the same evidence rules as /bukti; sample ledger rows never count as evidence. */
+export function barisBukti(k: Konteks): { baris: (BarisBukti & { status: StatusBukti; url: string | null })[]; sebenar: Baris[] } {
   const bukti = loadBukti(k.root);
+  const kod = loadRantaian(k.root).kod_atribusi;
+  const l = lejarAwam(k.folderLejar, k.web, k.root);
+  const sebenar = l.contoh ? [] : l.baris;
+  return { baris: bukti.baris.map((r) => ({ ...r, status: statusBukti(r, sebenar, kod, k.root), url: urlBukti(r.pautan, bukti.repo) })), sebenar };
+}
+
+/** The home-page proof strip: the track rows (T1–T6) only, each pointing at its row on /bukti. */
+export function jalurBukti(k: Konteks): { id: string; status: StatusBukti }[] {
+  return barisBukti(k).baris.filter((r) => r.kumpulan === 'trek').map((r) => ({ id: r.id, status: r.status }));
+}
+
+export function daftarPapan(app: FastifyInstance, k: Konteks): void {
+  const kad = loadKad(k.root);
   const lejar = () => lejarAwam(k.folderLejar, k.web, k.root);
 
   for (const lang of ['en', 'ms'] as const) {
@@ -62,9 +76,7 @@ export function daftarPapan(app: FastifyInstance, k: Konteks): void {
     });
 
     app.get(`${p}/bukti`, async (_req, reply) => {
-      const l = lejar();
-      const sebenar = l.contoh ? [] : l.baris;
-      const baris = bukti.baris.map((r) => ({ ...r, status: statusBukti(r, sebenar, rantaian.kod_atribusi, k.root), url: urlBukti(r.pautan, bukti.repo) }));
+      const { baris, sebenar } = barisBukti(k);
       const ditolak = sebenar.filter((b) => b.jenis === 'ditolak-had' || b.jenis === 'ditolak-bajet').slice(0, k.web.papan.baris_maks);
       return paparkan(k, reply, 'bukti', lang, { ...halaman(lang, '/bukti'), baris, ditolak, bajet: k.bajet, p });
     });
@@ -77,7 +89,7 @@ export function daftarPapan(app: FastifyInstance, k: Konteks): void {
     return reply.header('cache-control', 'no-store').send({ contoh: l.contoh, baris });
   });
 
-  app.get('/agent.json', async (_req, reply) => reply.header('cache-control', 'no-cache').send(kadEjen(kad, rantaian)));
+  app.get('/agent.json', async (_req, reply) => reply.header('cache-control', 'no-cache').send(kadEjen(kad, loadRantaian(k.root))));
 
   const tolakIndeks = (reply: FastifyReply): FastifyReply => reply.header('x-robots-tag', 'noindex, nofollow').header('referrer-policy', 'no-referrer');
 

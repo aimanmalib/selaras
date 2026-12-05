@@ -11,7 +11,7 @@
       <thead><tr><th><%= t('bukti.col_rule') %></th><th><%= t('bukti.col_where') %></th><th><span class="sr"><%= t('bukti.col_status') %></span></th></tr></thead>
       <tbody>
       <% it.baris.filter(function (r) { return r.kumpulan === g[0] }).forEach(function (r) { %>
-        <tr>
+        <tr id="<%= r.id %>">
           <td><span class="mono kod"><%= r.id %></span> <%= t('bukti.' + r.id) %></td>
           <td><% if (r.url) { %><a href="<%= r.url %>"><%= t('bukti.' + r.id + '_link') %></a><% } else { %><span class="pudar"><%= t('bukti.no_link') %></span><% } %></td>
           <td class="n"><% if (r.status === 'ada') { %><span class="stamp ok"><%= t('bukti.s_recorded') %></span><% } else if (r.status === 'lihat') { %><span class="cip"><%= t('bukti.s_check') %></span><% } else { %><span class="cip belum"><%= t('bukti.s_not_yet') %></span><% } %></td>

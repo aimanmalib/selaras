@@ -17,7 +17,9 @@ export interface WebConfig {
   bot_pratonton: string[];
   larang_robot: string[];
   /** Dashboard pages (PRD 5.6): row cap, sites whose captions may show (K34), sample ledger, explorers by network. */
-  papan: { baris_maks: number; kapsyen_awam: string[]; contoh_lejar: string; peneroka: Record<string, string>; rangkaian_lalai: 'mainnet' | 'testnet' | 'semua' };
+  papan: { baris_maks: number; kapsyen_awam: string[]; contoh_lejar: string; peneroka: Record<string, string>; rangkaian_lalai: 'mainnet' | 'testnet' | 'semua';
+    /** The demo video on YouTube; empty keeps the home-page video link hidden until the video is recorded. */
+    video_url: string };
 }
 
 export interface Dwibahasa {
@@ -74,6 +76,7 @@ export function checkWeb(v: unknown, file = 'web.json'): WebConfig {
   need(obj(p) && bulat(p.baris_maks) && senaraiTeks(p.kapsyen_awam) && typeof p.contoh_lejar === 'string', file, 'papan needs baris_maks, kapsyen_awam and contoh_lejar');
   need(['mainnet', 'testnet', 'semua'].includes(p.rangkaian_lalai as string), file, 'papan.rangkaian_lalai must be mainnet, testnet or semua');
   need(obj(p.peneroka) && Object.values(p.peneroka).every((u) => typeof u === 'string' && u.startsWith('https://')), file, 'papan.peneroka must map networks to https links');
+  need(p.video_url === '' || (typeof p.video_url === 'string' && p.video_url.startsWith('https://')), file, 'papan.video_url must be empty or an https link');
   return v as unknown as WebConfig;
 }
 

@@ -2,8 +2,8 @@
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { Eta } from 'eta';
 import path from 'node:path';
-import { REPO_ROOT, loadBajet, loadRantaian, loadSumber, type Bajet } from '../config.js';
-import { loadMessages, type Lang, type Messages } from '../i18n.js';
+import { REPO_ROOT, loadBajet, loadModel, loadRantaian, loadSumber, type Bajet } from '../config.js';
+import { format, loadMessages, type Lang, type Messages } from '../i18n.js';
 import { muatAset, urlAset, type Aset } from './aset.js';
 import { daftarContoh } from './contoh.js';
 import { StorContoh } from './contoh-stor.js';
@@ -12,7 +12,7 @@ import { ipPelawat, senaraiBlok, type Pengenal } from './ip.js';
 import { loadTetapanAwal, loadWeb, type WebConfig } from './web-config.js';
 import { StorKelulusan } from '../ejen/kelulusan.js';
 import { laluanKeadaan, loadSaluran, type Saluran } from '../ejen/saluran-config.js';
-import { daftarPapan, halaman } from './papan.js';
+import { daftarPapan, halaman, jalurBukti } from './papan.js';
 import { tambah } from '../lejar/lejar.js';
 import { loadIdentiti } from '../identiti/identiti-config.js';
 import { buatPengesah, daftarGerbangManusia, type GerbangDeps, type Pengesah, type SemakLaman } from '../identiti/gerbang-manusia.js';
@@ -40,6 +40,8 @@ export interface Konteks {
   agen: Omit<GerbangDeps, 'mesej' | 'tulisLejar' | 'kini'>;
   /** The try-it run on /cuba (config/cuba.json). */
   cuba: KonteksCuba;
+  /** Daily cap on model calls (config/model.json), quoted in the home-page FAQ. */
+  modelSehari: number;
 }
 
 export interface ContohLejar {
@@ -103,7 +105,8 @@ export function paparkan(k: Konteks, reply: FastifyReply, nama: string, lang: La
     if (v === undefined) throw new Error(`unknown text key: ${kunci}`);
     return v;
   };
-  const html = k.eta.render(`./${nama}`, { ...data, lang, t, aset: (f: string) => urlAset(k.aset, f), asal: k.web.asal_awam });
+  const tf = (kunci: string, nilai: Record<string, string>): string => format(t(kunci), nilai);
+  const html = k.eta.render(`./${nama}`, { ...data, lang, t, tf, aset: (f: string) => urlAset(k.aset, f), asal: k.web.asal_awam });
   return reply.type('text/html; charset=utf-8').header('cache-control', 'no-store, no-transform').send(html);
 }
 
@@ -144,6 +147,7 @@ export function binaKonteks(p: PilihanApp = {}): Konteks {
     folderLejar: p.folderLejar ?? path.join(root, bajet.lejar.folder),
     kelulusan: new StorKelulusan(p.failKelulusan ?? laluanKeadaan(saluran, 'kelulusan', root)),
     saluran,
+    modelSehari: loadModel(root).panggilan_maks_sehari,
     jam,
     web,
     bajet,
@@ -173,7 +177,11 @@ export function binaApp(k: Konteks): FastifyInstance {
   });
 
   const utama = (lang: Lang) => async (_req: FastifyRequest, reply: FastifyReply) =>
-    paparkan(k, reply, 'utama', lang, { bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), ...halaman(lang, '') });
+    paparkan(k, reply, 'utama', lang, {
+      bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), ...halaman(lang, ''), p: lang === 'en' ? '' : '/ms',
+      jalur: jalurBukti(k), video: k.web.papan.video_url, kelulusanJam: k.saluran.kelulusan.tamat_jam, modelSehari: k.modelSehari,
+      cubaPalsu: k.cuba.cfg.pemandu === 'palsu',
+    });
   app.get('/', utama('en'));
   app.get('/ms', utama('ms'));
 
