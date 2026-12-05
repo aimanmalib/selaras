@@ -1,0 +1,33 @@
+{
+  "id": "payload-ujian",
+  "nama": "Kedai Ujian Payload",
+  "jenis": "payload3-global",
+  "panggil_model": true,
+  "slot": {
+    "notice": { "panjang_maks": 120 }
+  },
+  "pandu": {
+    "asas": "https://kedai-ujian.invalid",
+    "log_masuk": {
+      "laluan": "/admin/login",
+      "emel": "input[name=email]",
+      "kunci": "input[name=password]",
+      "hantar": "form button[type=submit]"
+    },
+    "tanda_masuk": ".template-default",
+    "tab": "button:has-text(\"Waktu buka\")",
+    "medan": {
+      "notice": {
+        "ms": { "laluan": "/admin/globals/settings", "pemilih": "#field-notice" },
+        "en": { "laluan": "/admin/globals/settings?locale=en", "pemilih": "#field-notice" }
+      }
+    },
+    "simpan": "#action-save",
+    "tanda_berjaya": ".toast-success",
+    "api_awam": "/api/globals/settings?locale=ms&depth=0",
+    "api_bahasa": {
+      "ms": "/api/globals/settings?locale=ms&depth=0",
+      "en": "/api/globals/settings?locale=en&fallback-locale=none&depth=0"
+    }
+  }
+}

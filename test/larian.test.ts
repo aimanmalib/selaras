@@ -4,11 +4,13 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { loadLaman, loadPeti, type Laman } from '../src/config.js';
+import { checkLaman, loadLaman, loadPeti, type Laman } from '../src/config.js';
 import { loadMessages } from '../src/i18n.js';
 import { baris, type Baris } from '../src/lejar/lejar.js';
 import { tulisSlot } from '../src/laman/pandu.js';
 import type { PanduLaman } from '../src/laman/pandu-jenis.js';
+import { bacaAwamSlot } from '../src/laman/payload3.js';
+import { PayloadTiruan } from './fixtures/payload3-tiruan.js';
 import { PetiPalsu } from '../src/peti/palsu.js';
 import { buatPeti } from '../src/peti/sesi.js';
 import { StorNiat, laksanaSekali, KOD_HENTI } from '../src/dasar/pintu.js';
@@ -265,5 +267,32 @@ describe('stop switch right before each outside action (K24)', () => {
     expect(h.rc).toBe(0);
     expect(s.palsu.tetapanAwam().notice).toEqual(kedua?.nilai_lama);
     expect(existsSync(s.d.laluanHenti)).toBe(false);
+  });
+});
+
+describe('Payload global site: partial EN save caught and rolled back (P7-a, K6, K15)', () => {
+  it('the EN check with fallback-locale=none fails, the old BM and EN go back in one roll-back, the owner is told', async () => {
+    const mentah = JSON.parse(readFileSync(path.join(import.meta.dirname, 'fixtures/laman/payload3-ujian.json'), 'utf8')) as unknown;
+    const payload = checkLaman(mentah, 'payload3-ujian.json');
+    const pp = payload.pandu as PanduLaman;
+    const calon: Calon = { jenis: 'tutup', tarikh: '2026-12-07', sebab_ms: 'kenduri keluarga', sebab_en: 'family feast', petikan: 'tutup Isnin 7 Disember' };
+    const s = sedia({ laman: payload, ekstrak: async () => [calon] });
+    const lama = { ms: { notice: 'Notis lama' }, en: { notice: 'Old notice' } };
+    const t = new PayloadTiruan({ pandu: pp, lalai: 'ms', awal: lama, kelayakan: { emel: 'ejen@kedai.test', kata_laluan: 'sintetik-bukan-rahsia' }, isiHilangSekali: true });
+    const peti = buatPeti(t, { tungguMs: loadPeti().tunggu_ms });
+    s.d.bacaAwam = async () => (await bacaAwamSlot(pp, 'notice', async (u) => t.api(u))) as Teks;
+    s.d.tulis = (nilai) => tulisSlot(peti, pp, 'notice', nilai, 120);
+    await larian(s.d, 'r1');
+    const token = /\/lulus\/([A-Za-z0-9_-]{43})$/.exec(s.notis.at(-1)?.mesej ?? '')?.[1] ?? '';
+    putuskan(s.d.storKelulusan, token, true, s.d.kini(), 120);
+    s.maju(60_000);
+    await larian(s.d, 'r2');
+    expect(s.lejar.find((b) => b.jenis === 'ralat' && b.kod === 'gagal-sah')).toMatchObject({ dibaca: { ms: 'Tutup pada 7 Disember 2026: kenduri keluarga', en: 'Old notice' } });
+    expect(t.simpanan).toEqual(['ms', 'en', 'ms', 'en']);
+    expect(t.dok).toEqual(lama);
+    expect(s.lejar.filter((b) => b.jenis === 'ubah').map((b) => b.undur)).toEqual([false, true]);
+    expect(jenis(s.lejar)).not.toContain('sah');
+    expect(s.resit).toEqual([]);
+    expect(s.notis.at(-1)).toMatchObject({ tahap: 'warn', pemilik: 'suruh-hantar' });
   });
 });

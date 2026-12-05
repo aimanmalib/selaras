@@ -16,6 +16,8 @@ export interface PanduLaman {
   simpan: string;
   tanda_berjaya: string;
   api_awam: string;
+  /** Public API path per language (sites that answer one locale per call, e.g. Payload globals). */
+  api_bahasa?: Record<string, string>;
 }
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -38,6 +40,7 @@ export function masalahPandu(v: unknown): string[] {
   if (v.tab !== null) selepasMasuk.push(v.tab);
   if (!selepasMasuk.every(pemilihOk)) out.push('pandu needs tanda_masuk, tab (or null), simpan and tanda_berjaya selectors');
   if (!laluanOk(v.api_awam)) out.push('pandu.api_awam must be a path');
+  if (v.api_bahasa !== undefined && (!isObject(v.api_bahasa) || !Object.values(v.api_bahasa).every(laluanOk))) out.push('pandu.api_bahasa must map each language to a path');
   if (!isObject(v.medan) || Object.keys(v.medan).length === 0) {
     out.push('pandu.medan must name at least one slot');
   } else {

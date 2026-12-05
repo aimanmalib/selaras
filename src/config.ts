@@ -4,6 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { masalahPandu, type PanduLaman } from './laman/pandu-jenis.js';
+import { JENIS_PAYLOAD3, masalahPayload3 } from './laman/payload3.js';
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -267,6 +268,7 @@ export function checkLaman(v: unknown, file: string): Laman {
   const l = v as Record<string, unknown>;
   need(typeof l.id === 'string' && /^[a-z0-9-]+$/.test(l.id), file, 'id must be a lowercase slug');
   need(typeof l.nama === 'string' && l.nama !== '', file, 'nama must be set');
+  need(l.jenis === 'contoh' || l.jenis === JENIS_PAYLOAD3, file, `jenis must be contoh or ${JENIS_PAYLOAD3}`);
   need(typeof l.panggil_model === 'boolean', file, 'panggil_model must be true or false');
   need(isObject(l.slot) && Object.keys(l.slot).length > 0, file, 'slot must name at least one field');
   for (const [name, slot] of Object.entries(l.slot as Record<string, unknown>)) {
@@ -276,6 +278,11 @@ export function checkLaman(v: unknown, file: string): Laman {
     const masalah = masalahPandu(l.pandu);
     need(masalah.length === 0, file, masalah.join('; '));
     for (const slot of Object.keys((l.pandu as PanduLaman).medan)) need(slot in (l.slot as object), file, `pandu.medan.${slot} is not a slot`);
+  }
+  if (l.jenis === JENIS_PAYLOAD3) {
+    need(l.pandu !== undefined, file, `${JENIS_PAYLOAD3} needs a pandu block`);
+    const masalah = masalahPayload3(l.pandu as PanduLaman);
+    need(masalah.length === 0, file, masalah.join('; '));
   }
   return v as Laman;
 }
