@@ -1,4 +1,10 @@
 {
   "tunggu_ms": 15000,
-  "cuba_semula_saat": 60
+  "cuba_semula_saat": 60,
+  "sdk_modul": "@agentvault/playwright",
+  "proxy_url": "wss://proxy.agentvault.io/v1",
+  "hidup_contoh": {
+    "ms": "Notis ujian Selaras melalui Agent Vault, {masa}.",
+    "en": "Selaras test notice written through Agent Vault, {masa}."
+  }
 }

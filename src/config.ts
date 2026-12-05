@@ -119,6 +119,12 @@ export interface Laman {
 export interface PetiConfig {
   tunggu_ms: number;
   cuba_semula_saat: number;
+  /** Package name the vault factory imports at run time (installed by `npm run av:pasang`, outside the lockfile). */
+  sdk_modul: string;
+  /** Agent Vault proxy, used when SELF_AGENT_PAY_PROXY_URL is unset. */
+  proxy_url: string;
+  /** Notice the live sample-site check writes, per language; `{masa}` = the run's time. */
+  hidup_contoh: Record<string, string>;
 }
 
 export function readJson(file: string, root = REPO_ROOT): unknown {
@@ -270,6 +276,9 @@ export function checkPeti(v: unknown, file = 'peti.json'): PetiConfig {
   const p = v as Record<string, unknown>;
   need(Number.isInteger(p.tunggu_ms) && (p.tunggu_ms as number) >= 1000, file, 'tunggu_ms must be a whole number of milliseconds, at least 1000');
   need(Number.isInteger(p.cuba_semula_saat) && (p.cuba_semula_saat as number) > 0, file, 'cuba_semula_saat must be a positive whole number');
+  need(typeof p.sdk_modul === 'string' && p.sdk_modul !== '', file, 'sdk_modul must name the Agent Vault SDK package');
+  need(typeof p.proxy_url === 'string' && p.proxy_url.startsWith('wss://'), file, 'proxy_url must be a wss:// URL');
+  need(isObject(p.hidup_contoh) && Object.values(p.hidup_contoh).length > 0 && Object.values(p.hidup_contoh).every((t) => typeof t === 'string' && t.includes('{masa}')), file, 'hidup_contoh must map each language to a notice with {masa}');
   return v as PetiConfig;
 }
 

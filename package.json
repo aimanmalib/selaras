@@ -24,6 +24,8 @@
     "verify": "tsc -p tsconfig.build.json && node dist/cli.js verify",
     "e2e": "npm run build && playwright test",
     "serve": "node dist/cli.js serve",
+    "av:pasang": "bash scripts/av-pasang.sh",
+    "hidup:contoh": "npm run build && node dist/cli.js hidup-contoh",
     "agen:tanya": "node --experimental-strip-types --no-warnings scripts/agen-tanya.ts"
   },
   "devDependencies": {
