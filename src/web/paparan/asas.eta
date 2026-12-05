@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <% if (it.noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+<% if (it.segar) { %><noscript><meta http-equiv="refresh" content="<%= it.segar %>"></noscript><% } %>
 <title><%= it.judul ?? it.t('app.name') %></title>
 <% const judul = it.judul ?? it.t('app.name'), huraian = it.huraian ?? it.t('app.tagline') %>
 <meta name="description" content="<%= huraian %>">

@@ -17,6 +17,7 @@ import { tambah } from '../lejar/lejar.js';
 import { loadIdentiti } from '../identiti/identiti-config.js';
 import { buatPengesah, daftarGerbangManusia, type GerbangDeps, type Pengesah, type SemakLaman } from '../identiti/gerbang-manusia.js';
 import { StorKuota } from '../identiti/kuota.js';
+import { binaCuba, daftarCuba, type KonteksCuba, type PilihanCuba } from './cuba.js';
 
 export interface Konteks {
   web: WebConfig;
@@ -37,6 +38,8 @@ export interface Konteks {
   jam: () => number;
   /** POST /api/agen/semak (Self Agent ID gate); folder of its ledger lines is folderLejar. */
   agen: Omit<GerbangDeps, 'mesej' | 'tulisLejar' | 'kini'>;
+  /** The try-it run on /cuba (config/cuba.json). */
+  cuba: KonteksCuba;
 }
 
 export interface ContohLejar {
@@ -70,6 +73,8 @@ export interface PilihanApp {
   semakAgen?: SemakLaman | null;
   failKuota?: string;
   identitiHidup?: boolean;
+  /** Test seams for /cuba: the vault driver, a paid read, config overrides. */
+  cuba?: PilihanCuba;
 }
 
 const CSP = [
@@ -127,7 +132,7 @@ export function binaKonteks(p: PilihanApp = {}): Konteks {
   const saluran = loadSaluran(root);
   const asal = loadIdentiti(root);
   const identiti = p.identitiHidup === undefined ? asal : { ...asal, hidup: p.identitiHidup };
-  return {
+  const asas: Omit<Konteks, 'cuba'> = {
     agen: {
       identiti,
       pengesah: p.pengesah !== undefined ? p.pengesah : identiti.hidup ? buatPengesah(identiti) : null,
@@ -150,6 +155,7 @@ export function binaKonteks(p: PilihanApp = {}): Konteks {
     hadMasuk: new HadKadar(web.contoh.had_log_masuk.cubaan, web.contoh.had_log_masuk.minit * 60_000, jam),
     pengenal: { dipercayai: senaraiBlok(web.proksi_dipercayai), cloudflare: senaraiBlok(web.cloudflare_ip) },
   };
+  return { ...asas, cuba: binaCuba(asas, p.cuba, root) };
 }
 
 export function binaApp(k: Konteks): FastifyInstance {
@@ -185,6 +191,7 @@ export function binaApp(k: Konteks): FastifyInstance {
 
   daftarPapan(app, k);
   daftarContoh(app, k);
+  daftarCuba(app, k);
   daftarGerbangManusia(app, { ...k.agen, mesej: k.mesej, tulisLejar: (b) => tambah(k.folderLejar, b), kini: () => new Date(k.jam()) });
   return app;
 }

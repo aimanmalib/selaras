@@ -5,7 +5,7 @@
 
 :root {
   --paper: #fffcf6; --ink: #181818; --accent: #2f7d3a; --refuse: #ff2f00; --line: #e3e1db; --soft: #eef3ea;
-  --muted: #5b5a55; --canvas: #fbf7ee; --frame: #181818; --notice-ink: #1f5527; --shadow: rgba(24, 24, 24, .42);
+  --muted: #5b5a55; --canvas: #fbf7ee; --frame: #181818; --notice-ink: #1f5527; --refuse-ink: #b32100; --shadow: rgba(24, 24, 24, .42);
   --sans: "Figtree", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
   --u: 8px; --max: 1280px; --section: 65px;
   --h1: clamp(44px, 9vw, 96px); --swap-fit: 10cqi; --h2: clamp(26px, 3vw, 35px); --h3: 22px;
@@ -173,3 +173,21 @@ table.bukti td:first-child { min-width: 14em; }
 }
 @media (max-width: 380px) { .phone { width: 240px; } td { padding: 12px 6px; } .stamp { font-size: 12px; padding: 3px 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* /cuba: the run button and the step list it fills. Dot = state: filled green done, dashed grey skipped or simulated, red stopped. */
+.cuba-pemandu { margin-top: calc(var(--u) * 3); max-width: 62ch; padding: 14px 18px; border: 2px solid var(--ink); border-radius: 6px; font-size: 15px; }
+.cuba-pemandu b { display: block; font-size: 16px; }
+.cuba-borang { margin-top: calc(var(--u) * 4); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.cuba-borang button[disabled] { opacity: .55; cursor: progress; }
+.cuba-status { font: 500 14px var(--mono); color: var(--muted); min-height: 1.5em; }
+.cuba-langkah .hasil { margin-top: 6px; font-size: 13px; color: var(--ink); overflow-wrap: anywhere; max-width: 62ch; }
+.cuba-langkah .hasil:empty { display: none; }
+.cuba-langkah li[data-keadaan="ok"]::before { background: var(--accent); }
+.cuba-langkah li[data-keadaan="langkau"]::before { border-style: dashed; border-color: var(--muted); }
+.cuba-langkah li[data-keadaan="gagal"]::before { background: var(--refuse); border-color: var(--refuse); }
+.cuba-langkah li[data-keadaan="gagal"] .hasil { color: var(--refuse-ink); }
+.cuba-langkah li[data-keadaan="jalan"]::before { box-shadow: 0 0 0 4px var(--soft); }
+.cuba-notis { margin-top: calc(var(--u) * 2); max-width: 62ch; padding: 16px 18px; background: var(--soft); border-radius: 6px; }
+.cuba-notis figcaption { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.cuba-notis p { color: var(--notice-ink); font-weight: 600; }
+.cuba-notis p + p { margin-top: 6px; }

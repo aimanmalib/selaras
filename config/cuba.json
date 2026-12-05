@@ -1,0 +1,12 @@
+{
+  "laman": "contoh",
+  "slot": "notice",
+  "pemandu": "palsu",
+  "tinjau_saat": 2,
+  "had_masa_saat": 45,
+  "had_kadar": { "cubaan": 6, "minit": 10 },
+  "serentak_maks": 2,
+  "simpan_kerja": 200,
+  "simpan_minit": 30,
+  "bajet_baca_sehari": 0
+}

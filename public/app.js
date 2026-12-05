@@ -52,3 +52,40 @@
   }
   size(); if (window.ResizeObserver) new ResizeObserver(size).observe(cv); else addEventListener("resize", size); requestAnimationFrame(draw);
 })();
+// /cuba: start a run, then poll its job every tinjau ms until it ends. Text goes in with textContent only.
+(function () {
+  "use strict";
+  var f = document.querySelector("[data-cuba]");
+  if (!f || !window.fetch) return;
+  var btn = f.querySelector("[data-cuba-butang]"), status = f.querySelector("[data-status]"), every = +f.getAttribute("data-tinjau") || 2000;
+  var notis = document.querySelector("[data-notis]");
+  function say(k) { status.textContent = f.getAttribute("data-t-" + k) || ""; }
+  function show(j) {
+    j.langkah.forEach(function (l) {
+      var li = document.querySelector('[data-langkah="' + l.id + '"]');
+      if (!li) return;
+      li.setAttribute("data-keadaan", l.keadaan);
+      var out = li.querySelector("[data-hasil]");
+      out.textContent = "";
+      if (!l.teks) return;
+      if (l.pautan && /^(https:\/\/|\/)/.test(l.pautan)) { var a = document.createElement("a"); a.href = l.pautan; a.textContent = l.teks; out.appendChild(a); }
+      else out.textContent = l.teks;
+    });
+    if (j.notis) { notis.querySelector("[data-notis-ms]").textContent = j.notis.ms; notis.querySelector("[data-notis-en]").textContent = j.notis.en; notis.hidden = false; }
+  }
+  function poll(url) {
+    fetch(url, { headers: { accept: "application/json" }, cache: "no-store" }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) {
+      show(j);
+      if (j.status === "jalan") return setTimeout(function () { poll(url); }, every);
+      say(j.status === "siap" ? "siap" : "gagal"); btn.disabled = false;
+    }).catch(function () { say("ralat"); btn.disabled = false; });
+  }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    btn.disabled = true; say("jalan"); notis.hidden = true;
+    document.querySelectorAll("[data-langkah]").forEach(function (li) { li.setAttribute("data-keadaan", "tunggu"); li.querySelector("[data-hasil]").textContent = ""; });
+    fetch(f.action, { method: "POST", headers: { accept: "application/json" } }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) { status.textContent = j.ralat || ""; btn.disabled = false; return; } poll(j.tinjau); });
+    }).catch(function () { say("ralat"); btn.disabled = false; });
+  });
+})();

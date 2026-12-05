@@ -1,4 +1,4 @@
-// Dashboard routes (PRD 5.6 with R8): /lejar, /kerja/<id>, /bukti (spending rules included), /cuba, /agent.json and the
+// Dashboard routes (PRD 5.6 with R8): /lejar, /kerja/<id>, /bukti (spending rules included), /agent.json (/cuba is in cuba.ts) and the
 // owner's approval page /lulus/<token>. English at the bare path, Malay under /ms.
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { loadKad, loadRantaian } from '../config.js';
@@ -69,7 +69,6 @@ export function daftarPapan(app: FastifyInstance, k: Konteks): void {
       return paparkan(k, reply, 'bukti', lang, { ...halaman(lang, '/bukti'), baris, ditolak, bajet: k.bajet, p });
     });
 
-    app.get(`${p}/cuba`, async (_req, reply) => paparkan(k, reply, 'cuba', lang, { ...halaman(lang, '/cuba'), p }));
   }
 
   app.get('/lejar.json', async (req, reply) => {
