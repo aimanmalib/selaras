@@ -15,12 +15,26 @@
       "id": "monid.instagram.tikhub.api-v1-instagram-v2-fetch-user-posts",
       "laluan": "/v1/social/instagram/tools/tikhub-api-v1-instagram-v2-fetch-user-posts",
       "harga_maks": 0.007,
-      "peranan": "ujian-had"
+      "peranan": "ujian-had",
+      "input_lalai": {
+        "queryParams": {
+          "username": "celo"
+        }
+      }
     },
     {
       "id": "tiktok.profile",
       "laluan": "/v1/social/tiktok/profile",
       "harga_maks": 0.005
+    },
+    {
+      "id": "x.posts.search",
+      "laluan": "/v1/social/x/posts/search",
+      "harga_maks": 0.004,
+      "input_lalai": {
+        "query": "celo",
+        "type": "latest"
+      }
     }
   ],
   "tempoh_pos_hari": 60,
@@ -32,5 +46,14 @@
       "query": "celo",
       "type": "latest"
     }
+  },
+  "bayaran_pertama": {
+    "katalog": "https://gateway.usebuy.ai/v1/catalog",
+    "urutan": [
+      "monid.instagram.tikhub.api-v1-instagram-v1-fetch-user-posts",
+      "instagram.profile",
+      "tiktok.profile",
+      "x.posts.search"
+    ]
   }
 }

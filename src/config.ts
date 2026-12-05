@@ -89,7 +89,9 @@ const TOKENS: readonly string[] = ['USDC', 'USDT', 'USAT'];
 
 export interface Sumber {
   gerbang_buy: string;
-  sumber: { id: string; laluan: string; harga_maks: number; peranan?: 'ujian-had' }[];
+  sumber: { id: string; laluan: string; harga_maks: number; peranan?: 'ujian-had'; input_lalai?: unknown }[];
+  /** First paid read: routes tried in this order, the next only after an unsettled 503 or a catalogue `available: false`. */
+  bayaran_pertama?: { katalog: string; urutan: string[] };
   /** A cheap route from another provider, used only by `read-test --smoke` in the sandbox to prove the payment path. */
   uji_sandbox?: { id: string; laluan: string; harga_maks: number; input: unknown };
   tempoh_pos_hari: number;
@@ -231,6 +233,13 @@ export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
     file,
     'uji_sandbox needs id, laluan under /v1/, harga_maks and input',
   );
+  const bp = s.bayaran_pertama;
+  if (bp !== undefined) {
+    need(isObject(bp) && typeof bp.katalog === 'string' && bp.katalog.startsWith('https://'), file, 'bayaran_pertama.katalog must be an https URL');
+    const urutan = (bp as Record<string, unknown>).urutan;
+    const biasa = (s.sumber as Record<string, unknown>[]).filter((x) => x.peranan !== 'ujian-had').map((x) => x.id);
+    need(Array.isArray(urutan) && urutan.length > 0 && urutan.every((x) => biasa.includes(x)) && new Set(urutan).size === urutan.length, file, 'bayaran_pertama.urutan must list distinct routine source ids');
+  }
   need(Number.isInteger(s.tempoh_pos_hari) && (s.tempoh_pos_hari as number) > 0, file, 'tempoh_pos_hari must be a whole number of days');
   return v as Sumber;
 }

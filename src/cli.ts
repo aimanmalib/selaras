@@ -21,6 +21,7 @@ import { loadTetapanAwal, loadWeb } from './web/web-config.js';
 import { akaunContoh, hidangkan } from './web/arahan.js';
 import { jalanSemua } from './ejen/jalan.js';
 import { arahanHidupContoh } from './peti/hidup-arahan.js';
+import { arahanBayarPertama, arahanTukar, arahanUkurHad } from './bayar/arahan.js';
 
 export function version(root = REPO_ROOT): string {
   const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string };
@@ -177,7 +178,10 @@ export async function main(argv: string[]): Promise<number> {
   if (cmd === 'contoh-akaun') return akaunContoh(argv.slice(1));
   if (cmd === 'hidup-contoh') return arahanHidupContoh(process.env);
   if (cmd === 'buy-import') return importBuy();
-  console.log('usage: selaras <version|config|verify|daftar [--kering]|agent-json|serve|larian --semua|contoh-akaun --email <e> --out <file>|hidup-contoh|read-test --sandbox --user-id <id>|--username <name>|--smoke|buy-import>');
+  if (cmd === 'bayar-pertama') return arahanBayarPertama(argv.slice(1));
+  if (cmd === 'ukur-had') return arahanUkurHad(argv.slice(1));
+  if (cmd === 'tukar') return arahanTukar(argv.slice(1));
+  console.log('usage: selaras <version|config|verify|daftar [--kering]|agent-json|serve|larian --semua|contoh-akaun --email <e> --out <file>|hidup-contoh|read-test --sandbox --user-id <id>|--username <name>|--smoke|buy-import|bayar-pertama [--kering] [--input <file>]|ukur-had [--kering]|tukar [--kering]>');
   return cmd === 'help' || cmd === '--help' ? 0 : 2;
 }
 

@@ -1,0 +1,10 @@
+{
+  "catatan": "Swap of event-faucet CELO into USDT for the first paid reads (decision 0018). Uniswap v3 on Celo; addresses checked on chain 5 Dec 2026 (router and quoter both report this factory).",
+  "kilang": "0xAfE208a311B21f13EF87E33A90049fC17A7acDEc",
+  "penghala": "0x5615CDAb10dc425a742d643d949a7F474C01abc4",
+  "pemetik": "0x82825d0554fA07f7FC52Ab63c961F330fdEFa8E8",
+  "token_masuk": "0x471EcE3750Da237f93B8E339c536989b8978a438",
+  "jumlah_masuk": "0.25",
+  "yuran": [100, 500, 3000],
+  "gelincir_bps": 100
+}
