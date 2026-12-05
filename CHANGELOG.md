@@ -4,6 +4,19 @@ All notable changes to Selaras are listed here. Dates are UTC.
 
 ## Unreleased
 
+## 1.0.0 (2026-12-05)
+
+### Added
+
+- 2026-12-05: final README in English and Malay: evidence table for T1 to T6 (rows without proof say "Not yet recorded"), what
+  Agent Vault does here, why not an API key, why buy, what ran on Celo mainnet, and a judge path with what you should see.
+- 2026-12-05: `docs/judge-path.md` and `docs/TEST-RESULTS.md`, the second generated from the ledger by
+  `node dist/cli.js test-results` (three figures for the saving; "Not yet measured" without ledger data).
+- 2026-12-05: `demo/run.sh`: the dashboard and the demo shop in one Docker command, with the fake vault driver and no keys.
+- 2026-12-05: contributing guide, code of conduct, security policy, issue and pull request templates.
+
+## Before 1.0.0
+
 ### Added
 
 - 2026-12-02: project skeleton. TypeScript (strict) on Node 22, ESLint, Vitest, GitHub Actions CI.

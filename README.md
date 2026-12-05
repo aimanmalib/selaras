@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/licence-MIT-181818" alt="MIT licence">
 </p>
 
-<p align="center"><a href="https://selaras.sasateguh.com">Live demo</a> · By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
+<p align="center"><a href="https://selaras.sasateguh.com/cuba">Live demo: try one run</a> · By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
 
 Selaras is an agent that keeps a small shop's website in step with what the shop announces on Instagram. It buys one read of the
 shop's Instagram profile over x402 on Celo, suggests a website notice, and after the owner approves it, signs in to the website's
@@ -17,21 +17,30 @@ Agent Vault.
 
 This is an entry for **Agents Open for Business** (Loops House × Celo), in the **Agent Vault track**.
 
+<p align="center"><img src="docs/screens/cuba-desktop.png" alt="The try-it page: one run on the demo shop, step by step" width="900"></p>
+
 ## Evidence at a glance
 
-| What | Proof |
+As of 5 December 2026. A row says "Not yet recorded" until its proof exists; nothing here is a forecast.
+
+| Track requirement | Proof |
 |---|---|
-| First real website change (API value before and after, with hash) | Not yet recorded |
-| x402 payments made by the agent on Celo mainnet | Not yet recorded |
-| A payment refused by the Agent Vault spending limit | Not yet recorded |
-| ERC-8004 agent identity (8004scan) | Not yet registered |
+| T1: signs in to a regular website through Agent Vault | Not yet recorded ([proof page](https://selaras.sasateguh.com/bukti)) |
+| T2: x402 payment through Celo's facilitator, on mainnet | Not yet recorded ([ledger, payments](https://selaras.sasateguh.com/lejar?jenis=bayar)) |
+| T3: an Agent Vault spending limit, and what happens when it is hit | Not yet recorded ([spending rule](https://selaras.sasateguh.com/bukti#had)) |
+| T4: the agent never sees the password or the card number | Contract test: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts) |
+| T5: ERC-8004 identity from the agent's wallet | Not yet registered ([agent card](https://selaras.sasateguh.com/agent.json)) |
+| T6: public X post by a team member | Not yet recorded |
+
+`npm run verify` checks these rows against Celo mainnet itself: it prints `PASS`, `FAIL` or `PENDING` for the identity and for every
+transaction listed in `docs/proof/rantaian.json`.
 
 ## The problem
 
 A restaurant posts "closed on Monday for a family event" on Instagram. Customers who search the web land on the restaurant's own
 website, which still shows normal hours, and they arrive at a locked door. The owner already said it once, on the channel they use
-every day; updating the website is a second chore that is easy to forget. We will measure how often this happens for our user
-(posts with closures, special hours or offers over the last 60 days, and how many reached the website) before we quote a number.
+every day; updating the website is a second chore that is easy to forget. We quote no figure for how often this happens until the
+ledger has measured it ([docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)).
 
 ## Who it is for
 
@@ -55,24 +64,74 @@ whole flow without touching a real business.
 
 | Requirement (organiser's words) | Where it is met |
 |---|---|
-| Celo mainnet only | `config/rantaian.json` (chain 42220) |
-| Register the agent on ERC-8004 from the agent's wallet | Identity registry address in `config/rantaian.json`; agent id recorded after registration |
+| Celo mainnet only | `config/rantaian.json` (chain 42220); the ledger opens on mainnet rows |
+| Register the agent on ERC-8004 from the agent's wallet | `node dist/cli.js daftar` in `src/rantaian/daftar-arahan.ts`; registry address in `config/rantaian.json` |
 | Public GitHub repo at registration | This repository |
-| An attribution tag in every transaction | `mayTransact()` in `src/config.ts` refuses to send while the tag is empty |
-| Code is written during the hackathon | Commit history, starting 2 December 2026 |
-| T1: sign in to a regular website through Agent Vault | The demo shop first, then the restaurant's own admin once it agrees |
-| T2: at least one x402 payment through Celo's facilitator | Ledger rows of kind `bayar`, each with a transaction hash |
-| T3: a spending limit in Agent Vault, and what happens when it is hit | Limits in `config/bajet.json`; refused payments stored as `ditolak-had` |
-| T4: the agent never sees the card number or password | Blind session driver with a contract test (planned for the driver slice) |
-| T5: ERC-8004 identity | `id_ejen` in `config/rantaian.json` after registration |
+| An attribution tag in every transaction | `mayTransact()` in `src/config.ts` refuses to send while `kod_atribusi` is empty |
+| Code is written during the hackathon | [Commit history](https://github.com/aimanmalib/selaras/commits/main), from 2 December 2026 |
+| T1: sign in to a regular website through Agent Vault | `src/peti/agentvault.ts` (the Agent Vault adapter) and `src/laman/pandu.ts` (the site adapter) |
+| T2: at least one x402 payment through Celo's facilitator | `src/bayar/`; `npm run verify` fails a payment not sent by the facilitator |
+| T3: a spending limit in Agent Vault, and what happens when it is hit | `config/bajet.json`; `node dist/cli.js ukur-had` keeps Agent Vault's own refusal in `docs/proof/had/` |
+| T4: the agent never sees the card number or password | `test/tiada-rahsia.test.ts`, `test/peti-kontrak.test.ts` |
+| T5: ERC-8004 identity | `id_ejen` in `config/rantaian.json`, served at [/agent.json](https://selaras.sasateguh.com/agent.json) |
 | T6: public X post by a team member | Linked here after the owner posts it |
 
-## Judging criteria, and where to look
+## What Agent Vault does here
 
-- **Quality of the integration:** Agent Vault holds the only key to the website. Without it the agent cannot do its job.
-- **Innovation and value:** a shop updates its website by doing what it already does, posting on Instagram.
-- **Named user and a real job:** the restaurant above, once it agrees; the job is keeping closures and special hours correct.
-- **Real use:** each run pays for its read on Celo; the ledger lists every payment with its hash.
+Agent Vault holds the only way into the website admin. The owner types the admin password once into Agent Vault; the agent asks
+the vault to fill the sign-in form with tokens and never receives the values. After that fill, the driver refuses page scripts,
+field reads, the clipboard and screenshots used for decisions. Agent Vault also holds the agent's card, and its limits (not our
+code) decide whether a payment goes through.
+
+### Why not an API key?
+
+This pattern is for admin pages whose owner does not control the code: hosted site builders and plans that give no narrow API key.
+It needs no change to the client's site, and the agent gets its own named admin user, so the site's admin log shows which
+changes it made. I built the first user's
+site, so I could have added an API key. I did not, because the point is a pattern that works on admin pages I do not control.
+
+### Why buy, not Instagram's API?
+
+Instagram's official API needs a Facebook app and an app review for every shop. A buy read is one x402 payment, with no account on
+the shop's side.
+
+## What ran on Celo mainnet
+
+Nothing yet. The agent wallet is
+[0x78d8Eca58b17E25dE49a91595eDceb7edC026696](https://celoscan.io/address/0x78d8Eca58b17E25dE49a91595eDceb7edC026696). Every
+transaction it sends is listed in `docs/proof/rantaian.json` and on the [ledger](https://selaras.sasateguh.com/lejar), each with
+its hash, as it happens. The ERC-8004 link on 8004scan is added here once the agent is registered.
+
+## Try it
+
+The steps are also in [docs/judge-path.md](docs/judge-path.md).
+
+1. **In the browser, no wallet.** Open <https://selaras.sasateguh.com/cuba> and press **Run it on the demo shop**. You should see
+   six steps fill in: price check, payment on Celo, proposal, sign-in through the vault, check of the public site, and the
+   spending rule test, and the notice the run wrote in Malay and English. The page says which vault driver ran. With the fake
+   driver the run writes to a copy of the demo shop admin; with the real Agent Vault driver it writes to the demo shop itself,
+   and the notice shows on <https://selaras.sasateguh.com/contoh>.
+2. **The ledger.** Open <https://selaras.sasateguh.com/lejar>. You should see mainnet rows only, each payment with a Celoscan link,
+   or "No mainnet activity yet" while there are none. `?rangkaian=testnet` shows the sandbox rows.
+3. **The proof page.** Open <https://selaras.sasateguh.com/bukti>. You should see T1 to T6, each marked "Recorded" with a link, or
+   "Not yet recorded".
+4. **The checks, with Node 22:**
+
+   ```sh
+   git clone https://github.com/aimanmalib/selaras.git
+   cd selaras
+   npm ci
+   npm test               # unit tests
+   npm run verify         # identity and recorded transactions, checked on Celo mainnet
+   ```
+
+5. **The whole app on your machine, with Docker only:** `demo/run.sh`, then open <http://localhost:8080/cuba>. This is a
+   simulation with no keys: the fake vault driver, no payment and no real website.
+
+## Spending rule
+
+The Agent Vault agent card has three limits, mirrored in `config/bajet.json`: USD 0.006 per payment, USD 0.25 a week and USD 1.00
+over 30 days. A read costs about USD 0.005, so one normal read passes and a deeper read is refused by Agent Vault itself.
 
 ## What already exists, and the difference
 
@@ -81,47 +140,44 @@ opening hours. Zapier or Make can move text between apps, but only with an API k
 plugins work inside one platform. Selaras keeps the website password out of the agent entirely: the owner types it once into Agent
 Vault, and the agent works with tokens.
 
-## Try it
+## Judging criteria, and where to look
 
-The live demo at <https://selaras.sasateguh.com> shows the dashboard, the public ledger, the proof page and Warung Contoh, the demo
-shop the agent edits. To run the checks yourself you need Node 22:
-
-```sh
-git clone https://github.com/aimanmalib/selaras.git
-cd selaras
-npm ci
-npm run check          # lint, type check and unit tests
-npm run build && node dist/cli.js config
-```
-
-## Spending rule
-
-The Agent Vault agent card has three limits, mirrored in `config/bajet.json`: USD 0.006 per payment, USD 0.25 a week and USD 1.00
-over 30 days. A read costs about USD 0.005, so one normal read passes and a deeper read is refused by Agent Vault itself.
-
-## Tests
-
-`npm test` runs the unit tests with Vitest. Today they check that the English and Malay text files carry the same keys and
-placeholders, that every config file has the right shape, that no transaction can be sent before the attribution tag is set, and
-that the Agent Vault driver goes blind after the first token fill: it refuses page scripts, field reads, clipboard and selectors
-that test for digits, and only a vault token can reach a credential field.
+- **Quality of the integration:** Agent Vault holds the only key to the website and the card; see "What Agent Vault does here"
+  and `src/peti/`.
+- **Innovation and value:** a shop updates its website by doing what it already does, posting on Instagram.
+- **Named user and a real job:** the restaurant above, once it agrees; the job is keeping closures and special hours correct.
+- **Real use:** each run pays for its read on Celo; the [ledger](https://selaras.sasateguh.com/lejar) lists every payment with
+  its hash.
 
 ## Honest notes
 
-- No mainnet payment, agent identity or website change has been recorded yet. Each line of "Evidence at a glance" stays "Not yet
+- No mainnet payment, agent identity or website change has been recorded yet. Each row of "Evidence at a glance" stays "Not yet
   recorded" until its proof exists.
 - x402 payments are sent by the facilitator, so they do not carry our attribution tag; the transactions the agent sends itself do.
-- The first user is a client of the builder's studio, not an independent customer.
+- The first user is a client of the builder's studio, not an independent customer. Nobody pays for Selaras.
+- Until the Agent Vault account is connected, the try-it page runs on the fake vault driver and says so on the page.
+
+## Tests
+
+From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 257 unit tests
+pass in 25 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
+driver, payments and their fallbacks, the ledger, and the try-it run. The same file holds the three figures for the saving (time
+from post to website, steps a person no longer does, days the website missed a change); figures without ledger data say "Not yet
+measured". Browser tests (Playwright) run in GitHub Actions on every push.
 
 ## How AI was used
 
-The code and documents are written with Claude Code (Anthropic), an AI coding agent, under the owner's direction. Inside the product, a model only extracts a
-candidate notice; code checks it and the owner approves it. Details are in [AI_USAGE.md](AI_USAGE.md).
+The code and documents are written with Claude Code (Anthropic), an AI coding agent, under the owner's direction. Inside the
+product, a model only extracts a candidate notice; code checks it and the owner approves it. Details are in
+[AI_USAGE.md](AI_USAGE.md).
 
 ## Documentation
 
+- Judge path: [docs/judge-path.md](docs/judge-path.md)
+- Test results: [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)
 - Decisions: [docs/decisions](docs/decisions/)
 - Changes: [CHANGELOG.md](CHANGELOG.md)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md)
 
 ## License
 

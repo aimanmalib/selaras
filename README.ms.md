@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen MIT">
 </p>
 
-<p align="center"><a href="https://selaras.sasateguh.com">Demo langsung</a> · Oleh Aiman Malib · <a href="README.md">English</a></p>
+<p align="center"><a href="https://selaras.sasateguh.com/ms/cuba">Demo langsung: cuba satu larian</a> · Oleh Aiman Malib · <a href="README.md">English</a></p>
 
 Selaras ialah ejen yang memastikan laman web kedai kecil seiring dengan apa yang kedai itu umumkan di Instagram. Ejen membeli satu
 bacaan profil Instagram kedai melalui x402 di Celo, mencadangkan notis untuk laman, dan selepas pemilik meluluskannya, log masuk ke
@@ -17,113 +17,168 @@ peraturan yang ditetapkan dalam Agent Vault.
 
 Ini entri untuk **Agents Open for Business** (Loops House × Celo), dalam **trek Agent Vault**.
 
+<p align="center"><img src="docs/screens/cuba-desktop.png" alt="Halaman cuba: satu larian di kedai contoh, langkah demi langkah" width="900"></p>
+
 ## Bukti sekilas
 
-| Apa | Bukti |
+Setakat 5 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga buktinya wujud; tiada apa di sini ramalan.
+
+| Syarat trek | Bukti |
 |---|---|
-| Perubahan laman sebenar pertama (nilai API sebelum dan selepas, dengan hash) | Belum direkod |
-| Bayaran x402 oleh ejen di Celo mainnet | Belum direkod |
-| Bayaran yang ditolak had belanja Agent Vault | Belum direkod |
-| Identiti ejen ERC-8004 (8004scan) | Belum didaftar |
+| T1: log masuk ke laman web biasa melalui Agent Vault | Belum direkod ([halaman bukti](https://selaras.sasateguh.com/ms/bukti)) |
+| T2: bayaran x402 melalui fasilitator Celo, di mainnet | Belum direkod ([lejar, bayaran](https://selaras.sasateguh.com/ms/lejar?jenis=bayar)) |
+| T3: had belanja Agent Vault, dan apa berlaku bila had itu dicapai | Belum direkod ([peraturan belanja](https://selaras.sasateguh.com/ms/bukti#had)) |
+| T4: ejen tidak pernah melihat kata laluan atau nombor kad | Ujian kontrak: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts) |
+| T5: identiti ERC-8004 dari dompet ejen | Belum didaftar ([kad ejen](https://selaras.sasateguh.com/agent.json)) |
+| T6: pos X awam oleh ahli pasukan | Belum direkod |
+
+`npm run verify` menyemak baris-baris ini terus di Celo mainnet: ia mencetak `PASS`, `FAIL` atau `PENDING` bagi identiti dan bagi
+setiap transaksi yang tersenarai dalam `docs/proof/rantaian.json`.
 
 ## Masalahnya
 
-Sebuah restoran mengepos «tutup hari Isnin kerana majlis keluarga» di Instagram. Pelanggan yang mencari di web sampai ke laman
-restoran itu sendiri, yang masih memaparkan waktu biasa, lalu tiba di depan pintu yang berkunci. Pemilik sudah memberitahu sekali,
-di saluran yang dia pakai setiap hari; mengemas kini laman ialah kerja kedua yang mudah terlupa. Kami akan mengukur kekerapannya
-bagi pengguna kami (pos tentang cuti, waktu khas atau tawaran dalam 60 hari lepas, dan berapa yang sampai ke laman) sebelum
-memetik sebarang angka.
+Sebuah restoran mengepos "tutup hari Isnin kerana majlis keluarga" di Instagram. Pelanggan yang mencari di web sampai ke laman
+restoran itu sendiri, yang masih menunjukkan waktu biasa, lalu tiba di pintu yang berkunci. Pemilik sudah mengumumkannya sekali,
+di saluran yang dia guna setiap hari; mengemas kini laman ialah kerja kedua yang mudah terlupa. Kami tidak memetik angka berapa
+kerap ini berlaku sehingga lejar mengukurnya ([docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)).
 
 ## Untuk siapa
 
-Pengguna pertama ialah sebuah restoran kecil di Malaysia yang lamannya diurus studio pembina. Nama restoran disebut di sini hanya
-selepas ia bersetuju. Sebelum itu, demo awam memakai **Warung Contoh**, kedai demo yang dihidang aplikasi yang sama, supaya sesiapa
-boleh melihat seluruh aliran tanpa menyentuh perniagaan sebenar.
+Pengguna pertama ialah sebuah restoran kecil di Malaysia yang lamannya diurus oleh studio pembina. Nama restoran itu hanya disebut
+di sini selepas ia bersetuju. Sehingga itu, demo awam memakai **Warung Contoh**, kedai contoh yang dihidangkan oleh aplikasi yang
+sama, supaya sesiapa pun boleh melihat seluruh aliran tanpa menyentuh perniagaan sebenar.
 
 ## Apa yang ejen buat
 
-<p align="center"><img src="docs/flow.svg" alt="Kedai mengepos, bacaan berbayar melalui x402, calon notis, pemilik lulus, log masuk Agent Vault, laman dikemas kini dan disemak" width="900"></p>
+<p align="center"><img src="docs/flow.svg" alt="Kedai mengepos, bacaan berbayar melalui x402, calon notis, pemilik meluluskan, log masuk Agent Vault, laman dikemas kini dan disemak" width="900"></p>
 
-1. **Baca.** Ejen membayar servis buy sekali (kira-kira USD 0.005) melalui x402 di Celo untuk membaca pos Instagram terbaru kedai.
-2. **Ekstrak.** Model kecil mengeluarkan calon notis: jenis, tarikh, sebab ringkas, dan petikan tepat yang dipakainya.
-3. **Semak.** Kod menolak calon itu kecuali petikannya ada dalam kapsyen dan tarikhnya sah serta dalam 60 hari.
-4. **Tanya.** Pemilik menerima satu mesej dengan cadangan notis dalam bahasa Inggeris dan Melayu, lalu meluluskan atau menyuntingnya.
+1. **Baca.** Ejen membayar perkhidmatan buy sekali (lebih kurang USD 0.005) melalui x402 di Celo untuk membaca pos Instagram terkini
+   kedai.
+2. **Ekstrak.** Model kecil mengeluarkan calon notis: jenis, tarikh, sebab ringkas, dan perkataan tepat yang menjadi sandarannya.
+3. **Semak.** Kod menolak calon itu kecuali perkataan yang dipetik memang ada dalam kapsyen, dan tarikhnya sah serta dalam 60 hari.
+4. **Tanya.** Pemilik menerima satu mesej berisi cadangan notis dalam bahasa Inggeris dan Melayu, lalu meluluskan atau menyuntingnya.
 5. **Log masuk.** Ejen membuka admin laman melalui Agent Vault. Agent Vault mengisi log masuk dengan tokennya sendiri; ejen tidak
    pernah membaca kata laluan, tidak menjalankan skrip pada halaman dan tidak mengambil tangkapan skrin untuk membuat keputusan.
-6. **Simpan dan sahkan.** Ejen menulis hanya medan yang dinamakan dalam config laman, menyimpan, dan menyemak halaman awam dari luar.
+6. **Simpan dan sahkan.** Ejen menulis hanya medan yang dinamakan dalam config laman, menyimpan, lalu menyemak halaman awam dari luar.
 
-## Bagaimana ia memenuhi syarat
+## Bagaimana syarat dipenuhi
 
 | Syarat (kata penganjur) | Di mana dipenuhi |
 |---|---|
-| Celo mainnet sahaja | `config/rantaian.json` (rantai 42220) |
-| Daftar ejen pada ERC-8004 dari dompet ejen | Alamat registri identiti dalam `config/rantaian.json`; id ejen direkod selepas pendaftaran |
+| Celo mainnet sahaja | `config/rantaian.json` (rantaian 42220); lejar dibuka pada baris mainnet |
+| Daftar ejen di ERC-8004 dari dompet ejen | `node dist/cli.js daftar` dalam `src/rantaian/daftar-arahan.ts`; alamat registri dalam `config/rantaian.json` |
 | Repo GitHub awam semasa mendaftar | Repo ini |
-| Tag atribusi dalam setiap transaksi | `mayTransact()` dalam `src/config.ts` menolak penghantaran selagi tag kosong |
-| Kod ditulis semasa hackathon | Sejarah komit, bermula 2 Disember 2026 |
-| T1: log masuk ke laman biasa melalui Agent Vault | Kedai demo dahulu, kemudian admin restoran sendiri selepas ia bersetuju |
-| T2: sekurang-kurangnya satu bayaran x402 melalui fasilitator Celo | Baris lejar jenis `bayar`, setiap satu dengan hash transaksi |
-| T3: had belanja dalam Agent Vault, dan apa berlaku bila had dicapai | Had dalam `config/bajet.json`; bayaran ditolak disimpan sebagai `ditolak-had` |
-| T4: ejen tidak pernah melihat nombor kad atau kata laluan | Pemandu sesi buta dengan ujian kontrak (dirancang untuk potongan pemandu) |
-| T5: identiti ERC-8004 | `id_ejen` dalam `config/rantaian.json` selepas pendaftaran |
+| Tag atribusi dalam setiap transaksi | `mayTransact()` dalam `src/config.ts` enggan menghantar selagi `kod_atribusi` kosong |
+| Kod ditulis semasa hackathon | [Sejarah komit](https://github.com/aimanmalib/selaras/commits/main), dari 2 Disember 2026 |
+| T1: log masuk ke laman web biasa melalui Agent Vault | `src/peti/agentvault.ts` (penyesuai Agent Vault) dan `src/laman/pandu.ts` (penyesuai laman) |
+| T2: sekurang-kurangnya satu bayaran x402 melalui fasilitator Celo | `src/bayar/`; `npm run verify` menggagalkan bayaran yang bukan dihantar oleh fasilitator |
+| T3: had belanja dalam Agent Vault, dan apa berlaku bila dicapai | `config/bajet.json`; `node dist/cli.js ukur-had` menyimpan penolakan Agent Vault sendiri dalam `docs/proof/had/` |
+| T4: ejen tidak pernah melihat nombor kad atau kata laluan | `test/tiada-rahsia.test.ts`, `test/peti-kontrak.test.ts` |
+| T5: identiti ERC-8004 | `id_ejen` dalam `config/rantaian.json`, dihidangkan di [/agent.json](https://selaras.sasateguh.com/agent.json) |
 | T6: pos X awam oleh ahli pasukan | Dipaut di sini selepas pemilik mengeposnya |
 
-## Kriteria penilaian, dan di mana melihat
+## Peranan Agent Vault di sini
 
-- **Kualiti integrasi:** Agent Vault memegang satu-satunya kunci ke laman. Tanpanya ejen tidak boleh membuat kerjanya.
-- **Inovasi dan nilai:** kedai mengemas kini lamannya dengan membuat apa yang sudah dibuatnya, iaitu mengepos di Instagram.
-- **Pengguna bernama dan kerja sebenar:** restoran di atas, selepas ia bersetuju; kerjanya menjaga cuti dan waktu khas tepat.
-- **Guna sebenar:** setiap larian membayar bacaannya di Celo; lejar menyenaraikan setiap bayaran dengan hashnya.
+Agent Vault memegang satu-satunya jalan masuk ke admin laman. Pemilik menaip kata laluan admin sekali ke dalam Agent Vault; ejen
+meminta peti mengisi borang log masuk dengan token dan tidak pernah menerima nilainya. Selepas isian itu, pemandu menolak skrip
+halaman, bacaan medan, papan klip dan tangkapan skrin untuk membuat keputusan. Agent Vault juga memegang kad ejen, dan hadnya
+(bukan kod kami) yang menentukan sama ada bayaran diluluskan.
 
-## Apa yang sudah ada, dan bezanya
+### Kenapa bukan kunci API?
 
-Orang membayar pembantu untuk menyalin pengumuman, atau memasang widget suapan Instagram yang memaparkan pos tetapi tidak pernah
-mengubah waktu buka. Zapier atau Make boleh memindah teks antara aplikasi, tetapi hanya dengan kunci API atau kata laluan laman
-yang disimpan. Plugin CMS hanya berfungsi dalam satu platform. Selaras menjauhkan kata laluan laman daripada ejen sepenuhnya:
-pemilik menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
+Corak ini untuk halaman admin yang pemiliknya tidak mengawal kodnya: pembina laman berhos dan pelan yang tidak memberi kunci API
+terhad. Ia tidak memerlukan sebarang perubahan pada laman klien, dan ejen mendapat pengguna admin bernama sendiri, jadi log admin
+laman menunjukkan perubahan mana yang ejen buat. Saya yang membina laman pengguna pertama, jadi saya boleh sahaja menambah kunci
+API. Saya tidak berbuat begitu, kerana tujuannya ialah corak yang berfungsi pada halaman admin yang saya tidak kawal.
 
-## Cuba
+### Kenapa buy, bukan API Instagram?
 
-Demo langsung di <https://selaras.sasateguh.com> memaparkan papan pemuka, lejar awam, halaman bukti dan Warung Contoh, kedai demo
-yang ejen sunting. Untuk menjalankan semakan sendiri, anda perlukan Node 22:
+API rasmi Instagram memerlukan aplikasi Facebook dan semakan aplikasi bagi setiap kedai. Bacaan buy ialah satu bayaran x402, tanpa
+akaun di pihak kedai.
 
-```sh
-git clone https://github.com/aimanmalib/selaras.git
-cd selaras
-npm ci
-npm run check          # lint, semakan jenis dan ujian unit
-npm run build && node dist/cli.js config
-```
+## Apa yang berjalan di Celo mainnet
+
+Belum ada. Dompet ejen ialah
+[0x78d8Eca58b17E25dE49a91595eDceb7edC026696](https://celoscan.io/address/0x78d8Eca58b17E25dE49a91595eDceb7edC026696). Setiap
+transaksi yang dihantarnya disenaraikan dalam `docs/proof/rantaian.json` dan di [lejar](https://selaras.sasateguh.com/ms/lejar),
+masing-masing dengan hash, sebaik ia berlaku. Pautan ERC-8004 di 8004scan ditambah di sini selepas ejen didaftarkan.
+
+## Cuba sendiri
+
+Langkah yang sama ada dalam [docs/judge-path.md](docs/judge-path.md) (bahasa Inggeris).
+
+1. **Dalam pelayar, tanpa dompet.** Buka <https://selaras.sasateguh.com/ms/cuba> dan tekan butang larian. Anda patut melihat enam
+   langkah terisi: semakan harga, bayaran di Celo, cadangan, log masuk melalui peti, semakan laman awam, dan ujian peraturan
+   belanja, serta notis yang ditulis larian itu dalam bahasa Melayu dan Inggeris. Halaman menyatakan pemandu peti mana yang
+   berjalan. Dengan pemandu palsu, larian menulis ke salinan admin kedai contoh; dengan pemandu Agent Vault sebenar ia menulis ke
+   kedai contoh itu sendiri, dan notis kelihatan di <https://selaras.sasateguh.com/contoh>.
+2. **Lejar.** Buka <https://selaras.sasateguh.com/ms/lejar>. Anda patut melihat baris mainnet sahaja, setiap bayaran dengan pautan
+   Celoscan, atau keadaan kosong selagi belum ada. `?rangkaian=testnet` menunjukkan baris sandbox.
+3. **Halaman bukti.** Buka <https://selaras.sasateguh.com/ms/bukti>. Anda patut melihat T1 hingga T6, setiap satu bertanda sudah
+   direkod dengan pautan, atau belum direkod.
+4. **Semakan, dengan Node 22:**
+
+   ```sh
+   git clone https://github.com/aimanmalib/selaras.git
+   cd selaras
+   npm ci
+   npm test               # ujian unit
+   npm run verify         # identiti dan transaksi yang direkod, disemak di Celo mainnet
+   ```
+
+5. **Seluruh aplikasi di mesin anda, dengan Docker sahaja:** `demo/run.sh`, kemudian buka <http://localhost:8080/ms/cuba>. Ini
+   simulasi tanpa kunci: pemandu peti palsu, tiada bayaran dan tiada laman sebenar.
 
 ## Peraturan belanja
 
 Kad ejen Agent Vault ada tiga had, dicerminkan dalam `config/bajet.json`: USD 0.006 setiap bayaran, USD 0.25 seminggu dan USD 1.00
-bagi 30 hari. Satu bacaan berharga kira-kira USD 0.005, jadi bacaan biasa lulus dan bacaan yang lebih dalam ditolak oleh Agent
-Vault sendiri.
+dalam 30 hari. Satu bacaan berharga lebih kurang USD 0.005, jadi satu bacaan biasa lulus dan bacaan yang lebih dalam ditolak oleh
+Agent Vault sendiri.
 
-## Ujian
+## Apa yang sudah wujud, dan bezanya
 
-`npm test` menjalankan ujian unit dengan Vitest. Hari ini ujian menyemak bahawa fail teks Inggeris dan Melayu membawa kunci dan
-tempat isi yang sama, setiap fail config berbentuk betul, tiada transaksi boleh dihantar sebelum tag atribusi ditetapkan, dan
-pemandu Agent Vault menjadi buta selepas isian token pertama: ia menolak skrip halaman, bacaan nilai medan, papan klip dan pemilih
-yang menguji digit, dan hanya token peti boleh sampai ke medan kelayakan.
+Orang membayar pembantu untuk menyalin pengumuman, atau membenamkan widget suapan Instagram yang memaparkan pos tetapi tidak pernah
+mengubah waktu buka. Zapier atau Make boleh memindahkan teks antara aplikasi, tetapi hanya dengan kunci API atau kata laluan laman
+yang disimpan. Plugin CMS hanya berfungsi dalam satu platform. Selaras menjauhkan kata laluan laman dari ejen sepenuhnya: pemilik
+menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
+
+## Kriteria penjurian, dan di mana melihatnya
+
+- **Kualiti integrasi:** Agent Vault memegang satu-satunya kunci ke laman dan kad; lihat "Peranan Agent Vault di sini" dan
+  `src/peti/`.
+- **Inovasi dan nilai:** kedai mengemas kini lamannya dengan melakukan apa yang sudah dibuatnya, iaitu mengepos di Instagram.
+- **Pengguna bernama dan kerja sebenar:** restoran di atas, selepas ia bersetuju; kerjanya memastikan cuti dan waktu khas betul.
+- **Penggunaan sebenar:** setiap larian membayar bacaannya di Celo; [lejar](https://selaras.sasateguh.com/ms/lejar) menyenaraikan
+  setiap bayaran dengan hashnya.
 
 ## Nota jujur
 
-- Belum ada bayaran mainnet, identiti ejen atau perubahan laman yang direkod. Setiap baris «Bukti sekilas» kekal «Belum direkod»
+- Belum ada bayaran mainnet, identiti ejen atau perubahan laman yang direkod. Setiap baris "Bukti sekilas" kekal "Belum direkod"
   sehingga buktinya wujud.
 - Bayaran x402 dihantar oleh fasilitator, jadi ia tidak membawa tag atribusi kami; transaksi yang ejen hantar sendiri membawanya.
-- Pengguna pertama ialah klien studio pembina, bukan pelanggan bebas.
+- Pengguna pertama ialah klien studio pembina, bukan pelanggan bebas. Tiada sesiapa membayar untuk Selaras.
+- Selagi akaun Agent Vault belum disambung, halaman cuba berjalan atas pemandu peti palsu dan menyatakannya di halaman itu.
 
-## Cara AI dipakai
+## Ujian
 
-Kod dan dokumen ditulis dengan Claude Code (Anthropic), ejen pengekodan AI, di bawah arahan pemilik. Dalam produk, model hanya mengekstrak calon notis; kod
-menyemaknya dan pemilik meluluskannya. Butiran dalam [AI_USAGE.md](AI_USAGE.md).
+Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 257 ujian unit lulus
+dalam 25 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
+dan sandarannya, lejar, serta larian cuba. Fail yang sama memegang tiga angka penjimatan (masa dari pos ke laman, langkah yang
+tidak lagi dibuat dengan tangan, hari laman terlepas sesuatu perubahan); angka tanpa data lejar bertulis "Not yet measured".
+Ujian pelayar (Playwright) berjalan dalam GitHub Actions pada setiap push.
+
+## Cara AI digunakan
+
+Kod dan dokumen ditulis dengan Claude Code (Anthropic), ejen pengekodan AI, di bawah arahan pemilik. Dalam produk, model hanya
+mengeluarkan calon notis; kod menyemaknya dan pemilik meluluskannya. Butirannya dalam [AI_USAGE.md](AI_USAGE.md).
 
 ## Dokumentasi
 
-- Keputusan: [docs/decisions](docs/decisions/)
+- Laluan juri: [docs/judge-path.md](docs/judge-path.md)
+- Keputusan ujian: [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)
+- Keputusan reka bentuk: [docs/decisions](docs/decisions/)
 - Perubahan: [CHANGELOG.md](CHANGELOG.md)
+- Sumbangan: [CONTRIBUTING.md](CONTRIBUTING.md) · Keselamatan: [SECURITY.md](SECURITY.md)
 
 ## Lesen
 
