@@ -79,9 +79,13 @@ export function bacaanTerakhir(baris: readonly Baris[]): Baris | null {
   return ada.sort((a, b) => b.masa.localeCompare(a.masa))[0] ?? null;
 }
 
-/** The newest refusal Agent Vault itself returned (only measured refusals are written as ditolak-had, decision 0018). */
+/**
+ * Agent Vault's newest answer to a rule test: a refusal (only measured refusals are written as ditolak-had, decision
+ * 0018) or a wallet-A mainnet payment it held for the owner during a rule test (decision 0028).
+ */
 export function penolakanTerakhir(baris: readonly Baris[]): Baris | null {
-  return baris.filter((b) => b.jenis === 'ditolak-had').sort((a, b) => b.masa.localeCompare(a.masa))[0] ?? null;
+  const ditahan = (b: Baris): boolean => b.jenis === 'menunggu-pemilik' && b.ujian_had === true && b.dompet === 'A' && b.sandbox === false;
+  return baris.filter((b) => b.jenis === 'ditolak-had' || ditahan(b)).sort((a, b) => b.masa.localeCompare(a.masa))[0] ?? null;
 }
 
 /** The notice text: a fixed template filled from the paid read, cut to the slot limit (R6). */
@@ -221,8 +225,10 @@ async function langkahPeti(d: DepsCuba, k: KerjaCuba, notis: Record<Lang, string
 
 function langkahHad(d: DepsCuba, k: KerjaCuba): void {
   const tolak = penolakanTerakhir(d.bacaLejar());
-  const nilai = { harga: usd(d.harga.dalam), had: usd(d.bajet.had_kad_agent_vault.per_bayaran) };
-  if (tolak) set(k, 'rule', 'ok', 'cuba.r_rule_enforced', { ...nilai, masa: masaUtc(tolak.masa) }, '/bukti#had');
+  const had = usd(d.bajet.had_kad_agent_vault.per_bayaran);
+  const nilai = { harga: usd(tolak && typeof tolak.harga === 'number' ? tolak.harga : d.harga.dalam), had };
+  const kunci = tolak?.jenis === 'menunggu-pemilik' ? 'cuba.r_rule_held' : 'cuba.r_rule_enforced';
+  if (tolak) set(k, 'rule', 'ok', kunci, { ...nilai, masa: masaUtc(tolak.masa) }, '/bukti#had');
   else set(k, 'rule', 'langkau', 'cuba.r_rule_configured', nilai);
 }
 

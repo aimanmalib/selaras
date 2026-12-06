@@ -1,0 +1,13 @@
+{
+  "status": 403,
+  "badan": {
+    "ok": false,
+    "code": "limit_reached",
+    "message": "That would pass the card's spending limit. Ask the owner to raise it; nothing was paid.",
+    "idempotencyKey": "baca-ukur-monid-linkedin-tikhub-api-v1-linkedi_aeedbd-20261206-1",
+    "paymentId": "pay:jn70d30wnbwnc8zskse21ddngs8kjeq1:baca-ukur-monid-linkedin-tikhub-api-v1-linkedi_aeedbd-20261206-1",
+    "network": "celo",
+    "sent": false,
+    "limitReason": "per_txn"
+  }
+}

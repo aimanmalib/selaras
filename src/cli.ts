@@ -110,7 +110,7 @@ export async function bacaanUji(args: string[], root = REPO_ROOT, katalog?: Kata
   const rahsia = rahsiaEnv(process.env, ['SELF_AGENT_PAY_API_KEY', 'SELARAS_EJEN_KEY', 'ANTHROPIC_API_KEY']);
   const semua = loadSumber(root);
   const sumber = asap && semua.uji_sandbox ? { ...semua, sumber: [semua.uji_sandbox] } : semua;
-  const s = asap ? semua.uji_sandbox : semua.sumber.find((x) => x.peranan !== 'ujian-had' && x.laluan.includes(userId ? 'fetch-user-posts' : '/instagram/profile'));
+  const s = asap ? semua.uji_sandbox : semua.sumber.find((x) => x.peranan === undefined && x.laluan.includes(userId ? 'fetch-user-posts' : '/instagram/profile'));
   if (!s) throw new Error('no matching source in sumber.json');
   const tersedia = await (katalog ?? (await katalogHidup(semua.bayaran_pertama?.katalog ?? `${semua.gerbang_buy}/v1/catalog`)))(s.id);
   if (tersedia === false) {

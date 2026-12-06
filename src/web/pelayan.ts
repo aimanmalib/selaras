@@ -57,7 +57,7 @@ export interface ContohLejar {
 export function contohLejar(root = REPO_ROOT): ContohLejar {
   const s = loadSumber(root).sumber;
   const r = loadRantaian(root);
-  const biasa = s.filter((x) => x.peranan !== 'ujian-had');
+  const biasa = s.filter((x) => x.peranan === undefined);
   const had = s.find((x) => x.peranan === 'ujian-had');
   if (biasa.length === 0 || !had) throw new Error('config/sumber.json needs a routine source and an ujian-had source');
   return { baca: Math.max(...biasa.map((x) => x.harga_maks)), dalam: had.harga_maks, rantai: r.nama.split(' ')[0] ?? r.nama, rantai_id: r.rantai_id };

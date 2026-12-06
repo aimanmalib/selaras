@@ -24,6 +24,8 @@ export interface PermintaanA {
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
+/** Agent Vault sends approvalExpiresAt as epoch milliseconds (measured 6 Dec); an ISO string is kept as it is. */
+const masaIso = (v: unknown): string | null => (typeof v === 'number' && Number.isFinite(v) ? new Date(v).toISOString() : str(v));
 
 function parse(teks: string): unknown {
   try {
@@ -52,7 +54,7 @@ export function bacaJawapanA(status: number, v: unknown): HasilBayar {
     };
   }
   if (status === 202 || v.outcome === 'pending' || v.waiting_on_owner === true) {
-    return { jenis: 'menunggu-pemilik', dompet: 'A', idKelulusan: str(v.approvalId), tamat: str(v.approvalExpiresAt) };
+    return { jenis: 'menunggu-pemilik', dompet: 'A', idKelulusan: str(v.approvalId), tamat: masaIso(v.approvalExpiresAt) };
   }
   const kod = str(v.code) ?? (v.outcome === 'unpaid' ? 'unpaid' : 'tidak_diketahui');
   if (KOD_HAD.includes(kod)) return { jenis: 'ditolak-had', dompet: 'A', kod, badan: v };

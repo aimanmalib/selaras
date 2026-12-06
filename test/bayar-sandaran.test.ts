@@ -142,7 +142,7 @@ describe('spending-rule measurement', () => {
     expect(JSON.stringify(r)).not.toContain(av.kunciApi);
   });
 
-  it('never marks a payment, an approval request or another error as proof', async () => {
+  it('never marks a payment or another error as proof', async () => {
     const dibayar = await ukurHad(bajet, p, av, proksi(200, '{"ok":true,"outcome":"paid","txHash":"0x01"}'), { badan: '{}', kunci: 'ukur-r-had-20261204-1', kini: KINI });
     expect(dibayar.bukti).toBe(false);
   });
@@ -155,6 +155,6 @@ describe('spending-rule measurement', () => {
     expect(JSON.stringify(r)).not.toMatch(/caption|cdninstagram|display_url/);
     const ralat = await ukurHad(bajet, p, av, proksi(500, '{"ok":false,"code":"server_draining"}'), { badan: '{}', kunci: 'ukur-r-had-20261204-1', kini: KINI });
     expect(ralat).toMatchObject({ bukti: false, kod: 'server_draining' });
-    expect(rekodHad(p, { jenis: 'menunggu-pemilik', dompet: 'A', idKelulusan: null, tamat: null }, null, KINI).bukti).toBe(false);
+    expect(rekodHad(p, { jenis: 'menunggu-pemilik', dompet: 'A', idKelulusan: null, tamat: null }, null, KINI)).toMatchObject({ bukti: true, kod: 'pending' });
   });
 });

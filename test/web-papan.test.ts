@@ -95,6 +95,21 @@ describe('dashboard pages', () => {
     expect(html).toContain('U5');
     expect(html).toContain('id="had"');
   });
+
+  it('lists Agent Vault refusals and rule-test holds with links to their proof files, not ordinary approval requests (JD1)', async () => {
+    const asas = { dompet: 'A', rangkaian: 'celo', sandbox: false };
+    tulis('ditolak-had', { ...asas, harga: 0.019, kod: 'limit_reached', rekod: 'docs/proof/had/b.json' }, 'contoh', '2026-12-06T19:05:38Z');
+    tulis('menunggu-pemilik', { ...asas, harga: 0.003606, kod: 'pending', ujian_had: true, rekod: 'docs/proof/had/a.json' }, 'contoh', '2026-12-06T19:05:13Z');
+    tulis('menunggu-pemilik', { ...asas, id_kelulusan: 'x' }, 'contoh', '2026-12-06T09:20:06Z');
+    const html = (await app.inject('/bukti')).body;
+    const had = html.slice(html.indexOf('id="had"'));
+    expect(had).toContain('/blob/main/docs/proof/had/b.json');
+    expect(had).toContain('/blob/main/docs/proof/had/a.json');
+    expect(had).toContain('Held');
+    expect(had).toContain('0.019 USD₮');
+    expect(had.match(/<li>/g)?.length).toBe(2);
+    expect(had.indexOf('b.json')).toBeLessThan(had.indexOf('a.json'));
+  });
 });
 
 describe('ledger page: mainnet first (JB1)', () => {

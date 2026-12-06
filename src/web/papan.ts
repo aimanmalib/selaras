@@ -84,7 +84,14 @@ export function daftarPapan(app: FastifyInstance, k: Konteks): void {
 
     app.get(`${p}/bukti`, async (_req, reply) => {
       const { baris, sebenar } = barisBukti(k);
-      const ditolak = sebenar.filter((b) => b.jenis === 'ditolak-had' || b.jenis === 'ditolak-bajet').slice(0, k.web.papan.baris_maks);
+      // Refusals, and payments Agent Vault held during a rule test (decision 0028), newest first, each with its proof file.
+      const ditahan = (b: Baris): boolean => b.jenis === 'menunggu-pemilik' && b.ujian_had === true && b.sandbox === false;
+      const repo = loadBukti(k.root).repo;
+      const ditolak = sebenar
+        .filter((b) => b.jenis === 'ditolak-had' || b.jenis === 'ditolak-bajet' || ditahan(b))
+        .sort((a, b) => b.masa.localeCompare(a.masa))
+        .slice(0, k.web.papan.baris_maks)
+        .map((b) => ({ ...b, url_rekod: typeof b.rekod === 'string' && /^docs\/proof\/had\/[\w.-]+\.json$/.test(b.rekod) ? `${repo}/blob/main/${b.rekod}` : null }));
       return paparkan(k, reply, 'bukti', lang, { ...halaman(lang, '/bukti'), baris, ditolak, bajet: k.bajet, p });
     });
 

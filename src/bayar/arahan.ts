@@ -3,7 +3,7 @@
 // the chain balances — and prints the plan. No transaction, no signature, no ledger line.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { REPO_ROOT, homeBuy, loadBajet, loadRantaian, loadSumber, mayTransact } from '../config.js';
+import { PERANAN_UJIAN, REPO_ROOT, homeBuy, loadBajet, loadRantaian, loadSumber, mayTransact, type PerananUjian } from '../config.js';
 import { klienBaca } from '../rantaian/klien.js';
 import { bukaPenandatangan, pagarHidup } from '../rantaian/tandatangan.js';
 import { laksanaTukar, loadTukar, rancangTukar, type DompetTukar, type PembacaPetik } from '../rantaian/tukar.js';
@@ -14,7 +14,7 @@ import { semakDana, type PembacaBaki } from './dana.js';
 import { ambilSebenar, avDariEnv, jalanBuy } from './hos.js';
 import { kunciBaca } from './kunci.js';
 import { bayarBersandaran, inputUntuk, katalogDari, urutanSandaran } from './sandaran.js';
-import { barisLejarHad, rancang, sumberUjianHad, ukurHad, type RekodHad } from './ukur-had.js';
+import { barisLejarHad, patutDiukur, rancang, sumberUjianHad, ukurHad, type RekodHad } from './ukur-had.js';
 
 const nilai = (args: readonly string[], f: string): string | undefined => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 
@@ -91,19 +91,21 @@ export function arahanLejarHad(fail: string, root = REPO_ROOT): number {
   return 0;
 }
 
-/** `ukur-had [--kering] [--input <file>]`: one wallet-A call above the per-payment rule; the answer (payment fields only when paid) goes to docs/proof/had/. */
+/** `ukur-had [--kering] [--peranan <role>] [--input <file>]`: one wallet-A call that an Agent Vault rule should stop; the answer (payment fields only when paid) goes to docs/proof/had/. */
 export async function arahanUkurHad(args: readonly string[], env: NodeJS.ProcessEnv = process.env, root = REPO_ROOT): Promise<number> {
   const lejar = nilai(args, '--lejar');
   if (lejar) return arahanLejarHad(lejar, root);
   const kering = args.includes('--kering') || env.SELARAS_HIDUP !== '1';
   const [bajet, sumber, rantaian] = [loadBajet(root), loadSumber(root), loadRantaian(root)];
-  const s = sumberUjianHad(sumber);
+  const peranan = (nilai(args, '--peranan') ?? 'ujian-had') as PerananUjian;
+  if (!PERANAN_UJIAN.includes(peranan)) throw new Error(`--peranan must be one of ${PERANAN_UJIAN.join(', ')}`);
+  const s = sumberUjianHad(sumber, peranan);
   const badan = JSON.stringify(inputUntuk(s, bacaInput(nilai(args, '--input'))) ?? {});
   const sebut = await sebutHarga(ambilSebenar, `${sumber.gerbang_buy}${s.laluan}`, badan, 'celo', bajet.dompet_b.token);
-  const p = rancang(bajet, sumber, sebut.harga);
+  const p = rancang(bajet, sumber, sebut.harga, peranan);
   console.log(JSON.stringify({ rancangan: p }));
-  if (!p.melebihi) {
-    console.error('the quoted price is not above the per-payment rule; nothing to measure');
+  if (!patutDiukur(p)) {
+    console.error('the quoted price does not fit the rule under test; nothing to measure');
     return 3;
   }
   if (kering) {

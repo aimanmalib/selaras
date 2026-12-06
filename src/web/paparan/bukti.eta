@@ -34,7 +34,7 @@
       <p class="papan-nota"><%= t('bukti.no_refusals') %></p>
     <% } else { %>
     <ul class="tolak">
-      <% it.ditolak.forEach(function (b) { %><li><span class="stamp no"><%= t('status.limit') %></span> <time class="mono" datetime="<%= b.masa %>"><%= b.masa.slice(0, 16).replace('T', ' ') %></time> <span class="mono"><%= b.kod ?? b.jenis %></span></li><% }) %>
+      <% it.ditolak.forEach(function (b) { const tahan = b.jenis === 'menunggu-pemilik' %><li><span class="stamp no"><%= tahan ? t('jenis.ditahan') : t('status.limit') %></span> <time class="mono" datetime="<%= b.masa %>"><%= b.masa.slice(0, 16).replace('T', ' ') %></time><% if (typeof b.harga === 'number') { %> <span class="mono"><%= b.harga %> USD₮</span><% } %> <span class="mono"><%= b.kod ?? b.jenis %></span><% if (b.url_rekod) { %> <a href="<%= b.url_rekod %>"><%= t('bukti.answer_link') %></a><% } %></li><% }) %>
     </ul>
     <% } %>
   </section>

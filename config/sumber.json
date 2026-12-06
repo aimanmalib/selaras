@@ -23,6 +23,26 @@
       }
     },
     {
+      "id": "buy.browser.sessions",
+      "laluan": "/v1/browser/sessions",
+      "harga_maks": 0.004,
+      "peranan": "ujian-penjual",
+      "input_lalai": {
+        "durationMinutes": 1
+      }
+    },
+    {
+      "id": "monid.linkedin.tikhub.api-v1-linkedin-web-v2-get-company-profile",
+      "laluan": "/v1/social/linkedin/tools/tikhub-api-v1-linkedin-web-v2-get-company-profile",
+      "harga_maks": 0.02,
+      "peranan": "ujian-had-bayaran",
+      "input_lalai": {
+        "queryParams": {
+          "url": "https://www.linkedin.com/company/celo-org/"
+        }
+      }
+    },
+    {
       "id": "tiktok.profile",
       "laluan": "/v1/social/tiktok/profile",
       "harga_maks": 0.005

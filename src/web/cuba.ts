@@ -27,7 +27,7 @@ export function binaCuba(k: Omit<Konteks, 'cuba'>, p: PilihanCuba = {}, root = R
   const laman = loadLaman(cfg.laman, root);
   const peti = loadPeti(root);
   const sumber = loadSumber(root).sumber;
-  const biasa = sumber.filter((s) => s.peranan !== 'ujian-had');
+  const biasa = sumber.filter((s) => s.peranan === undefined);
   const dalam = sumber.find((s) => s.peranan === 'ujian-had');
   const slot = laman.slot[cfg.slot];
   if (!slot || !dalam || biasa.length === 0) throw new Error(`config/cuba.json: site ${cfg.laman} needs slot ${cfg.slot}, and sumber.json a routine and an ujian-had source`);

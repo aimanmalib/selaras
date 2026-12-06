@@ -17,7 +17,7 @@ let app: FastifyInstance;
 
 beforeEach(async () => {
   folder = mkdtempSync(path.join(tmpdir(), 'selaras-web-'));
-  k = binaKonteks({ folderContoh: folder });
+  k = binaKonteks({ folderContoh: folder, folderLejar: path.join(folder, 'lejar') });
   await k.stor.tetapkanAkaun(EMEL, KATA);
   app = binaApp(k);
 });

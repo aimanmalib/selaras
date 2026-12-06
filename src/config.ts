@@ -88,9 +88,16 @@ export interface Bajet {
 export type Token = 'USDC' | 'USDT' | 'USAT';
 const TOKENS: readonly string[] = ['USDC', 'USDT', 'USAT'];
 
+/**
+ * Test sources, never read on a normal run: `ujian-had` the per-payment limit read, `ujian-penjual` a seller the owner
+ * has not approved (Agent Vault's seller rule), `ujian-had-bayaran` a read priced well above the per-payment rule.
+ */
+export const PERANAN_UJIAN = ['ujian-had', 'ujian-penjual', 'ujian-had-bayaran'] as const;
+export type PerananUjian = (typeof PERANAN_UJIAN)[number];
+
 export interface Sumber {
   gerbang_buy: string;
-  sumber: { id: string; laluan: string; harga_maks: number; peranan?: 'ujian-had'; input_lalai?: unknown }[];
+  sumber: { id: string; laluan: string; harga_maks: number; peranan?: PerananUjian; input_lalai?: unknown }[];
   /** First paid read: routes tried in this order, the next only after an unsettled 503 or a catalogue `available: false`. */
   bayaran_pertama?: { katalog: string; urutan: string[] };
   /** A cheap route from another provider, used only by `read-test --smoke` in the sandbox to prove the payment path. */
@@ -226,7 +233,7 @@ export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
     const laluan = (item as Record<string, unknown>).laluan;
     need(typeof laluan === 'string' && /^\/v1\/[a-z0-9/-]+$/.test(laluan), file, 'each source needs a gateway path laluan under /v1/');
     const peranan = (item as Record<string, unknown>).peranan;
-    need(peranan === undefined || peranan === 'ujian-had', file, 'peranan may only be ujian-had');
+    need(peranan === undefined || (PERANAN_UJIAN as readonly unknown[]).includes(peranan), file, `peranan may only be one of ${PERANAN_UJIAN.join(', ')}`);
   }
   const u = s.uji_sandbox;
   need(
@@ -238,7 +245,7 @@ export function checkSumber(v: unknown, file = 'sumber.json'): Sumber {
   if (bp !== undefined) {
     need(isObject(bp) && typeof bp.katalog === 'string' && bp.katalog.startsWith('https://'), file, 'bayaran_pertama.katalog must be an https URL');
     const urutan = (bp as Record<string, unknown>).urutan;
-    const biasa = (s.sumber as Record<string, unknown>[]).filter((x) => x.peranan !== 'ujian-had').map((x) => x.id);
+    const biasa = (s.sumber as Record<string, unknown>[]).filter((x) => x.peranan === undefined).map((x) => x.id);
     need(Array.isArray(urutan) && urutan.length > 0 && urutan.every((x) => biasa.includes(x)) && new Set(urutan).size === urutan.length, file, 'bayaran_pertama.urutan must list distinct routine source ids');
   }
   need(Number.isInteger(s.tempoh_pos_hari) && (s.tempoh_pos_hari as number) > 0, file, 'tempoh_pos_hari must be a whole number of days');
