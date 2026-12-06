@@ -1,7 +1,7 @@
 // Final review (P14): every public page in WebKit at iPhone 13 and at 320 px width, without cookies.
-// Reports HTTP status, horizontal overflow, console errors and CSP violations per page; exits 1 on any fault.
+// Reports HTTP status, sideways overflow, console errors and CSP violations per page; exits 1 on any fault.
 // Usage: node scripts/semak-akhir.mjs [base-url]
-/* global document, window */
+/* global document */
 import { webkit, devices } from '@playwright/test';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:3417';
@@ -21,10 +21,16 @@ for (const [nama, opsyen] of muka) {
     });
     const jawapan = await page.goto(base + l, { waitUntil: 'networkidle' });
     const kod = jawapan?.status() ?? 0;
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.locator('body > *:visible').last().scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
-    const lebar = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    // Errors are counted first: Playwright's own screenshot injects a <style> that the page's CSP refuses.
+    const bilRalat = ralat.length;
+    // Sideways overflow without running page script: a full-page screenshot is as wide as the document's scroll width.
+    const png = await page.screenshot({ fullPage: true });
+    const skala = opsyen.deviceScaleFactor ?? 1;
+    const lebar = [Math.round(png.readUInt32BE(16) / skala), opsyen.viewport.width];
     const limpah = lebar[0] > lebar[1];
+    ralat.length = bilRalat;
     const gagal = kod !== 200 || limpah || ralat.length > 0;
     if (gagal) salah += 1;
     console.log(`${gagal ? 'FAIL' : 'PASS'} ${nama} ${l} http=${kod} width=${lebar[0]}/${lebar[1]} errors=${ralat.length}${ralat.length ? ' ' + ralat.join(' | ') : ''}`);
