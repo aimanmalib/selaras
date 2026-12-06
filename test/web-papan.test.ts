@@ -254,9 +254,14 @@ describe('home page judge sections (JB5)', () => {
   });
 
   it('keeps the video link hidden until a video URL is configured', async () => {
+    const konteks = () => binaKonteks({ folderContoh: path.join(tmp, 'contoh'), folderLejar: path.join(tmp, 'lejar'), failKelulusan: path.join(tmp, 'kelulusan', 'kelulusan.json'), jam: () => KINI });
+    await app.close();
+    k = konteks();
+    k.web = { ...k.web, papan: { ...k.web.papan, video_url: '' } };
+    app = binaApp(k);
     expect((await app.inject('/')).body).not.toContain('data-video');
     await app.close();
-    k = binaKonteks({ folderContoh: path.join(tmp, 'contoh'), folderLejar: path.join(tmp, 'lejar'), failKelulusan: path.join(tmp, 'kelulusan', 'kelulusan.json'), jam: () => KINI });
+    k = konteks();
     k.web = { ...k.web, papan: { ...k.web.papan, video_url: 'https://www.youtube.com/watch?v=abc' } };
     app = binaApp(k);
     expect((await app.inject('/')).body).toContain('href="https://www.youtube.com/watch?v=abc" data-video');
