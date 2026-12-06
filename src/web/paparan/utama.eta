@@ -14,10 +14,13 @@
         <%= it.t('home.h1_b') %></h1>
       <p class="lede"><%= it.t('home.lede') %></p>
       <div class="acts">
-        <a class="btn utama" href="/contoh<%= it.lang === 'en' ? '' : '?lang=ms' %>"><%= it.t('home.cta_demo') %></a>
-        <a class="btn kedua" href="#lejar"><%= it.t('home.cta_ledger') %></a>
+        <a class="btn utama" href="<%= it.lang === 'en' ? '' : '/ms' %>/cuba"><%= it.t('home.cta_try') %></a>
       </div>
-      <% if (it.video) { %><p class="video"><a href="<%= it.video %>" data-video><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"/></svg><%= it.t('home.video_link') %></a></p><% } %>
+      <p class="pautan-wira">
+        <a href="/contoh<%= it.lang === 'en' ? '' : '?lang=ms' %>"><%= it.t('home.cta_demo') %></a>
+        <a href="#lejar"><%= it.t('home.cta_ledger') %></a>
+        <% if (it.video) { %><a href="<%= it.videoFail ? '#filem' : it.video %>" data-video><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"/></svg><%= it.t('home.video_link') %></a><% } %>
+      </p>
     </div>
     <div class="stage">
       <canvas id="kanvas-lejar" aria-hidden="true" data-lejar="<%= JSON.stringify(kanvas) %>"></canvas>
@@ -42,7 +45,13 @@
     </dl>
   </section>
 
-  <section class="jalur" id="bukti" aria-labelledby="jalur-h">
+  <% if (it.video && it.videoFail) { %><section class="filem" id="filem" aria-labelledby="filem-h">
+    <h2 id="filem-h"><%= t('home.film_h2') %></h2>
+    <p class="filem-sub"><%= t('home.film_sub') %></p>
+    <video controls playsinline preload="none" poster="<%= it.aset('/brand/video-poster.jpg') %>" src="<%= it.video %>" width="1920" height="1080"><a href="<%= it.video %>"><%= t('home.video_link') %></a></video>
+  </section>
+
+  <% } %>  <section class="jalur" id="bukti" aria-labelledby="jalur-h">
     <div class="jalur-kepala">
       <h2 id="jalur-h"><%= t('home.proof_h2') %></h2>
       <a href="<%= it.p %>/bukti"><%= t('home.proof_all') %></a>

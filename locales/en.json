@@ -323,8 +323,8 @@
   "cuba.s_rule_p": "The agent asks Agent Vault for a payment its rules do not allow. This step shows Agent Vault's last recorded answer.",
   "cuba.notice_caption": "Notice this run wrote, in Malay and English",
   "cuba.see_shop": "Open the demo shop",
-  "cuba.notice_paid": "Selaras checked Instagram for this shop at {masa}. Paid read {hash} on Celo.",
-  "cuba.notice_none": "Selaras test run at {masa}. No paid read yet, so this notice carries no shop news.",
+  "cuba.notice_paid": "Notice board updated {masa}, after a read of our latest Instagram posts (paid read {hash} on Celo).",
+  "cuba.notice_none": "Notice board updated {masa}. No new Instagram post was read this time, so there is no shop news yet.",
   "cuba.r_quote": "Read priced at most {harga}, under the card rule of {had} per payment.",
   "cuba.r_pay_new": "Paid {harga} at {masa}, hash {hash}.",
   "cuba.r_pay_last": "No new payment: try-it runs have no read budget left today. Last paid read {masa}, hash {hash}.",
@@ -341,5 +341,8 @@
   "cuba.r_rule_configured": "Configured rule, not yet enforced by Agent Vault: a {harga} read is above the {had} rule. No refusal has been recorded yet.",
   "cuba.r_timeout": "This step did not finish in time.",
   "cuba.too_many": "Too many runs from your connection. Try again in a few minutes.",
-  "cuba.busy": "Two runs are going already. Try again in a minute."
+  "cuba.busy": "Two runs are going already. Try again in a minute.",
+  "home.cta_try": "Try one run",
+  "home.film_h2": "See one run from start to finish",
+  "home.film_sub": "82 seconds on the real records: the paid read on Celo, the vault session that never shows the password, and the limit Agent Vault enforced."
 }

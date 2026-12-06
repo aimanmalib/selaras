@@ -97,8 +97,13 @@ td { padding: 16px 12px; border-bottom: 1px solid var(--line); vertical-align: m
 .steps p { color: var(--muted); max-width: 46ch; }
 .kaki { padding: calc(var(--u) * 4) 0 calc(var(--u) * 6); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 /* JB5: proof strip, FAQ and honest notes on "/". Ruled like the ledger above them: lines, not boxes. */
-.video { margin-top: calc(var(--u) * 2); }
-.video a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
+/* JC12: one filled call to action; the other ways in are plain links under it. */
+.pautan-wira { margin-top: calc(var(--u) * 2); display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.pautan-wira a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; text-underline-offset: 4px; }
+.pautan-wira a:hover { color: var(--accent); }
+.filem { padding: var(--section) 0; border-top: 1px solid var(--line); display: grid; gap: calc(var(--u) * 2); }
+.filem-sub { color: var(--muted); max-width: 60ch; }
+.filem video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: calc(var(--u) * 2); border-radius: 12px; border: 1px solid var(--line); background: var(--ink); }
 .jalur { padding: var(--section) 0; border-top: 1px solid var(--line); }
 .jalur-kepala { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
 .jalur-kepala a { display: inline-flex; align-items: center; min-height: 44px; }

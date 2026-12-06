@@ -323,8 +323,8 @@
   "cuba.s_rule_p": "Ejen meminta Agent Vault membuat bayaran yang tidak dibenarkan peraturannya. Langkah ini memaparkan jawapan terakhir Agent Vault yang direkod.",
   "cuba.notice_caption": "Notis yang larian ini tulis, dalam BM dan Inggeris",
   "cuba.see_shop": "Buka kedai contoh",
-  "cuba.notice_paid": "Selaras menyemak Instagram kedai ini pada {masa}. Bacaan berbayar {hash} di Celo.",
-  "cuba.notice_none": "Larian ujian Selaras pada {masa}. Belum ada bacaan berbayar, jadi notis ini tiada berita kedai.",
+  "cuba.notice_paid": "Papan notis dikemas kini {masa}, selepas membaca pos Instagram terkini kami (bacaan berbayar {hash} di Celo).",
+  "cuba.notice_none": "Papan notis dikemas kini {masa}. Tiada pos Instagram baharu dibaca kali ini, jadi belum ada berita kedai.",
   "cuba.r_quote": "Harga bacaan paling tinggi {harga}, di bawah peraturan kad {had} setiap bayaran.",
   "cuba.r_pay_new": "Dibayar {harga} pada {masa}, hash {hash}.",
   "cuba.r_pay_last": "Tiada bayaran baharu: bajet bacaan larian cuba sudah habis hari ini. Bacaan berbayar terakhir {masa}, hash {hash}.",
@@ -341,5 +341,8 @@
   "cuba.r_rule_configured": "Peraturan ditetapkan, belum dikuatkuasakan Agent Vault: bacaan {harga} melebihi peraturan {had}. Belum ada penolakan direkod.",
   "cuba.r_timeout": "Langkah ini tidak siap dalam masa.",
   "cuba.too_many": "Terlalu banyak larian dari sambungan anda. Cuba lagi dalam beberapa minit.",
-  "cuba.busy": "Dua larian sedang berjalan. Cuba lagi dalam seminit."
+  "cuba.busy": "Dua larian sedang berjalan. Cuba lagi dalam seminit.",
+  "home.cta_try": "Cuba satu larian",
+  "home.film_h2": "Tonton satu larian dari mula hingga akhir",
+  "home.film_sub": "82 saat atas rekod sebenar: bacaan berbayar di Celo, sesi peti yang tidak pernah menunjukkan kata laluan, dan had yang Agent Vault kuatkuasakan."
 }

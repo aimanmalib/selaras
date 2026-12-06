@@ -79,7 +79,7 @@ export interface PilihanApp {
   cuba?: PilihanCuba;
 }
 
-const CSP = [
+const CSP_ASAS = [
   "default-src 'self'",
   "img-src 'self' data:",
   "style-src 'self'",
@@ -89,7 +89,18 @@ const CSP = [
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'none'",
-].join('; ');
+];
+
+/** The page policy; a direct video file in config/web.json adds its origin as the only extra media source. */
+export function cspUntuk(videoUrl: string): string {
+  const media = videoFail(videoUrl) ? `media-src 'self' ${new URL(videoUrl).origin}` : "media-src 'self'";
+  return [...CSP_ASAS, media].join('; ');
+}
+
+/** True when the configured video is a file a <video> element can play (not a YouTube page). */
+export function videoFail(url: string): boolean {
+  return /^https:\/\/[^?#]+\.(mp4|webm)(\?|#|$)/i.test(url);
+}
 
 export function ipDari(k: Konteks, req: FastifyRequest): string {
   const h = req.headers;
@@ -169,8 +180,9 @@ export function binaApp(k: Konteks): FastifyInstance {
     done(null, Object.fromEntries(new URLSearchParams(body as string)));
   });
 
+  const csp = cspUntuk(k.web.papan.video_url);
   app.addHook('onSend', async (_req, reply, payload) => {
-    reply.header('content-security-policy', CSP);
+    reply.header('content-security-policy', csp);
     reply.header('x-content-type-options', 'nosniff');
     reply.header('referrer-policy', 'strict-origin-when-cross-origin');
     return payload;
@@ -179,7 +191,7 @@ export function binaApp(k: Konteks): FastifyInstance {
   const utama = (lang: Lang) => async (_req: FastifyRequest, reply: FastifyReply) =>
     paparkan(k, reply, 'utama', lang, {
       bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), ...halaman(lang, ''), p: lang === 'en' ? '' : '/ms',
-      jalur: jalurBukti(k), larian: larianUtama(k), video: k.web.papan.video_url, kelulusanJam: k.saluran.kelulusan.tamat_jam, modelSehari: k.modelSehari,
+      jalur: jalurBukti(k), larian: larianUtama(k), video: k.web.papan.video_url, videoFail: videoFail(k.web.papan.video_url), kelulusanJam: k.saluran.kelulusan.tamat_jam, modelSehari: k.modelSehari,
       cubaPalsu: k.cuba.cfg.pemandu === 'palsu',
     });
   app.get('/', utama('en'));

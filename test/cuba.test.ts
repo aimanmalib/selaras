@@ -95,7 +95,8 @@ describe('POST /cuba on the fake driver', () => {
     expect(j.status).toBe('siap');
     expect(langkah(j, 'pay').keadaan).toBe('langkau');
     expect(langkah(j, 'pay').teks).toMatch(/No paid read yet/);
-    expect(j.notis?.en).toMatch(/No paid read yet/);
+    expect(j.notis?.en).not.toMatch(/0x[0-9a-f]{6}/);
+    expect(j.notis?.en).not.toMatch(/\{\w+\}/);
   });
 
   it('pays while the daily budget lasts, then falls back to the last paid read', async () => {
@@ -118,7 +119,9 @@ describe('POST /cuba on the fake driver', () => {
     expect(bayar.teks).toContain('2026-12-04 09:00 UTC');
     expect(bayar.teks).toContain(HASH.slice(0, 10));
     expect(bayar.pautan).toBe(`https://celoscan.io/tx/${HASH}`);
-    expect(j.notis?.ms).toMatch(/^Selaras menyemak Instagram/);
+    expect(j.notis?.ms).toContain(HASH.slice(0, 10));
+    expect(j.notis?.ms).toContain('2026-12-04 09:00 UTC');
+    expect(j.notis?.ms).not.toMatch(/\{\w+\}/);
   });
 
   it('labels the spending rule as configured until a refusal from Agent Vault is in the ledger', async () => {

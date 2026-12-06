@@ -293,6 +293,33 @@ describe('home page judge sections (JB5)', () => {
     k.web = { ...k.web, papan: { ...k.web.papan, video_url: 'https://www.youtube.com/watch?v=abc' } };
     app = binaApp(k);
     expect((await app.inject('/')).body).toContain('href="https://www.youtube.com/watch?v=abc" data-video');
+    expect((await app.inject('/')).body).not.toContain('<video');
+  });
+
+  it('embeds a direct video file and lets the page policy load it from that origin only', async () => {
+    const url = 'https://cdn.jsdelivr.net/gh/x/y@abc/video/demo.mp4';
+    await app.close();
+    k = binaKonteks({ folderContoh: path.join(tmp, 'contoh'), folderLejar: path.join(tmp, 'lejar'), failKelulusan: path.join(tmp, 'kelulusan', 'kelulusan.json'), jam: () => KINI });
+    k.web = { ...k.web, papan: { ...k.web.papan, video_url: url } };
+    app = binaApp(k);
+    for (const laluan of ['/', '/ms']) {
+      const r = await app.inject(laluan);
+      expect(r.body).toContain(`<video controls playsinline preload="none"`);
+      expect(r.body).toContain(`src="${url}"`);
+      expect(r.body).toContain('href="#filem" data-video');
+      expect(r.headers['content-security-policy']).toContain("media-src 'self' https://cdn.jsdelivr.net");
+    }
+    expect((await app.inject('/brand/video-poster.jpg')).statusCode).toBe(200);
+  });
+
+  it('has one filled call to action in the hero, and it starts a try-it run', async () => {
+    for (const [laluan, sasaran] of [['/', '/cuba'], ['/ms', '/ms/cuba']] as const) {
+      const html = (await app.inject(laluan)).body;
+      const wira = html.slice(html.indexOf('class="hero"'), html.indexOf('class="stage"'));
+      expect(wira.match(/class="btn /g)?.length, laluan).toBe(1);
+      expect(wira).toContain(`class="btn utama" href="${sasaran}"`);
+      expect(wira).toContain('href="#lejar"');
+    }
   });
 
   it('rejects a video URL that is not https', () => {
