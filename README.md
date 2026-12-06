@@ -143,7 +143,7 @@ over 30 days. A normal read costs about USD 0.005.
 
 Spending limit, and what happened when the agent hit it: the agent card allows at most one cent per payment (I typed USD 0.006,
 and the dashboard shows "Up to $0.01"). On 6 Dec 2026 (19:05 UTC) the agent asked Agent Vault to pay USD 0.019 for one read. Agent
-Vault refused with `limit_reached`, nothing was paid, and the run stopped. Agent Vault's own answer:
+Vault refused with limit_reached, nothing was paid, and the run stopped. Agent Vault's own answer:
 [docs/proof/had/2026-12-06T19-05-38-459Z.json](docs/proof/had/2026-12-06T19-05-38-459Z.json). An earlier USD 0.007 read went through under the same cap: https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec
 
 Seller rule, and what happened when the agent hit it: Agent Vault asks me before the first payment to a seller I have not
