@@ -21,24 +21,25 @@ for (const [nama, opsyen] of muka) {
     });
     await page.goto(base + l, { waitUntil: 'networkidle' });
     const adaFilem = await page.$('#filem');
-    let main = 'tiada filem';
+    let main = 'no film';
     if (adaFilem) {
-      await page.evaluate(() => document.querySelector('#filem').scrollIntoView());
+      // State is read from the page's own marker (data-main on the frame is set by the video's play event).
+      const bingkai = page.locator('.filem-bingkai');
+      await page.locator('#filem').scrollIntoViewIfNeeded();
       await page.waitForTimeout(800);
       await page.click('[data-filem-main]');
-      await page.waitForTimeout(2500);
-      main = await page.evaluate(() => { const v = document.querySelector('[data-filem]'); return `paused=${v.paused} t=${v.currentTime.toFixed(1)} controls=${v.controls}`; });
+      await bingkai.and(page.locator('[data-main]')).waitFor({ timeout: 10000 });
+      main = 'playing';
+      await page.waitForTimeout(1500);
       await page.click('[data-filem]');
-      await page.waitForTimeout(500);
-      main += ` | after video click paused=${await page.evaluate(() => document.querySelector('[data-filem]').paused)}`;
+      await bingkai.and(page.locator(':not([data-main])')).waitFor({ timeout: 5000 });
+      main += ', paused on video click';
     }
-    const lebar = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    console.log(`${nama} ${l}: errors=${ralat.length} overflow=${lebar} ${main}${ralat.length ? ' :: ' + ralat.join(' | ') : ''}`);
+    console.log(`${nama} ${l}: errors=${ralat.length} ${main}${ralat.length ? ' :: ' + ralat.join(' | ') : ''}`);
     jumlah += ralat.length;
     // Screenshots last: Playwright injects its own <style> to hide the caret, which this policy also refuses.
     if (adaFilem && process.env.AUTOPILOT_BUKTI_DIR) {
-      await page.evaluate(() => document.querySelector('[data-filem]').pause());
-      await page.evaluate(() => document.querySelector('#filem').scrollIntoView());
+      await page.locator('#filem').scrollIntoViewIfNeeded();
       await page.screenshot({ path: `${process.env.AUTOPILOT_BUKTI_DIR}/filem-${nama}${l === '/' ? '' : '-ms'}.png` });
     }
     await page.close();
