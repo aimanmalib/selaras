@@ -1,0 +1,50 @@
+{
+ "_nota": "Suara video (vp suara): sari = sari kata di skrin, baca = teks dibaca (pilihan). Setiap dakwaan boleh dijejak: laman hidup /, /cuba, /lulus, /bukti (tangkapan docs/screens), config/bajet.json, config/sumber.json. Tiada dakwaan T3/T4/mainnet (PELAN Keputusan 13 g).",
+ "baris": [
+  {
+   "id": "buka",
+   "sari": "Small shops tell their customers everything on Instagram. Their websites fall behind."
+  },
+  {
+   "id": "studio",
+   "sari": "I run a small web studio in Malaysia. Keeping those sites current is my job, and it slips."
+  },
+  {
+   "id": "apa",
+   "sari": "Selaras is an agent that reads the shop's posts, writes a notice in Malay and English, and asks the owner before it changes anything."
+  },
+  {
+   "id": "harga",
+   "sari": "Each read is priced over x402 on Celo first. If the price is above the card rule of 0.6 cents, the agent stops.",
+   "baca": "Each read is priced over x four oh two on Celo first. If the price is above the card rule of point six cents, the agent stops."
+  },
+  {
+   "id": "peti",
+   "sari": "To sign in, it asks Agent Vault. The vault fills the password. The agent only holds a token. This demo run uses a labelled stand-in for the vault."
+  },
+  {
+   "id": "semak",
+   "sari": "After saving, the agent reads the public page again and records what it now shows."
+  },
+  {
+   "id": "lulus",
+   "sari": "Nothing changes on the site until the owner approves the exact text, from a one-time link on their phone."
+  },
+  {
+   "id": "lejar",
+   "sari": "The ledger lists every quote, payment and refusal. Nothing that has not run is shown as paid."
+  },
+  {
+   "id": "bukti",
+   "sari": "Every claim has a row on the proof page. Rows without proof say not yet recorded."
+  },
+  {
+   "id": "kod",
+   "sari": "The code, the tests and a one-command demo are in the repository."
+  },
+  {
+   "id": "tutup",
+   "sari": "Selaras. The password stops at the vault."
+  }
+ ]
+}

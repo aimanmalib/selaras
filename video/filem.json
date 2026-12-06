@@ -1,0 +1,26 @@
+{
+ "_nota": "Nilai filem Selaras (kaedah v2). Masa mula setiap baris suara (saat) dan teks {{kunci}} templat hidup di sini; babak dalam index.tmpl mengikut masa ini. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>. Tiada dakwaan T3/T4/mainnet (PELAN Keputusan 13 g).",
+ "tempoh": 80,
+ "sari": {"maks_perkataan": 8, "tanpa": ["tutup"]},
+ "suara": [
+  {"id": "buka", "mula": 0.6},
+  {"id": "studio", "mula": 6.2},
+  {"id": "apa", "mula": 12.0},
+  {"id": "harga", "mula": 20.4},
+  {"id": "lulus", "mula": 29.8},
+  {"id": "peti", "mula": 37.0},
+  {"id": "semak", "mula": 46.7},
+  {"id": "lejar", "mula": 53.0},
+  {"id": "bukti", "mula": 59.2},
+  {"id": "kod", "mula": 65.6},
+  {"id": "tutup", "mula": 71.2}
+ ],
+ "teks": {
+  "tajuk": "Selaras",
+  "slogan": "The password stops at the vault.",
+  "url": "selaras.sasateguh.com",
+  "repo": "github.com/aimanmalib/selaras",
+  "label_ai": "Narration: an AI clone of my own voice.",
+  "label_palsu": "Demo run: labelled stand-in for the vault, no money moved."
+ }
+}

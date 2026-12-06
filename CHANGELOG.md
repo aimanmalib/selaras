@@ -4,6 +4,12 @@ All notable changes to Selaras are listed here. Dates are UTC.
 
 ## Unreleased
 
+### Added
+
+- 2026-12-06: an 80-second demo video, `video/demo.mp4`, built from screenshots of the live demo with captions and a
+  narration in an AI clone of the builder's voice. It shows the labelled stand-in vault run only; no Agent Vault refusal
+  or live vault session is shown yet. The source is `video/index.tmpl`, `video/filem.json` and `video/skrip.json`.
+
 ### Changed
 
 - 2026-12-06: the live demo at https://selaras.sasateguh.com now runs 1.0.0 with the later README fixes: the logo and

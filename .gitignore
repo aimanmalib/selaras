@@ -28,3 +28,8 @@ test-results/
 
 # Deploy tag files (written by deploy/deploy.sh, read by the host rollback job)
 /deploy/*_TAG
+
+# Video engine scratch (renders and voice cache stay on the host)
+/video/work/
+/video/out/
+/video/.hyperframes/

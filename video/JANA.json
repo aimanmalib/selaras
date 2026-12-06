@@ -1,0 +1,104 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "e30d642d4b43",
+ "masa": "2026-12-06T05:02:32Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "ee1f62812dd56a4ec5e8c0829dd0560b680057bcd15c07777508b854147249e1",
+ "bait_mp4": 16640721,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 80.0,
+  "tempoh_audio": 80.0,
+  "lufs": -16.5,
+  "puncak_dbtp": -3.6,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -14.2,
+  "puncak_dbtp": -1.2
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "buka",
+    "sha256": "a1519c9695fc19088eeee8899e3ff785326afb2523eef5f5baaf69c646b9301f"
+   },
+   {
+    "id": "studio",
+    "sha256": "d89635902d524706897a9d208ca9ef73f797a3eef636f1695d89a425ae96153e"
+   },
+   {
+    "id": "apa",
+    "sha256": "006d927f2f4ab09490b4ae334a7392f3ac0e3bf868c2f81128ecac10377199e9"
+   },
+   {
+    "id": "harga",
+    "sha256": "0aa67d0b9861a0eab38900df0d44156766d852d63fbcb37bdc06840defb164fb"
+   },
+   {
+    "id": "peti",
+    "sha256": "2ba838f49c69456faffe594a1a2e5d21a2e312de87186189ef404a0388ef9cc0"
+   },
+   {
+    "id": "semak",
+    "sha256": "2ecd6a17560f3b355c509f5cb28c39e459076f06cbd0a7297e17fa0848cf529c"
+   },
+   {
+    "id": "lulus",
+    "sha256": "80b9cf5a5f46a5541876a8e4ec9b279b657bf339e4b0d65d955651ddc62d0c3d"
+   },
+   {
+    "id": "lejar",
+    "sha256": "ae6055a96d84e3e1c5105f31d8e0f55f808c17dc5091b8539aaa6315b94ece27"
+   },
+   {
+    "id": "bukti",
+    "sha256": "d93bdd36a282105f947e7d89c86f84a10e2d605a3e2e551446bb318be27ff0e8"
+   },
+   {
+    "id": "kod",
+    "sha256": "6889da1f082d4eafb65deaa3cfb18a55d447d3f559f6fcefeebd9b03753d0a51"
+   },
+   {
+    "id": "tutup",
+    "sha256": "25e633b98c9f533247e412d9bf94962da45a44a9f3b6b8d2c1fc83d40453e749"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": {
+  "fail": "video/filem.json",
+  "sha256": "e21ed6d6433a4c089a4cbc83d3878cd860ebf6aaa819e414fb1cdf0db61b6477"
+ },
+ "tema": {
+  "fail": [],
+  "token": {
+   "latar": "sandaran",
+   "dakwat": "sandaran",
+   "aksen": "sandaran",
+   "lembut": "sandaran",
+   "garis": "sandaran",
+   "fon_teks": "sandaran",
+   "fon_paparan": "sandaran",
+   "fon_mono": "sandaran"
+  },
+  "fon_dibuang": []
+ },
+ "cap_masa": {
+  "t3": null,
+  "t4": null,
+  "_nota": "No Agent Vault limit refusal (T3) or live blind session (T4) exists yet; the video shows the labelled stand-in run only (PELAN decision 13 g). P13 re-records those scenes if they arrive."
+ },
+ "dari_komit": "61ca56e"
+}
