@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen MIT">
 </p>
 
-<p align="center"><a href="https://selaras.sasateguh.com/ms/cuba">Demo langsung: cuba satu larian</a> · Oleh Aiman Malib · <a href="README.md">English</a></p>
+<p align="center"><a href="https://selaras.sasateguh.com/ms/cuba">Demo langsung: cuba satu larian</a> · <a href="https://youtu.be/NalK422cZbg">▶ Video (80 s)</a> · Oleh Aiman Malib · <a href="README.md">English</a></p>
 
 Selaras ialah ejen yang memastikan laman web kedai kecil seiring dengan apa yang kedai itu umumkan di Instagram. Ejen membeli satu
 bacaan profil Instagram kedai melalui x402 di Celo, mencadangkan notis untuk laman, dan selepas pemilik meluluskannya, log masuk ke
@@ -30,7 +30,7 @@ Setakat 6 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga bu
 | T3: had perbelanjaan Agent Vault, dan apa berlaku bila ia dicapai | Diukur 6 Dis 2026, dan ia **tidak** menolak: kad ditetapkan USD 0.006 sebayaran, papan pemuka memaparkannya sebagai "Up to $0.01", dan bacaan USD 0.007 lulus ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), rekod bayaran dalam [docs/proof/had/](docs/proof/had/)). Had mingguan 0.25 dan bulanan 1.00 ditetapkan; belum ada penolakan direkod |
 | T4: ejen tidak pernah melihat kata laluan atau nombor kad | Ujian kontrak: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); dalam sesi hidup skrin menjadi hitam selepas peti mengisi log masuk ([rekod](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: identiti ERC-8004 dari dompet ejen | Ejen #10279, didaftar 6 Dis 2026 dari dompet ejen dengan tag atribusi ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
-| T6: pos X awam oleh ahli pasukan | Belum direkod |
+| T6: pos X awam oleh ahli pasukan | Direkod 6 Dis 2026: [pos di X](https://x.com/aimanmalib_/status/2129553945974673600) dengan klip dan pautan repo |
 
 `npm run verify` menyemak baris-baris ini terus di Celo mainnet: ia mencetak `PASS`, `FAIL` atau `PENDING` bagi identiti dan bagi
 setiap transaksi yang tersenarai dalam `docs/proof/rantaian.json`.
@@ -72,10 +72,10 @@ pun boleh melihat seluruh aliran tanpa menyentuh perniagaan sebenar.
 | Kod ditulis semasa hackathon | [Sejarah komit](https://github.com/aimanmalib/selaras/commits/main), dari 2 Disember 2026 |
 | T1: log masuk ke laman web biasa melalui Agent Vault | `src/peti/agentvault.ts` (penyesuai Agent Vault) dan `src/laman/pandu.ts` (penyesuai laman) |
 | T2: sekurang-kurangnya satu bayaran x402 melalui fasilitator Celo | `src/bayar/`; `npm run verify` menggagalkan bayaran yang bukan dihantar oleh fasilitator |
-| T3: had belanja dalam Agent Vault, dan apa berlaku bila dicapai | `config/bajet.json`; `node dist/cli.js ukur-had` menyimpan penolakan Agent Vault sendiri dalam `docs/proof/had/` |
+| T3: had belanja dalam Agent Vault, dan apa berlaku bila dicapai | `config/bajet.json`; `node dist/cli.js ukur-had` menyimpan jawapan Agent Vault dalam `docs/proof/had/` (setakat ini bayaran, bukan penolakan) |
 | T4: ejen tidak pernah melihat nombor kad atau kata laluan | `test/tiada-rahsia.test.ts`, `test/peti-kontrak.test.ts` |
 | T5: identiti ERC-8004 | `id_ejen` dalam `config/rantaian.json`, dihidangkan di [/agent.json](https://selaras.sasateguh.com/agent.json) |
-| T6: pos X awam oleh ahli pasukan | Dipaut di sini selepas pemilik mengeposnya |
+| T6: pos X awam oleh ahli pasukan | [Pos di X](https://x.com/aimanmalib_/status/2129553945974673600) |
 
 ## Peranan Agent Vault di sini
 
@@ -98,10 +98,18 @@ akaun di pihak kedai.
 
 ## Apa yang berjalan di Celo mainnet
 
-Belum ada. Dompet ejen ialah
-[0x78d8Eca58b17E25dE49a91595eDceb7edC026696](https://celoscan.io/address/0x78d8Eca58b17E25dE49a91595eDceb7edC026696). Setiap
-transaksi yang dihantarnya disenaraikan dalam `docs/proof/rantaian.json` dan di [lejar](https://selaras.sasateguh.com/ms/lejar),
-masing-masing dengan hash, sebaik ia berlaku. Pautan ERC-8004 di 8004scan ditambah di sini selepas ejen didaftarkan.
+Empat transaksi, semuanya disenaraikan dalam `docs/proof/rantaian.json` dan disemak oleh `npm run verify`:
+
+| Apa | Dari | Transaksi |
+|---|---|---|
+| Pendaftaran ERC-8004, ejen #10279, dengan tag atribusi | dompet ejen | [0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78) |
+| Tukar CELO → USDT, dengan tag atribusi | dompet ejen | [0x27dc70b8…](https://celoscan.io/tx/0x27dc70b87ebf8b79799e63ccb6fd43826b196d5484ab26f883f013dcf557dd5b) |
+| Bacaan x402, USD 0.005 | dompet Agent Vault | [0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82) |
+| Bacaan x402, USD 0.007 (ujian peraturan belanja) | dompet Agent Vault | [0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec) |
+
+Dompet ejen ialah
+[0x78d8Eca58b17E25dE49a91595eDceb7edC026696](https://celoscan.io/address/0x78d8Eca58b17E25dE49a91595eDceb7edC026696).
+[Lejar](https://selaras.sasateguh.com/ms/lejar) memaparkan dua bayaran itu dengan hash masing-masing.
 
 ## Cuba sendiri
 
@@ -132,8 +140,8 @@ Langkah yang sama ada dalam [docs/judge-path.md](docs/judge-path.md) (bahasa Ing
 ## Peraturan belanja
 
 Kad ejen Agent Vault ada tiga had, dicerminkan dalam `config/bajet.json`: USD 0.006 setiap bayaran, USD 0.25 seminggu dan USD 1.00
-dalam 30 hari. Satu bacaan berharga lebih kurang USD 0.005, jadi satu bacaan biasa lulus dan bacaan yang lebih dalam ditolak oleh
-Agent Vault sendiri.
+dalam 30 hari. Satu bacaan biasa berharga lebih kurang USD 0.005. Agent Vault belum pernah menolak bayaran: pada 6 Dis 2026 bacaan USD 0.007
+yang melebihi tetapan setiap bayaran tetap lulus (T3 dalam "Bukti sekilas"), jadi entri ini tidak mendakwa sebarang penolakan.
 
 ## Apa yang sudah wujud, dan bezanya
 
@@ -167,8 +175,8 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 
 ## Ujian
 
-Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 296 ujian unit lulus
-dalam 31 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
+Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 305 ujian unit lulus
+dalam 32 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
 dan sandarannya, lejar, serta larian cuba. Fail yang sama memegang tiga angka penjimatan (masa dari pos ke laman, langkah yang
 tidak lagi dibuat dengan tangan, hari laman terlepas sesuatu perubahan); angka tanpa data lejar bertulis "Not yet measured".
 Ujian pelayar (Playwright) berjalan dalam GitHub Actions pada setiap push.

@@ -22,10 +22,10 @@ None of them needs a wallet or an account.
 
 ## 2. The ledger and the proof page
 
-- <https://selaras.sasateguh.com/lejar>: Celo mainnet rows only. Every payment links to Celoscan. While there are none, the page
-  says "No mainnet activity yet". `?rangkaian=testnet` shows sandbox rows, which never count as proof.
+- <https://selaras.sasateguh.com/lejar>: Celo mainnet rows only. Every payment links to Celoscan: the USD 0.005 read and the
+  USD 0.007 spending-rule test, both paid from the Agent Vault wallet. `?rangkaian=testnet` shows sandbox rows, which never count as proof.
 - <https://selaras.sasateguh.com/bukti>: the six track requirements (T1 to T6) and the general rules, each "Recorded" with a link
-  or "Not yet recorded". The `#had` section shows the spending rule and any refusal.
+  or "Not yet recorded"; T6 links the public X post. The `#had` section shows the spending rule and any refusal (none so far).
 - <https://selaras.sasateguh.com/agent.json>: the agent's ERC-8004 registration file.
 
 ## 3. The code, with Node 22

@@ -2,8 +2,7 @@
 
 The text the owner pastes into the Loops House form for **Agents Open for Business** (Agent Vault track). It is a draft: the owner
 reads it and decides what is submitted. Every figure comes from the public ledger, the recorded proof files or the config. A
-sentence whose figure is not recorded yet is left out, not softened. Slots marked `<<owner: …>>` are filled once the owner has
-done that step.
+sentence whose figure is not recorded yet is left out, not softened. Every owner slot is now filled.
 
 Status on 6 December 2026: no outside user. On Celo mainnet: ERC-8004 agent #10279, one CELO→USDT swap and two x402 reads paid from the Agent Vault wallet. The text says exactly that.
 
@@ -37,6 +36,7 @@ Track requirements
 - x402 payment through Celo's facilitator from the Agent Vault agent wallet: https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82 (USD 0.005 USDT, one Instagram read; npm run verify PASS)
 - Spending rule and what happened at the limit: the agent card is set to USD 0.006 per payment, 0.25 a week, 1.00 a month. When I tested a USD 0.007 read on purpose, Agent Vault let it through: its dashboard shows the per-payment cap as "Up to $0.01", so a cap below one cent is rounded up. Record: https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec and https://github.com/aimanmalib/selaras/tree/main/docs/proof/had
 - ERC-8004 identity: agent #10279, registered from the agent wallet with the attribution tag: https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78
+- Public X post by a team member: https://x.com/aimanmalib_/status/2129553945974673600
 - The agent never sees the password: the same session record shows the vault filled the sign-in and the agent's screen went black after it. Contract test: https://github.com/aimanmalib/selaras/blob/main/test/tiada-rahsia.test.ts
 
 Wallets
@@ -56,7 +56,7 @@ Built by me with an AI coding agent (Claude Code). All code was written during t
 
 ## X post
 
-Scheduled from @aimanmalib_ for Sunday 6 December 2026, 8:30 PM Malaysia time, with the demo clip attached (the owner asked the machine to post it). X counts the link as 23 characters.
+Posted from @aimanmalib_ on 6 December 2026 with the demo clip attached: https://x.com/aimanmalib_/status/2129553945974673600 X counts the link as 23 characters.
 
 ```text
 Shop websites go stale while the shop posts on Instagram.
@@ -74,7 +74,7 @@ github.com/aimanmalib/selaras
 | Repository URL | https://github.com/aimanmalib/selaras |
 | Demo URL | https://selaras.sasateguh.com |
 | Walkthrough video URL | https://youtu.be/NalK422cZbg (unlisted, 80 seconds, narration is an AI clone of the owner's voice) |
-| Public X post | `<<owner: link to the post>>` |
+| Public X post | https://x.com/aimanmalib_/status/2129553945974673600 |
 | Founder handle on X | @aimanmalib_ |
 | Website for the Agent Vault sign-in | https://selaras.sasateguh.com/contoh |
 | Agent wallet | 0x78d8Eca58b17E25dE49a91595eDceb7edC026696 |

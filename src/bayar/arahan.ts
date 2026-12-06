@@ -14,7 +14,7 @@ import { semakDana, type PembacaBaki } from './dana.js';
 import { ambilSebenar, avDariEnv, jalanBuy } from './hos.js';
 import { kunciBaca } from './kunci.js';
 import { bayarBersandaran, inputUntuk, katalogDari, urutanSandaran } from './sandaran.js';
-import { rancang, sumberUjianHad, ukurHad } from './ukur-had.js';
+import { barisLejarHad, rancang, sumberUjianHad, ukurHad, type RekodHad } from './ukur-had.js';
 
 const nilai = (args: readonly string[], f: string): string | undefined => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 
@@ -74,8 +74,27 @@ export async function arahanBayarPertama(args: readonly string[], env: NodeJS.Pr
   return h.akhir?.baris.jenis === 'bayar' ? 0 : 1;
 }
 
+/** Writes the ledger line for one measurement unless a line with the same hash or proof file is already there. */
+export function catatLejarHad(r: RekodHad, rekod: string, folder: string, rahsia: readonly string[] = []): boolean {
+  const b = barisLejarHad(r, rekod);
+  if (!b) return false;
+  if (baca(folder).some((x) => x.rekod === rekod || (typeof b.medan.hash === 'string' && x.hash === b.medan.hash))) return false;
+  tambah(folder, baris(b.jenis, `ukur-${r.masa}`, 'contoh', b.medan, new Date(r.masa)), rahsia);
+  return true;
+}
+
+/** `ukur-had --lejar <docs/proof/had/file.json>`: records the ledger line for a measurement taken before the line existed. */
+export function arahanLejarHad(fail: string, root = REPO_ROOT): number {
+  const r = JSON.parse(readFileSync(path.resolve(root, fail), 'utf8')) as RekodHad;
+  const ditulis = catatLejarHad(r, path.relative(root, path.resolve(root, fail)), path.join(root, loadBajet(root).lejar.folder));
+  console.log(JSON.stringify({ fail, ditulis }));
+  return 0;
+}
+
 /** `ukur-had [--kering] [--input <file>]`: one wallet-A call above the per-payment rule; the answer (payment fields only when paid) goes to docs/proof/had/. */
 export async function arahanUkurHad(args: readonly string[], env: NodeJS.ProcessEnv = process.env, root = REPO_ROOT): Promise<number> {
+  const lejar = nilai(args, '--lejar');
+  if (lejar) return arahanLejarHad(lejar, root);
   const kering = args.includes('--kering') || env.SELARAS_HIDUP !== '1';
   const [bajet, sumber, rantaian] = [loadBajet(root), loadSumber(root), loadRantaian(root)];
   const s = sumberUjianHad(sumber);
@@ -101,8 +120,8 @@ export async function arahanUkurHad(args: readonly string[], env: NodeJS.Process
   mkdirSync(folder, { recursive: true });
   const fail = path.join(folder, `${kini.toISOString().replace(/[:.]/g, '-')}.json`);
   writeFileSync(fail, `${JSON.stringify(r, null, 2)}\n`);
-  // Only Agent Vault's own card-control refusal becomes the ledger line the proof page counts (T3).
-  if (r.bukti) tambah(path.join(root, bajet.lejar.folder), baris('ditolak-had', `ukur-${kini.toISOString()}`, 'contoh', { dompet: 'A', sumber: s.id, harga: p.harga, kod: r.kod, rekod: path.relative(root, fail) }, kini), rahsiaEnv(env, ['SELF_AGENT_PAY_API_KEY']));
+  // Agent Vault's own refusal is the line the proof page counts (T3); a payment it let through is a payment line.
+  catatLejarHad(r, path.relative(root, fail), path.join(root, bajet.lejar.folder), rahsiaEnv(env, ['SELF_AGENT_PAY_API_KEY']));
   console.log(JSON.stringify({ fail: path.relative(root, fail), bukti: r.bukti, kod: r.kod }));
   return r.bukti ? 0 : 1;
 }

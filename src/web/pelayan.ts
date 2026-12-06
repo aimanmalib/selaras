@@ -12,7 +12,7 @@ import { ipPelawat, senaraiBlok, type Pengenal } from './ip.js';
 import { loadTetapanAwal, loadWeb, type WebConfig } from './web-config.js';
 import { StorKelulusan } from '../ejen/kelulusan.js';
 import { laluanKeadaan, loadSaluran, type Saluran } from '../ejen/saluran-config.js';
-import { daftarPapan, halaman, jalurBukti } from './papan.js';
+import { daftarPapan, halaman, jalurBukti, larianUtama } from './papan.js';
 import { tambah } from '../lejar/lejar.js';
 import { loadIdentiti } from '../identiti/identiti-config.js';
 import { buatPengesah, daftarGerbangManusia, type GerbangDeps, type Pengesah, type SemakLaman } from '../identiti/gerbang-manusia.js';
@@ -179,7 +179,7 @@ export function binaApp(k: Konteks): FastifyInstance {
   const utama = (lang: Lang) => async (_req: FastifyRequest, reply: FastifyReply) =>
     paparkan(k, reply, 'utama', lang, {
       bajet: k.bajet, contoh: k.contoh, kedai: k.stor.tetapan(), ...halaman(lang, ''), p: lang === 'en' ? '' : '/ms',
-      jalur: jalurBukti(k), video: k.web.papan.video_url, kelulusanJam: k.saluran.kelulusan.tamat_jam, modelSehari: k.modelSehari,
+      jalur: jalurBukti(k), larian: larianUtama(k), video: k.web.papan.video_url, kelulusanJam: k.saluran.kelulusan.tamat_jam, modelSehari: k.modelSehari,
       cubaPalsu: k.cuba.cfg.pemandu === 'palsu',
     });
   app.get('/', utama('en'));

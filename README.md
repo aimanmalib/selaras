@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/licence-MIT-181818" alt="MIT licence">
 </p>
 
-<p align="center"><a href="https://selaras.sasateguh.com/cuba">Live demo: try one run</a> · By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
+<p align="center"><a href="https://selaras.sasateguh.com/cuba">Live demo: try one run</a> · <a href="https://youtu.be/NalK422cZbg">▶ Video (80 s)</a> · By Aiman Malib · <a href="README.ms.md">Bahasa Melayu</a></p>
 
 Selaras is an agent that keeps a small shop's website in step with what the shop announces on Instagram. It buys one read of the
 shop's Instagram profile over x402 on Celo, suggests a website notice, and after the owner approves it, signs in to the website's
@@ -30,7 +30,7 @@ As of 6 December 2026. A row says "Not yet recorded" until its proof exists; not
 | T3: an Agent Vault spending limit, and what happens when it is hit | Measured 6 Dec 2026, and it did **not** refuse: the card was set to USD 0.006 per payment, the dashboard shows that cap as "Up to $0.01", and a USD 0.007 read went through ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), payment record in [docs/proof/had/](docs/proof/had/)). Weekly 0.25 and monthly 1.00 caps are set; no refusal recorded yet |
 | T4: the agent never sees the password or the card number | Contract test: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); in the live session the screen went black after the vault filled the sign-in ([record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: ERC-8004 identity from the agent's wallet | Agent #10279, registered 6 Dec 2026 from the agent wallet with the attribution tag ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
-| T6: public X post by a team member | Not yet recorded |
+| T6: public X post by a team member | Recorded 6 Dec 2026: [post on X](https://x.com/aimanmalib_/status/2129553945974673600) with a clip and the repo link |
 
 `npm run verify` checks these rows against Celo mainnet itself: it prints `PASS`, `FAIL` or `PENDING` for the identity and for every
 transaction listed in `docs/proof/rantaian.json`.
@@ -71,10 +71,10 @@ whole flow without touching a real business.
 | Code is written during the hackathon | [Commit history](https://github.com/aimanmalib/selaras/commits/main), from 2 December 2026 |
 | T1: sign in to a regular website through Agent Vault | `src/peti/agentvault.ts` (the Agent Vault adapter) and `src/laman/pandu.ts` (the site adapter) |
 | T2: at least one x402 payment through Celo's facilitator | `src/bayar/`; `npm run verify` fails a payment not sent by the facilitator |
-| T3: a spending limit in Agent Vault, and what happens when it is hit | `config/bajet.json`; `node dist/cli.js ukur-had` keeps Agent Vault's own refusal in `docs/proof/had/` |
+| T3: a spending limit in Agent Vault, and what happens when it is hit | `config/bajet.json`; `node dist/cli.js ukur-had` keeps Agent Vault's answer in `docs/proof/had/` (so far a payment, not a refusal) |
 | T4: the agent never sees the card number or password | `test/tiada-rahsia.test.ts`, `test/peti-kontrak.test.ts` |
 | T5: ERC-8004 identity | `id_ejen` in `config/rantaian.json`, served at [/agent.json](https://selaras.sasateguh.com/agent.json) |
-| T6: public X post by a team member | Linked here after the owner posts it |
+| T6: public X post by a team member | [Post on X](https://x.com/aimanmalib_/status/2129553945974673600) |
 
 ## What Agent Vault does here
 
@@ -97,10 +97,18 @@ the shop's side.
 
 ## What ran on Celo mainnet
 
-Nothing yet. The agent wallet is
-[0x78d8Eca58b17E25dE49a91595eDceb7edC026696](https://celoscan.io/address/0x78d8Eca58b17E25dE49a91595eDceb7edC026696). Every
-transaction it sends is listed in `docs/proof/rantaian.json` and on the [ledger](https://selaras.sasateguh.com/lejar), each with
-its hash, as it happens. The ERC-8004 link on 8004scan is added here once the agent is registered.
+Four transactions, all listed in `docs/proof/rantaian.json` and checked by `npm run verify`:
+
+| What | From | Transaction |
+|---|---|---|
+| ERC-8004 registration, agent #10279, with the attribution tag | agent wallet | [0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78) |
+| CELO → USDT swap, with the attribution tag | agent wallet | [0x27dc70b8…](https://celoscan.io/tx/0x27dc70b87ebf8b79799e63ccb6fd43826b196d5484ab26f883f013dcf557dd5b) |
+| x402 read, USD 0.005 | Agent Vault wallet | [0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82) |
+| x402 read, USD 0.007 (the spending-rule test) | Agent Vault wallet | [0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec) |
+
+The agent wallet is
+[0x78d8Eca58b17E25dE49a91595eDceb7edC026696](https://celoscan.io/address/0x78d8Eca58b17E25dE49a91595eDceb7edC026696). The
+[ledger](https://selaras.sasateguh.com/lejar) shows the two payments with their hashes.
 
 ## Try it
 
@@ -131,7 +139,8 @@ The steps are also in [docs/judge-path.md](docs/judge-path.md).
 ## Spending rule
 
 The Agent Vault agent card has three limits, mirrored in `config/bajet.json`: USD 0.006 per payment, USD 0.25 a week and USD 1.00
-over 30 days. A read costs about USD 0.005, so one normal read passes and a deeper read is refused by Agent Vault itself.
+over 30 days. A normal read costs about USD 0.005. Agent Vault has not refused a payment yet: on 6 Dec 2026 a USD 0.007 read
+above the per-payment setting went through (T3 in "Evidence at a glance"), so this entry claims no refusal.
 
 ## What already exists, and the difference
 
@@ -165,8 +174,8 @@ Vault, and the agent works with tokens.
 
 ## Tests
 
-From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 296 unit tests
-pass in 31 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
+From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 305 unit tests
+pass in 32 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
 driver, payments and their fallbacks, the ledger, and the try-it run. The same file holds the three figures for the saving (time
 from post to website, steps a person no longer does, days the website missed a change); figures without ledger data say "Not yet
 measured". Browser tests (Playwright) run in GitHub Actions on every push.

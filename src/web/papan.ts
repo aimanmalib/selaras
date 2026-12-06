@@ -6,7 +6,7 @@ import { cariKelulusan, putuskan, RalatKelulusan, type RekodKelulusan } from '..
 import { isLang, type Lang } from '../i18n.js';
 import { kadEjen } from '../rantaian/identiti.js';
 import {
-  barisKerja, bacaTapisan, hariLejar, kunciKod, lejarAwam, loadBukti, pautanHash, RANGKAIAN_TAPIS, ringkasan, statusBukti, tapisLejar, urlBukti,
+  barisKerja, barisUtama, bacaTapisan, hariLejar, kunciKod, lejarAwam, loadBukti, pautanHash, RANGKAIAN_TAPIS, ringkasan, statusBukti, tapisLejar, urlBukti,
   type BarisBukti, type StatusBukti,
 } from './papan-data.js';
 import type { Baris } from '../lejar/lejar.js';
@@ -39,6 +39,13 @@ export function barisBukti(k: Konteks): { baris: (BarisBukti & { status: StatusB
 /** The home-page proof strip: the track rows (T1–T6) only, each pointing at its row on /bukti. */
 export function jalurBukti(k: Konteks): { id: string; status: StatusBukti }[] {
   return barisBukti(k).baris.filter((r) => r.kumpulan === 'trek').map((r) => ({ id: r.id, status: r.status }));
+}
+
+/** The home-page "one run" table: real mainnet lines with their explorer links, and whether Agent Vault has refused yet. */
+export function larianUtama(k: Konteks): { baris: (Baris & { url: string | null })[]; adaHad: boolean } {
+  const l = lejarAwam(k.folderLejar, k.web, k.root);
+  const baris = barisUtama(l, k.web.papan.utama.jenis, k.web.papan.utama.maks).map((b) => ({ ...b, url: pautanHash(b, k.web) }));
+  return { baris, adaHad: ringkasan(l.contoh ? [] : l.baris).had > 0 };
 }
 
 export function daftarPapan(app: FastifyInstance, k: Konteks): void {

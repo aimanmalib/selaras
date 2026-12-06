@@ -111,3 +111,17 @@ export async function ukurHad(
   const h = await bayarA(r.ambil, b.agent_vault, av.kunciApi, { kad: av.kad, url: p.url, kaedah: 'POST', badan: q.badan, maks: p.harga, kunci: q.kunci });
   return rekodHad(p, h, r.terakhir(), q.kini);
 }
+
+/**
+ * The ledger line a measurement leaves: Agent Vault's own refusal (counted as T3), or the payment it let through, so a
+ * paid test read shows on /lejar like any other payment. Errors leave no line. `rekod` is the proof file in the repo.
+ */
+export function barisLejarHad(r: RekodHad, rekod: string): { jenis: 'ditolak-had' | 'bayar'; medan: Record<string, unknown> } | null {
+  const asas = { dompet: 'A', sumber: r.sumber, rangkaian: 'celo', sandbox: false, rekod };
+  if (r.bukti) return { jenis: 'ditolak-had', medan: { ...asas, harga: r.harga, kod: r.kod } };
+  const tx = r.dibayar?.txHash;
+  if (r.dibayar?.outcome === 'paid' && typeof tx === 'string' && /^0x[0-9a-fA-F]{64}$/.test(tx)) {
+    return { jenis: 'bayar', medan: { ...asas, jumlah: r.dibayar.amount ?? String(r.harga), token: 'USDT', hash: tx, status_http: r.status_http, ujian_had: true } };
+  }
+  return null;
+}

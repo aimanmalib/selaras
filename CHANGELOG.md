@@ -2,6 +2,18 @@
 
 All notable changes to Selaras are listed here. Dates are UTC.
 
+## Unreleased
+
+### Fixed
+
+- 2026-12-06: the home page "one run" table lists real mainnet ledger lines with Celoscan links; it showed config amounts
+  and a "Limit hit" stamp that no Agent Vault refusal backed. The hero animation drops its "limit" row on the same rule.
+- 2026-12-06: the USD 0.007 spending-limit test payment is now in the ledger; `ukur-had` writes a payment line when Agent
+  Vault lets the test through.
+- 2026-12-06: T6 links the public X post; README "What ran on Celo mainnet" lists the four transactions; the spending-rule
+  text no longer claims a refusal; the `no_account` error has its own sentence; the try-it Proposal step no longer says
+  "quoted from the post".
+
 ## 1.0.1 (2026-12-06)
 
 ### Added

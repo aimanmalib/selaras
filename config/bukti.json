@@ -6,7 +6,7 @@
     { "id": "T3", "kumpulan": "trek", "syarat": { "lejar": "ditolak-had" }, "pautan": "#had" },
     { "id": "T4", "kumpulan": "trek", "syarat": { "fail": "docs/proof/sesi" }, "pautan": "repo:test/tiada-rahsia.test.ts" },
     { "id": "T5", "kumpulan": "trek", "syarat": { "fail": "docs/proof/rantaian.json" }, "pautan": "/agent.json" },
-    { "id": "T6", "kumpulan": "trek", "syarat": { "tiada": true }, "pautan": null },
+    { "id": "T6", "kumpulan": "trek", "syarat": { "luar": true }, "pautan": "https://x.com/aimanmalib_/status/2129553945974673600" },
     { "id": "U1", "kumpulan": "umum", "syarat": { "lejar": "bayar", "mainnet": true }, "pautan": "repo:config/rantaian.json" },
     { "id": "U2", "kumpulan": "umum", "syarat": { "fail": "docs/proof/rantaian.json" }, "pautan": "/agent.json" },
     { "id": "U3", "kumpulan": "umum", "syarat": { "lihat": true }, "pautan": "repo:" },

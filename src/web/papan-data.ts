@@ -101,6 +101,12 @@ export function pautanHash(b: Baris, web: WebConfig): string | null {
   return asas ? asas + b.hash : null;
 }
 
+/** Home-page "one run" table: real mainnet lines of the configured kinds, newest first. Sample and sandbox lines never show. */
+export function barisUtama(l: LejarAwam, jenis: readonly string[], maks: number): Baris[] {
+  if (l.contoh) return [];
+  return l.baris.filter((b) => b.sandbox !== true && (b.rangkaian === undefined || b.rangkaian === 'celo') && jenis.includes(b.jenis)).slice(0, maks);
+}
+
 /** Every line of one job, oldest first. */
 export function barisKerja(baris: readonly Baris[], id: string): Baris[] {
   return baris.filter((b) => b.kerja === id).sort((a, b) => a.masa.localeCompare(b.masa));
@@ -118,6 +124,7 @@ export type SyaratBukti =
   | { lejar: JenisBaris; mainnet?: boolean }
   | { atribusi: true }
   | { lihat: true }
+  | { luar: true }
   | { tiada: true };
 
 export interface BarisBukti {
@@ -159,6 +166,8 @@ export function statusBukti(r: BarisBukti, baris: readonly Baris[], kodAtribusi:
   const s = r.syarat;
   if ('lihat' in s) return 'lihat';
   if ('tiada' in s) return 'belum';
+  // A public post outside the repo (T6): recorded once its https link is in config, never before.
+  if ('luar' in s) return typeof r.pautan === 'string' && r.pautan.startsWith('https://') ? 'ada' : 'belum';
   if ('atribusi' in s) return kodAtribusi ? 'ada' : 'belum';
   if ('fail' in s) return failAda(root, s.fail) ? 'ada' : 'belum';
   const padan = baris.filter((b) => b.jenis === s.lejar && b.sandbox !== true && (!s.mainnet || b.rangkaian === undefined || b.rangkaian === 'celo'));

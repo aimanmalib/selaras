@@ -233,9 +233,9 @@ describe('home page judge sections (JB5)', () => {
     for (const [url, p, belum] of [['/', '', 'Not yet recorded'], ['/ms', '/ms', 'Belum direkod']] as const) {
       const html = (await app.inject(url)).body;
       for (const id of ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']) expect(html, `${url} ${id}`).toContain(`href="${p}/bukti#${id}" data-bukti="${id}"`);
-      // An empty ledger and no proof files for T6: at least that row must say "not yet", never "Recorded".
+      // An empty ledger: T3 needs Agent Vault's own refusal in the ledger, so it must say "not yet", never "Recorded".
       expect(html).toContain(belum);
-      expect(html).not.toMatch(/data-bukti="T6">[\s\S]{0,400}stamp ok/);
+      expect(html).not.toMatch(/data-bukti="T3">(?:(?!data-bukti)[\s\S]){0,400}stamp ok/);
     }
     const bukti = (await app.inject('/bukti')).body;
     for (const id of ['T1', 'T6']) expect(bukti).toContain(`<tr id="${id}">`);

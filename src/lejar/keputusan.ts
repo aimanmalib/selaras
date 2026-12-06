@@ -84,6 +84,7 @@ export function markdownKeputusan(i: InputKeputusan): string {
   const langkah = langkahManual(i.pandu);
   const bayar = i.baris.filter((b) => mainnet(b) && b.jenis === 'bayar' && typeof b.hash === 'string').length;
   const had = i.baris.filter((b) => mainnet(b) && b.jenis === 'ditolak-had').length;
+  const ujianHad = i.baris.filter((b) => mainnet(b) && b.jenis === 'bayar' && typeof b.hash === 'string' && b.ujian_had === true).length;
   const l: string[] = [
     '# Test results',
     '',
@@ -103,8 +104,8 @@ export function markdownKeputusan(i: InputKeputusan): string {
     `- payments refused by the Agent Vault spending limit: ${had}`,
     `- verified changes on a real site: ${i.baris.filter((b) => benar(b, i.lamanContoh) && b.jenis === 'sah').length}`,
     '',
-    'Spending-limit test payments are not paid reads: their records (payment fields and a body hash) are in `docs/proof/had/` and their hashes in',
-    '`docs/proof/rantaian.json`, which `npm run verify` checks on chain.',
+    `Of the paid reads, ${ujianHad} ${ujianHad === 1 ? 'was a spending-limit test that Agent Vault let through' : 'were spending-limit tests that Agent Vault let through'}. Their records (payment fields and a body`,
+    'hash) are in `docs/proof/had/` and their hashes in `docs/proof/rantaian.json`, which `npm run verify` checks on chain.',
     '',
     '## 1. From the Instagram post to the website',
     '',

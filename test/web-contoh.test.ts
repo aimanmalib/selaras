@@ -64,9 +64,8 @@ describe('dashboard', () => {
     expect(contohLejar().dalam).toBe(s.find((x) => x.peranan === 'ujian-had')?.harga_maks);
     k.contoh = { baca: 0.0042, dalam: 0.0099, rantai: 'Testnet', rantai_id: 7 };
     const en = (await app.inject('/')).body;
-    expect(en).toContain('x402 · Testnet');
-    expect(en).toContain('<td class="n mono">0.0042</td>');
-    expect(en).toContain('<td class="n mono">0.0099</td>');
+    // The run table reads the ledger now (decision 0027); the sample amounts only feed the hero animation.
+    expect(en).not.toContain('<td class="n mono">0.0099</td>');
     const kanvas = (body: string) => {
       const m = /data-lejar="([^"]*)"/.exec(body);
       expect(m).not.toBeNull();
@@ -78,7 +77,9 @@ describe('dashboard', () => {
     const cms = kanvas((await app.inject('/ms')).body);
     expect(cms.tajuk).toBe(ms['home.cv_title']);
     expect(cms.had).toBe(ms['home.cv_limit']);
-    expect(cms.baris.map((b) => b[2]).filter(Boolean)).toEqual(['0.0042', '0.0042', '0.0099']);
+    // No Agent Vault refusal in this ledger, so the animation has no "limit" row (decision 0027).
+    expect(cms.baris.map((b) => b[2]).filter(Boolean)).toEqual(['0.0042', '0.0042']);
+    expect(cms.baris.some((b) => b[3] === 0)).toBe(false);
     expect(cms.baris.at(-1)?.[1]).toBe('testnet 7');
     expect(kanvas(en).had).toBe(loadMessages('en')['home.cv_limit']);
   });

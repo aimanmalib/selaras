@@ -68,6 +68,12 @@ describe('test results from the ledger', () => {
     expect(md).toContain('verified changes on a real site: 0');
   });
 
+  it('counts a paid spending-limit test as a paid read and says which one it was (JC2)', () => {
+    const uji = b('bayar', 'u1', '2026-12-06T09:22:55Z', 'contoh', { rangkaian: 'celo', sandbox: false, hash: `0x${'4'.repeat(64)}`, ujian_had: true });
+    const md = markdownKeputusan({ baris: [...jalur('contoh'), uji], lamanContoh: new Set(['contoh']), pandu, ujian: null, dijana: 'T' });
+    expect(md).toContain('Of the paid reads, 1 was a spending-limit test that Agent Vault let through.');
+  });
+
   it('writes the table and the test counts when they exist', () => {
     const md = markdownKeputusan({ baris: jalur('kedai'), lamanContoh: new Set(), pandu, ujian: { fail: 3, lulus: 9, gagal: 0 }, dijana: 'T' });
     expect(md).toContain('| c1 | kedai |');
