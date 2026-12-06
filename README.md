@@ -158,7 +158,9 @@ Vault, and the agent works with tokens.
 - Selaras changes one field, the shop notice. A dated closure row on the website was planned but not built before code freeze,
   so this entry makes no claim about booking forms or search listings.
 - The first user is a client of the builder's studio, not an independent customer. Nobody pays for Selaras.
-- Until the Agent Vault account is connected, the try-it page runs on the fake vault driver and says so on the page.
+- The try-it page runs through the real Agent Vault on the demo shop ([five runs in a row](docs/proof/cuba/berturut.json)).
+  Fresh paid reads are off until the payment path runs on Celo mainnet, so a run says "No paid read yet", and the spending
+  rule step says the rule is configured but Agent Vault has not refused a payment yet.
 
 ## Tests
 

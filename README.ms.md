@@ -160,7 +160,9 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 - Selaras mengubah satu medan, notis kedai. Baris cuti bertarikh di laman dirancang tetapi tidak dibina sebelum beku kod, jadi
   entri ini tidak membuat dakwaan tentang borang tempahan atau senarai carian.
 - Pengguna pertama ialah klien studio pembina, bukan pelanggan bebas. Tiada sesiapa membayar untuk Selaras.
-- Selagi akaun Agent Vault belum disambung, halaman cuba berjalan atas pemandu peti palsu dan menyatakannya di halaman itu.
+- Halaman cuba berjalan melalui Agent Vault sebenar di kedai contoh ([lima larian berturut](docs/proof/cuba/berturut.json)).
+  Bacaan berbayar baharu dimatikan sehingga laluan bayaran berjalan di mainnet Celo, jadi larian menyatakan "belum ada bacaan
+  berbayar", dan langkah peraturan belanja menyatakan peraturan itu ditetapkan tetapi Agent Vault belum menolak sebarang bayaran.
 
 ## Ujian
 

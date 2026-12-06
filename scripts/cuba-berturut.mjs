@@ -2,7 +2,7 @@
 // Each run is started with POST /cuba and polled at the interval the server returns; nothing here reads a field value
 // or sees a credential: the job JSON is what any visitor's page polls.
 //   node scripts/cuba-berturut.mjs [--url https://selaras.sasateguh.com] [--n 5] [--out docs/proof/cuba/berturut.json]
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const arg = (nama, lalai) => {
@@ -41,7 +41,8 @@ for (let i = 0; i < n; i++) {
   console.log(`[${i + 1}/${n}] http ${h.http} ${h.kerja?.status ?? h.ralat ?? ''} ${h.saat.toFixed(1)} s`);
 }
 const ok = larian.filter((l) => l.kerja?.status === 'siap').length;
-const bukti = { url, masa: new Date().toISOString(), larian_n: n, siap: ok, larian };
+const bajet = JSON.parse(readFileSync('config/cuba.json', 'utf8')).bajet_baca_sehari;
+const bukti = { url, masa: new Date().toISOString(), larian_n: n, siap: ok, bajet_baca_sehari: bajet, larian };
 mkdirSync(path.dirname(keluar), { recursive: true });
 writeFileSync(keluar, JSON.stringify(bukti, null, 2) + '\n');
 console.log(`${ok}/${n} runs finished ok → ${keluar}`);

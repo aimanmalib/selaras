@@ -1,0 +1,285 @@
+{
+  "url": "https://selaras.sasateguh.com",
+  "masa": "2026-12-06T06:19:21.576Z",
+  "larian_n": 5,
+  "siap": 5,
+  "larian": [
+    {
+      "http": 202,
+      "tinjauan": 7,
+      "permintaan_paling_lama_ms": 101,
+      "saat": 14.891,
+      "kerja": {
+        "id": "epcN3G7ymzH9",
+        "status": "siap",
+        "pemandu": "agentvault",
+        "mula": "2026-12-06T06:18:15.924Z",
+        "tamat": "2026-12-06T06:18:28.897Z",
+        "notis": {
+          "ms": "Larian ujian Selaras pada 2026-12-06 06:18 UTC. Belum ada bacaan berbayar, jadi notis ini tiada berita kedai.",
+          "en": "Selaras test run at 2026-12-06 06:18 UTC. No paid read yet, so this notice carries no shop news."
+        },
+        "langkah": [
+          {
+            "id": "quote",
+            "keadaan": "ok",
+            "teks": "Read priced at most $0.005, under the card rule of $0.006 per payment.",
+            "pautan": null
+          },
+          {
+            "id": "pay",
+            "keadaan": "langkau",
+            "teks": "No paid read yet. The notice says so instead of quoting a post.",
+            "pautan": null
+          },
+          {
+            "id": "propose",
+            "keadaan": "ok",
+            "teks": "Notice built from the read by a fixed template. No model was called.",
+            "pautan": null
+          },
+          {
+            "id": "vault",
+            "keadaan": "ok",
+            "teks": "Signed in with 2 vault tokens and saved. Screenshot after sign-in: black (sha256 fb022bec987b…).",
+            "pautan": null
+          },
+          {
+            "id": "verify",
+            "keadaan": "ok",
+            "teks": "The public settings now show the new notice in both languages.",
+            "pautan": null
+          },
+          {
+            "id": "rule",
+            "keadaan": "langkau",
+            "teks": "Configured rule, not yet enforced by Agent Vault: a $0.007 read is above the $0.006 rule. No refusal has been recorded yet.",
+            "pautan": null
+          }
+        ]
+      }
+    },
+    {
+      "http": 202,
+      "tinjauan": 6,
+      "permintaan_paling_lama_ms": 59,
+      "saat": 12.306,
+      "kerja": {
+        "id": "UUcqgyAnt_fh",
+        "status": "siap",
+        "pemandu": "agentvault",
+        "mula": "2026-12-06T06:18:30.488Z",
+        "tamat": "2026-12-06T06:18:42.609Z",
+        "notis": {
+          "ms": "Larian ujian Selaras pada 2026-12-06 06:18 UTC. Belum ada bacaan berbayar, jadi notis ini tiada berita kedai.",
+          "en": "Selaras test run at 2026-12-06 06:18 UTC. No paid read yet, so this notice carries no shop news."
+        },
+        "langkah": [
+          {
+            "id": "quote",
+            "keadaan": "ok",
+            "teks": "Read priced at most $0.005, under the card rule of $0.006 per payment.",
+            "pautan": null
+          },
+          {
+            "id": "pay",
+            "keadaan": "langkau",
+            "teks": "No paid read yet. The notice says so instead of quoting a post.",
+            "pautan": null
+          },
+          {
+            "id": "propose",
+            "keadaan": "ok",
+            "teks": "Notice built from the read by a fixed template. No model was called.",
+            "pautan": null
+          },
+          {
+            "id": "vault",
+            "keadaan": "ok",
+            "teks": "Signed in with 2 vault tokens and saved. Screenshot after sign-in: black (sha256 fb022bec987b…).",
+            "pautan": null
+          },
+          {
+            "id": "verify",
+            "keadaan": "ok",
+            "teks": "The public settings now show the new notice in both languages.",
+            "pautan": null
+          },
+          {
+            "id": "rule",
+            "keadaan": "langkau",
+            "teks": "Configured rule, not yet enforced by Agent Vault: a $0.007 read is above the $0.006 rule. No refusal has been recorded yet.",
+            "pautan": null
+          }
+        ]
+      }
+    },
+    {
+      "http": 202,
+      "tinjauan": 6,
+      "permintaan_paling_lama_ms": 65,
+      "saat": 12.288,
+      "kerja": {
+        "id": "O9C_xMwFuCX0",
+        "status": "siap",
+        "pemandu": "agentvault",
+        "mula": "2026-12-06T06:18:42.812Z",
+        "tamat": "2026-12-06T06:18:53.955Z",
+        "notis": {
+          "ms": "Larian ujian Selaras pada 2026-12-06 06:18 UTC. Belum ada bacaan berbayar, jadi notis ini tiada berita kedai.",
+          "en": "Selaras test run at 2026-12-06 06:18 UTC. No paid read yet, so this notice carries no shop news."
+        },
+        "langkah": [
+          {
+            "id": "quote",
+            "keadaan": "ok",
+            "teks": "Read priced at most $0.005, under the card rule of $0.006 per payment.",
+            "pautan": null
+          },
+          {
+            "id": "pay",
+            "keadaan": "langkau",
+            "teks": "No paid read yet. The notice says so instead of quoting a post.",
+            "pautan": null
+          },
+          {
+            "id": "propose",
+            "keadaan": "ok",
+            "teks": "Notice built from the read by a fixed template. No model was called.",
+            "pautan": null
+          },
+          {
+            "id": "vault",
+            "keadaan": "ok",
+            "teks": "Signed in with 2 vault tokens and saved. Screenshot after sign-in: black (sha256 fb022bec987b…).",
+            "pautan": null
+          },
+          {
+            "id": "verify",
+            "keadaan": "ok",
+            "teks": "The public settings now show the new notice in both languages.",
+            "pautan": null
+          },
+          {
+            "id": "rule",
+            "keadaan": "langkau",
+            "teks": "Configured rule, not yet enforced by Agent Vault: a $0.007 read is above the $0.006 rule. No refusal has been recorded yet.",
+            "pautan": null
+          }
+        ]
+      }
+    },
+    {
+      "http": 202,
+      "tinjauan": 6,
+      "permintaan_paling_lama_ms": 35,
+      "saat": 12.238,
+      "kerja": {
+        "id": "RlYy85zhIYDi",
+        "status": "siap",
+        "pemandu": "agentvault",
+        "mula": "2026-12-06T06:18:55.085Z",
+        "tamat": "2026-12-06T06:19:06.730Z",
+        "notis": {
+          "ms": "Larian ujian Selaras pada 2026-12-06 06:18 UTC. Belum ada bacaan berbayar, jadi notis ini tiada berita kedai.",
+          "en": "Selaras test run at 2026-12-06 06:18 UTC. No paid read yet, so this notice carries no shop news."
+        },
+        "langkah": [
+          {
+            "id": "quote",
+            "keadaan": "ok",
+            "teks": "Read priced at most $0.005, under the card rule of $0.006 per payment.",
+            "pautan": null
+          },
+          {
+            "id": "pay",
+            "keadaan": "langkau",
+            "teks": "No paid read yet. The notice says so instead of quoting a post.",
+            "pautan": null
+          },
+          {
+            "id": "propose",
+            "keadaan": "ok",
+            "teks": "Notice built from the read by a fixed template. No model was called.",
+            "pautan": null
+          },
+          {
+            "id": "vault",
+            "keadaan": "ok",
+            "teks": "Signed in with 2 vault tokens and saved. Screenshot after sign-in: black (sha256 fb022bec987b…).",
+            "pautan": null
+          },
+          {
+            "id": "verify",
+            "keadaan": "ok",
+            "teks": "The public settings now show the new notice in both languages.",
+            "pautan": null
+          },
+          {
+            "id": "rule",
+            "keadaan": "langkau",
+            "teks": "Configured rule, not yet enforced by Agent Vault: a $0.007 read is above the $0.006 rule. No refusal has been recorded yet.",
+            "pautan": null
+          }
+        ]
+      }
+    },
+    {
+      "http": 202,
+      "tinjauan": 7,
+      "permintaan_paling_lama_ms": 57,
+      "saat": 14.266,
+      "kerja": {
+        "id": "U_9igDyU9040",
+        "status": "siap",
+        "pemandu": "agentvault",
+        "mula": "2026-12-06T06:19:07.326Z",
+        "tamat": "2026-12-06T06:19:19.672Z",
+        "notis": {
+          "ms": "Larian ujian Selaras pada 2026-12-06 06:19 UTC. Belum ada bacaan berbayar, jadi notis ini tiada berita kedai.",
+          "en": "Selaras test run at 2026-12-06 06:19 UTC. No paid read yet, so this notice carries no shop news."
+        },
+        "langkah": [
+          {
+            "id": "quote",
+            "keadaan": "ok",
+            "teks": "Read priced at most $0.005, under the card rule of $0.006 per payment.",
+            "pautan": null
+          },
+          {
+            "id": "pay",
+            "keadaan": "langkau",
+            "teks": "No paid read yet. The notice says so instead of quoting a post.",
+            "pautan": null
+          },
+          {
+            "id": "propose",
+            "keadaan": "ok",
+            "teks": "Notice built from the read by a fixed template. No model was called.",
+            "pautan": null
+          },
+          {
+            "id": "vault",
+            "keadaan": "ok",
+            "teks": "Signed in with 2 vault tokens and saved. Screenshot after sign-in: black (sha256 fb022bec987b…).",
+            "pautan": null
+          },
+          {
+            "id": "verify",
+            "keadaan": "ok",
+            "teks": "The public settings now show the new notice in both languages.",
+            "pautan": null
+          },
+          {
+            "id": "rule",
+            "keadaan": "langkau",
+            "teks": "Configured rule, not yet enforced by Agent Vault: a $0.007 read is above the $0.006 rule. No refusal has been recorded yet.",
+            "pautan": null
+          }
+        ]
+      }
+    }
+  ],
+  "bajet_baca_sehari": 0,
+  "catatan": "All five runs had a zero daily budget for fresh paid reads (config/cuba.json at 5894638), so each run used the last mainnet payment or said none exists. Vault driver: agentvault."
+}
