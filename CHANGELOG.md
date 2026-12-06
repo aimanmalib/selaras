@@ -2,7 +2,19 @@
 
 All notable changes to Selaras are listed here. Dates are UTC.
 
-## Unreleased
+## 1.0.2 (2026-12-06)
+
+### Added
+
+- 2026-12-06: Agent Vault's own refusal is on record. A USD 0.019 payment above the per-payment cap came back HTTP 403
+  `limit_reached`, and a payment to a seller outside the rule was held as 202 pending for the owner; the wallet balance
+  is the same before and after (`docs/proof/had/`, ledger line `ditolak-had`).
+- 2026-12-06: an 82-second demo video on the real records, `video/demo.mp4`, linked through jsDelivr at a pinned commit.
+- 2026-12-06: README sections for the named user, the job and what it saves, and the four official judging criteria.
+- 2026-12-06: a demo watch that runs one try-it run every two hours during judging and sends at most one warning a day.
+- 2026-12-06: the home page has one filled action, "Try one run", and embeds the demo video with its own play button.
+- 2026-12-06: `scripts/semak-akhir.mjs`, the final review: every public page in WebKit at iPhone 13 and 320 px, checked
+  for HTTP status, sideways overflow, console errors and CSP violations.
 
 ### Fixed
 
