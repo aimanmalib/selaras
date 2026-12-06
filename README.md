@@ -174,7 +174,7 @@ Vault, and the agent works with tokens.
 
 ## Tests
 
-From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 305 unit tests
+From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 306 unit tests
 pass in 32 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
 driver, payments and their fallbacks, the ledger, and the try-it run. The same file holds the three figures for the saving (time
 from post to website, steps a person no longer does, days the website missed a change); figures without ledger data say "Not yet

@@ -11,6 +11,7 @@ import { barisUtama, kunciKod, statusBukti, type BarisBukti } from '../src/web/p
 import { barisLejarHad, type RekodHad } from '../src/bayar/ukur-had.js';
 import { catatLejarHad } from '../src/bayar/arahan.js';
 import { loadMessages } from '../src/i18n.js';
+import { bacaanTerakhir } from '../src/cuba/kerja.js';
 
 const HASH = `0x${'cd'.repeat(32)}`;
 let tmp: string;
@@ -65,6 +66,12 @@ describe('limit test lines in the ledger (JC2 /lejar)', () => {
     const l = baca(folder);
     expect(l).toHaveLength(1);
     expect(l[0]).toMatchObject({ jenis: 'bayar', hash: HASH, jumlah: '0.007', rangkaian: 'celo', sandbox: false, masa: r.masa });
+  });
+
+  it('the try-it page never shows the limit-test payment as the shop read', () => {
+    const baca = barisLejar('bayar', 'r', 'contoh', { rangkaian: 'celo', hash: HASH }, new Date('2026-12-06T09:21:00Z'));
+    const uji = barisLejar('bayar', 'u', 'contoh', { rangkaian: 'celo', hash: `0x${'4'.repeat(64)}`, ujian_had: true }, new Date('2026-12-06T09:22:00Z'));
+    expect(bacaanTerakhir([baca, uji])?.hash).toBe(HASH);
   });
 
   it('a refusal is a ditolak-had line and an error leaves none', () => {

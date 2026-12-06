@@ -23,7 +23,7 @@ for (const [tag, engine, ctxOpts, names] of set) {
         await page.goto(`${base}/cuba`, { waitUntil: 'networkidle' });
         // A run belongs to the browser that started it, so each device presses the button once.
         await page.click('[data-cuba-butang]');
-        await page.waitForFunction('!document.querySelector(\'[data-langkah][data-keadaan="jalan"], [data-langkah][data-keadaan="tunggu"]\')', null, { timeout: 120_000 }).catch(() => {});
+        await page.waitForFunction('(() => { const f = document.querySelector("[data-cuba]"); const t = f.querySelector("[data-status]").textContent.trim(); return t !== "" && t !== f.getAttribute("data-t-jalan"); })()', null, { timeout: 120_000 });
       } else {
         await page.goto(base + pages.find((p) => p[0] === name)[1], { waitUntil: 'networkidle' });
       }

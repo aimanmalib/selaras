@@ -70,9 +70,12 @@ const usd = (n: number): string => `$${n.toFixed(3)}`;
 const pendek = (h: string): string => `${h.slice(0, 10)}…${h.slice(-6)}`;
 export const masaUtc = (iso: string): string => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 
-/** The newest mainnet payment with a real hash. Testnet lines are never shown as a paid read. */
+/**
+ * The newest mainnet payment with a real hash. Testnet lines are never shown as a paid read, and neither is a spending-limit
+ * test payment: that read was of another account, not the shop's posts (decision 0027).
+ */
 export function bacaanTerakhir(baris: readonly Baris[]): Baris | null {
-  const ada = baris.filter((b) => b.jenis === 'bayar' && b.rangkaian === 'celo' && typeof b.hash === 'string' && HASH.test(b.hash));
+  const ada = baris.filter((b) => b.jenis === 'bayar' && b.rangkaian === 'celo' && b.ujian_had !== true && typeof b.hash === 'string' && HASH.test(b.hash));
   return ada.sort((a, b) => b.masa.localeCompare(a.masa))[0] ?? null;
 }
 

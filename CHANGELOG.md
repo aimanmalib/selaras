@@ -13,6 +13,8 @@ All notable changes to Selaras are listed here. Dates are UTC.
 - 2026-12-06: T6 links the public X post; README "What ran on Celo mainnet" lists the four transactions; the spending-rule
   text no longer claims a refusal; the `no_account` error has its own sentence; the try-it Proposal step no longer says
   "quoted from the post".
+- 2026-12-06: the try-it page never shows the spending-limit test payment as the shop's paid read; that read was of
+  another account.
 
 ## 1.0.1 (2026-12-06)
 
