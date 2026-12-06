@@ -159,13 +159,14 @@ Vault, and the agent works with tokens.
   so this entry makes no claim about booking forms or search listings.
 - There is no outside user yet; the builder is the only user. Nobody pays for Selaras.
 - The try-it page runs through the real Agent Vault on the demo shop ([five runs in a row](docs/proof/cuba/berturut.json)).
-  Fresh paid reads are off until the payment path runs on Celo mainnet, so a run says "No paid read yet", and the spending
-  rule step says the rule is configured but Agent Vault has not refused a payment yet.
+  The try-it page does not buy a new read (its daily read budget is zero): a run uses the newest mainnet paid read in the
+  ledger and links it on Celoscan, and the spending rule step says the rule is configured but Agent Vault has not refused a
+  payment yet.
 
 ## Tests
 
-From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 276 unit tests
-pass in 27 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
+From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 288 unit tests
+pass in 30 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
 driver, payments and their fallbacks, the ledger, and the try-it run. The same file holds the three figures for the saving (time
 from post to website, steps a person no longer does, days the website missed a change); figures without ledger data say "Not yet
 measured". Browser tests (Playwright) run in GitHub Actions on every push.

@@ -2,19 +2,31 @@
 
 All notable changes to Selaras are listed here. Dates are UTC.
 
-## Unreleased
+## 1.0.1 (2026-12-06)
 
 ### Added
 
-- 2026-12-06: an 80-second demo video, `video/demo.mp4`, built from screenshots of the live demo with captions and a
-  narration in an AI clone of the builder's voice. It shows the labelled stand-in vault run only; no Agent Vault refusal
-  or live vault session is shown yet. The source is `video/index.tmpl`, `video/filem.json` and `video/skrip.json`.
+- 2026-12-06: an 80-second demo video, `video/demo.mp4` (also at https://youtu.be/NalK422cZbg, linked from the home page),
+  built from screenshots of the live demo with captions and a narration in an AI clone of the builder's voice. It shows the
+  try-it run before the live vault was switched on; no Agent Vault refusal is shown.
+- 2026-12-06: first live Agent Vault session on the demo shop: signed in with vault tokens and saved the notice
+  (`docs/proof/sesi/`), and five live try-it runs in a row through the real Agent Vault (`docs/proof/cuba/berturut.json`).
+- 2026-12-06: on Celo mainnet, ERC-8004 agent #10279 registered from the agent wallet with the attribution tag, one CELO→USDT
+  swap, one x402 paid read from the Agent Vault wallet, and one spending-limit test payment that Agent Vault did not refuse
+  (`docs/proof/rantaian.json`, `docs/proof/had/`). `npm run verify` checks them on chain.
+- 2026-12-06: the submission draft, `docs/submission.md`, for the demo-shop version.
 
 ### Changed
 
-- 2026-12-06: the live demo at https://selaras.sasateguh.com now runs 1.0.0 with the later README fixes: the logo and
-  favicon load, `/lejar` opens on mainnet rows, `/cuba` takes a run with the fake vault driver, and the home page shows
-  the T1 to T6 proof strip.
+- 2026-12-06: the live demo runs the try-it page through the real Agent Vault; successful demo-shop sign-ins no longer count
+  against the sign-in limit.
+- 2026-12-06: the sandbox smoke read checks the buy catalogue first and uses a route that is still served.
+- 2026-12-06: the README promises the shop notice only; the dated closure row was not built before code freeze.
+
+### Fixed
+
+- 2026-12-06: `docs/TEST-RESULTS.md` counted 0 mainnet payments because demo-shop rows were left out of every figure. A
+  mainnet payment made for the demo shop now counts; demo-shop rows stay out of the saving figures (decision 0025).
 
 ## 1.0.0 (2026-12-05)
 

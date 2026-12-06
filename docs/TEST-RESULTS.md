@@ -1,17 +1,21 @@
 # Test results
 
-Generated 2026-12-05 03:27 UTC by `node dist/cli.js test-results` from the ledger (`state/lejar/`) and the site adapter config.
-Do not edit by hand: run the command again. Demo-shop and sandbox rows are left out of every figure.
+Generated 2026-12-06 13:03 UTC by `node dist/cli.js test-results` from the ledger (`state/lejar/`) and the site adapter config.
+Do not edit by hand: run the command again. Sandbox and testnet rows are left out of every figure; demo-shop rows are left
+out of the saving figures and the real-site change count, but a mainnet payment made for the demo shop is still counted.
 
 ## Unit tests
 
-276 passed, 0 failed, in 27 files (Vitest).
+288 passed, 0 failed, in 30 files (Vitest).
 
 ## Ledger
 
-- x402 payments on Celo mainnet with a transaction hash: 0
+- x402 paid reads on Celo mainnet with a transaction hash: 1
 - payments refused by the Agent Vault spending limit: 0
 - verified changes on a real site: 0
+
+Spending-limit test payments are not paid reads: their raw answers are in `docs/proof/had/` and their hashes in
+`docs/proof/rantaian.json`, which `npm run verify` checks on chain.
 
 ## 1. From the Instagram post to the website
 

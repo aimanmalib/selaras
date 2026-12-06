@@ -161,13 +161,14 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
   entri ini tidak membuat dakwaan tentang borang tempahan atau senarai carian.
 - Belum ada pengguna luar; pembina ialah satu-satunya pengguna. Tiada sesiapa membayar untuk Selaras.
 - Halaman cuba berjalan melalui Agent Vault sebenar di kedai contoh ([lima larian berturut](docs/proof/cuba/berturut.json)).
-  Bacaan berbayar baharu dimatikan sehingga laluan bayaran berjalan di mainnet Celo, jadi larian menyatakan "belum ada bacaan
-  berbayar", dan langkah peraturan belanja menyatakan peraturan itu ditetapkan tetapi Agent Vault belum menolak sebarang bayaran.
+  Halaman cuba tidak membeli bacaan baharu (bajet bacaan hariannya sifar): larian memakai bacaan berbayar mainnet terbaharu
+  dalam lejar dan memautkannya ke Celoscan, dan langkah peraturan belanja menyatakan peraturan itu ditetapkan tetapi Agent Vault
+  belum menolak sebarang bayaran.
 
 ## Ujian
 
-Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 276 ujian unit lulus
-dalam 27 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
+Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 288 ujian unit lulus
+dalam 30 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
 dan sandarannya, lejar, serta larian cuba. Fail yang sama memegang tiga angka penjimatan (masa dari pos ke laman, langkah yang
 tidak lagi dibuat dengan tangan, hari laman terlepas sesuatu perubahan); angka tanpa data lejar bertulis "Not yet measured".
 Ujian pelayar (Playwright) berjalan dalam GitHub Actions pada setiap push.

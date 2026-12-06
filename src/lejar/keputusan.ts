@@ -32,6 +32,12 @@ export interface InputKeputusan {
 
 const benar = (b: Baris, contoh: ReadonlySet<string>) => b.sandbox !== true && !contoh.has(b.laman);
 
+/**
+ * Payments and refusals are real money on Celo mainnet whichever site the read was for, so only sandbox and testnet rows are
+ * left out of those counts. Demo-shop rows stay out of the saving figures and the real-site change count.
+ */
+const mainnet = (b: Baris) => b.sandbox !== true && (b.rangkaian === undefined || b.rangkaian === 'celo');
+
 /** Post → verified change, joined through cadangan.sumber (post id) and sah.kerja (cadangan id). Undo jobs are skipped. */
 export function selaPosKeLaman(baris: readonly Baris[], contoh: ReadonlySet<string>): Sela[] {
   const pos = new Map<string, string>();
@@ -76,13 +82,14 @@ const TIADA = 'Not yet measured: no verified change on a real site in the ledger
 export function markdownKeputusan(i: InputKeputusan): string {
   const sela = selaPosKeLaman(i.baris, i.lamanContoh);
   const langkah = langkahManual(i.pandu);
-  const bayar = i.baris.filter((b) => benar(b, i.lamanContoh) && b.jenis === 'bayar' && typeof b.hash === 'string').length;
-  const had = i.baris.filter((b) => benar(b, i.lamanContoh) && b.jenis === 'ditolak-had').length;
+  const bayar = i.baris.filter((b) => mainnet(b) && b.jenis === 'bayar' && typeof b.hash === 'string').length;
+  const had = i.baris.filter((b) => mainnet(b) && b.jenis === 'ditolak-had').length;
   const l: string[] = [
     '# Test results',
     '',
     `Generated ${i.dijana} by \`node dist/cli.js test-results\` from the ledger (\`state/lejar/\`) and the site adapter config.`,
-    'Do not edit by hand: run the command again. Demo-shop and sandbox rows are left out of every figure.',
+    'Do not edit by hand: run the command again. Sandbox and testnet rows are left out of every figure; demo-shop rows are left',
+    'out of the saving figures and the real-site change count, but a mainnet payment made for the demo shop is still counted.',
     '',
     '## Unit tests',
     '',
@@ -92,9 +99,12 @@ export function markdownKeputusan(i: InputKeputusan): string {
     '',
     '## Ledger',
     '',
-    `- x402 payments on Celo mainnet with a transaction hash: ${bayar}`,
+    `- x402 paid reads on Celo mainnet with a transaction hash: ${bayar}`,
     `- payments refused by the Agent Vault spending limit: ${had}`,
     `- verified changes on a real site: ${i.baris.filter((b) => benar(b, i.lamanContoh) && b.jenis === 'sah').length}`,
+    '',
+    'Spending-limit test payments are not paid reads: their raw answers are in `docs/proof/had/` and their hashes in',
+    '`docs/proof/rantaian.json`, which `npm run verify` checks on chain.',
     '',
     '## 1. From the Instagram post to the website',
     '',

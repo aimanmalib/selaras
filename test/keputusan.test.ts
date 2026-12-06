@@ -37,6 +37,21 @@ describe('test results from the ledger', () => {
     expect(selaPosKeLaman(jalur('kedai', { sandbox: true }), new Set())).toEqual([]);
   });
 
+  it('counts a mainnet payment made for the demo shop, but not a sandbox or testnet one', () => {
+    const hash = { hash: '0x' + 'a'.repeat(64) };
+    const baris = [
+      b('bayar', 'b1', '2026-12-06T09:21:19.961Z', 'contoh', { rangkaian: 'celo', sandbox: false, ...hash }),
+      b('bayar', 'b2', '2026-12-06T08:30:00.000Z', 'contoh', { rangkaian: 'celo-sepolia', sandbox: true, ...hash }),
+      b('bayar', 'b3', '2026-12-06T08:31:00.000Z', 'kedai', { rangkaian: 'celo-sepolia', sandbox: false, ...hash }),
+      b('ditolak-had', 'd1', '2026-12-06T09:30:00.000Z', 'contoh', { rangkaian: 'celo', sandbox: false }),
+      ...jalur('contoh'),
+    ];
+    const md = markdownKeputusan({ baris, lamanContoh: new Set(['contoh']), pandu, ujian: null, dijana: 'T' });
+    expect(md).toContain('x402 paid reads on Celo mainnet with a transaction hash: 1');
+    expect(md).toContain('payments refused by the Agent Vault spending limit: 1');
+    expect(md).toContain('verified changes on a real site: 0');
+  });
+
   it('counts manual steps from the adapter config, not from a fixed list', () => {
     expect(langkahManual(pandu)).toHaveLength(6);
     expect(langkahManual({ ...pandu, tab: null })).toHaveLength(5);

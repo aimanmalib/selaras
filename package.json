@@ -1,6 +1,6 @@
 {
   "name": "selaras",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An agent that keeps a small shop's website in step with what the shop announces on Instagram, signing in through Agent Vault and paying for reads over x402 on Celo.",
   "license": "MIT",
   "author": "Aiman Malib",
