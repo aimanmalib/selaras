@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-12-06T05:02:32Z",
+ "masa": "2026-12-06T20:56:46Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "ee1f62812dd56a4ec5e8c0829dd0560b680057bcd15c07777508b854147249e1",
- "bait_mp4": 16640721,
+ "sha256_mp4": "603803ba92bab1f31832e58ec5b3b52b93ef95789ec7b59ced00a1b56b19e48c",
+ "bait_mp4": 6267110,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 80.0,
-  "tempoh_audio": 80.0,
+  "tempoh_video": 82.0,
+  "tempoh_audio": 81.984,
   "lufs": -16.5,
-  "puncak_dbtp": -3.6,
+  "puncak_dbtp": -3.3,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -22,7 +22,7 @@
  },
  "sebelum": {
   "lufs": -14.2,
-  "puncak_dbtp": -1.2
+  "puncak_dbtp": -1.3
  },
  "suara": {
   "penjana": "vp",
@@ -39,36 +39,32 @@
     "sha256": "d89635902d524706897a9d208ca9ef73f797a3eef636f1695d89a425ae96153e"
    },
    {
-    "id": "apa",
-    "sha256": "006d927f2f4ab09490b4ae334a7392f3ac0e3bf868c2f81128ecac10377199e9"
-   },
-   {
-    "id": "harga",
-    "sha256": "0aa67d0b9861a0eab38900df0d44156766d852d63fbcb37bdc06840defb164fb"
-   },
-   {
-    "id": "peti",
-    "sha256": "2ba838f49c69456faffe594a1a2e5d21a2e312de87186189ef404a0388ef9cc0"
-   },
-   {
-    "id": "semak",
-    "sha256": "2ecd6a17560f3b355c509f5cb28c39e459076f06cbd0a7297e17fa0848cf529c"
+    "id": "bayar",
+    "sha256": "739b554d8f753275f2322d69a6a8bfdd5fd133c0b9a92ef8caab401a1e971c6f"
    },
    {
     "id": "lulus",
-    "sha256": "80b9cf5a5f46a5541876a8e4ec9b279b657bf339e4b0d65d955651ddc62d0c3d"
+    "sha256": "8462fe3d15f90288abca0e776ac2aa1ccafeeae8ac209865213fac8a2feeafa7"
    },
    {
-    "id": "lejar",
-    "sha256": "ae6055a96d84e3e1c5105f31d8e0f55f808c17dc5091b8539aaa6315b94ece27"
+    "id": "peti",
+    "sha256": "fde7cf4a04c9f66748d7a8c1ebf4168fc5e6dc671ceeb4133514551556e7790c"
    },
    {
-    "id": "bukti",
-    "sha256": "d93bdd36a282105f947e7d89c86f84a10e2d605a3e2e551446bb318be27ff0e8"
+    "id": "semak",
+    "sha256": "664b74e167df090c5969d38658684ad86c6ba67efb89902c676e3e238bb49981"
    },
    {
-    "id": "kod",
-    "sha256": "6889da1f082d4eafb65deaa3cfb18a55d447d3f559f6fcefeebd9b03753d0a51"
+    "id": "had",
+    "sha256": "e3ea7cddcfa02667de67649a714a2f3da66d5605ea935d5e7dcb970b08654bce"
+   },
+   {
+    "id": "tahan",
+    "sha256": "cc709df4af9be0aed14017d0fec6da1a96bb2c038f9184581b42689969a67d19"
+   },
+   {
+    "id": "sah",
+    "sha256": "28efc113237329133fc47e979ba2c3ef70ef9b4128daed1d343a6d804af1c377"
    },
    {
     "id": "tutup",
@@ -79,7 +75,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "e21ed6d6433a4c089a4cbc83d3878cd860ebf6aaa819e414fb1cdf0db61b6477"
+  "sha256": "6a609720e0ddd08564c93cf26a181f3e553a90a273c2752debd15b8c84f71349"
  },
  "tema": {
   "fail": [],
@@ -96,9 +92,14 @@
   "fon_dibuang": []
  },
  "cap_masa": {
-  "t3": null,
-  "t4": null,
-  "_nota": "No Agent Vault limit refusal (T3) or live blind session (T4) exists yet; the video shows the labelled stand-in run only (PELAN decision 13 g). P13 re-records those scenes if they arrive."
+  "t3": 48.6,
+  "t4": 31.6,
+  "_nota": "T4 from 0:31: the recorded Agent Vault session file (two vault tokens, the agent's own screenshot after the fill is black). T3 from 0:48: Agent Vault's own 403 limit_reached answer (docs/proof/had/2026-12-06T19-05-38-459Z.json), then its 202 pending hold. Every panel is a verbatim excerpt of a repo file."
  },
- "dari_komit": "61ca56e"
+ "dari_komit": "99b0f10",
+ "transkrip": {
+  "alat": "faster-whisper base.en (host, int8)",
+  "padanan_perkataan": 0.945,
+  "nota": "Differences are proper nouns only (Celo, Selaras, Agent Vault heard as Selu/Solaras/Asian vault)."
+ }
 }

@@ -1,5 +1,5 @@
 {
- "_nota": "Suara video (vp suara): sari = sari kata di skrin, baca = teks dibaca (pilihan). Setiap dakwaan boleh dijejak: laman hidup /, /cuba, /lulus, /bukti (tangkapan docs/screens), config/bajet.json, config/sumber.json. Tiada dakwaan T3/T4/mainnet (PELAN Keputusan 13 g).",
+ "_nota": "Suara video (vp suara): sari = sari kata di skrin, baca = teks dibaca (pilihan). JD4: setiap dakwaan boleh dijejak ke fail sebenar: bayar = baris lejar 0.005 + npm run verify (tx 0xe90ce5c7…); peti/semak = docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json (token_log_masuk 2, tangkapan selepas hitam) + /contoh; had = docs/proof/had/2026-12-06T19-05-38-459Z.json (403 limit_reached, 0.019); tahan = docs/proof/had/2026-12-06T19-05-13-359Z.json (202 pending) + baki 0.488 sebelum/selepas; sah = npm run verify.",
  "baris": [
   {
    "id": "buka",
@@ -10,37 +10,34 @@
    "sari": "I run a small web studio in Malaysia. Keeping those sites current is my job, and it slips."
   },
   {
-   "id": "apa",
-   "sari": "Selaras is an agent that reads the shop's posts, writes a notice in Malay and English, and asks the owner before it changes anything."
-  },
-  {
-   "id": "harga",
-   "sari": "Each read is priced over x402 on Celo first. If the price is above the card rule of 0.6 cents, the agent stops.",
-   "baca": "Each read is priced over x four oh two on Celo first. If the price is above the card rule of point six cents, the agent stops."
-  },
-  {
-   "id": "peti",
-   "sari": "To sign in, it asks Agent Vault. The vault fills the password. The agent only holds a token. This demo run uses a labelled stand-in for the vault."
-  },
-  {
-   "id": "semak",
-   "sari": "After saving, the agent reads the public page again and records what it now shows."
+   "id": "bayar",
+   "sari": "Selaras pays half a cent over x402 on Celo to read the shop's Instagram. This is that payment on Celo mainnet, from the Agent Vault wallet.",
+   "baca": "Selaras pays half a cent over x four oh two on Celo to read the shop's Instagram. This is that payment on Celo mainnet, from the Agent Vault wallet."
   },
   {
    "id": "lulus",
-   "sari": "Nothing changes on the site until the owner approves the exact text, from a one-time link on their phone."
+   "sari": "It drafts the notice in Malay and English. Nothing changes until the owner approves the exact text."
   },
   {
-   "id": "lejar",
-   "sari": "The ledger lists every quote, payment and refusal. Nothing that has not run is shown as paid."
+   "id": "peti",
+   "sari": "To sign in, it asks Agent Vault. The vault fills the password. The agent holds two tokens, and its own screenshot after the fill is black."
   },
   {
-   "id": "bukti",
-   "sari": "Every claim has a row on the proof page. Rows without proof say not yet recorded."
+   "id": "semak",
+   "sari": "It saves the notice on our sample shop without seeing the form, then reads the public page to check."
   },
   {
-   "id": "kod",
-   "sari": "The code, the tests and a one-command demo are in the repository."
+   "id": "had",
+   "sari": "Each payment has a cap on the card in Agent Vault. Here the agent asks for a read that costs 1.9 cents. Agent Vault refuses. Nothing is paid.",
+   "baca": "Each payment has a cap on the card in Agent Vault. Here the agent asks for a read that costs one point nine cents. Agent Vault refuses. Nothing is paid."
+  },
+  {
+   "id": "tahan",
+   "sari": "It also holds a payment to any seller I have not approved. The wallet balance is the same before and after."
+  },
+  {
+   "id": "sah",
+   "sari": "One command checks every claim against Celo mainnet."
   },
   {
    "id": "tutup",

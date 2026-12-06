@@ -1,26 +1,59 @@
 {
- "_nota": "Nilai filem Selaras (kaedah v2). Masa mula setiap baris suara (saat) dan teks {{kunci}} templat hidup di sini; babak dalam index.tmpl mengikut masa ini. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>. Tiada dakwaan T3/T4/mainnet (PELAN Keputusan 13 g).",
- "tempoh": 80,
- "sari": {"maks_perkataan": 8, "tanpa": ["tutup"]},
+ "_nota": "Nilai filem Selaras (kaedah v2, JD4). Masa mula setiap baris suara (saat) dan teks {{kunci}} templat hidup di sini; babak dalam index.tmpl mengikut masa ini. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>. T4 (sesi buta) dari 0:31, T3 (penolakan Agent Vault) dari 0:48.",
+ "tempoh": 82,
+ "sari": {
+  "maks_perkataan": 8,
+  "tanpa": [
+   "tutup"
+  ]
+ },
  "suara": [
-  {"id": "buka", "mula": 0.6},
-  {"id": "studio", "mula": 6.2},
-  {"id": "apa", "mula": 12.0},
-  {"id": "harga", "mula": 20.4},
-  {"id": "lulus", "mula": 29.8},
-  {"id": "peti", "mula": 37.0},
-  {"id": "semak", "mula": 46.7},
-  {"id": "lejar", "mula": 53.0},
-  {"id": "bukti", "mula": 59.2},
-  {"id": "kod", "mula": 65.6},
-  {"id": "tutup", "mula": 71.2}
+  {
+   "id": "buka",
+   "mula": 0.6
+  },
+  {
+   "id": "studio",
+   "mula": 6.4
+  },
+  {
+   "id": "bayar",
+   "mula": 13.0
+  },
+  {
+   "id": "lulus",
+   "mula": 24.6
+  },
+  {
+   "id": "peti",
+   "mula": 32.2
+  },
+  {
+   "id": "semak",
+   "mula": 41.8
+  },
+  {
+   "id": "had",
+   "mula": 49.4
+  },
+  {
+   "id": "tahan",
+   "mula": 59.4
+  },
+  {
+   "id": "sah",
+   "mula": 68.0
+  },
+  {
+   "id": "tutup",
+   "mula": 74.4
+  }
  ],
  "teks": {
   "tajuk": "Selaras",
   "slogan": "The password stops at the vault.",
   "url": "selaras.sasateguh.com",
   "repo": "github.com/aimanmalib/selaras",
-  "label_ai": "Narration: an AI clone of my own voice.",
-  "label_palsu": "Demo run: labelled stand-in for the vault, no money moved."
+  "label_ai": "Narration: an AI clone of my own voice."
  }
 }

@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- SUMBER (index.tmpl, kaedah v2 pakej juri). index.html DIJANA: python3 -P -E ~/hackathon/pakej video bina <repo>.
      Rupa = token laman Selaras (public/app.css: paper/ink/accent/line, Figtree + Geist Mono). Semua tangkapan dalam assets/ ialah
-     tangkapan SEBENAR laman hidup (docs/screens/). Masa babak mengikut filem.json `suara`. -->
+     tangkapan SEBENAR laman hidup (docs/screens/). Masa babak mengikut filem.json `suara`. Panel bukti = petikan verbatim fail docs/proof/ (JD4). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -45,13 +45,19 @@
       #s-buka .line span { display: inline-block; }
       #s-buka .quote { color: var(--accent); }
 
-      /* Stand-in label: the demo run is not a real vault session, and the video says so on screen. */
-      .label { position: absolute; left: 210px; top: 916px; font: 500 24px/1.2 var(--mono); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 18px; }
-
-      /* Repo card */
-      #s-kod .side { top: 230px; width: 1500px; }
-      .cmd { margin-top: 26px; font: 500 44px/1.2 var(--mono); color: var(--ink); }
-      .cmd b { font-weight: 500; color: var(--accent); }
+      /* Proof panels: a real repo file, shown verbatim (key lines only). Flat, one level: ink outline, no shadow. */
+      .proof { position: absolute; left: 210px; top: 96px; width: 1500px; border: 3px solid var(--frame); border-radius: 18px; background: var(--paper); overflow: hidden; }
+      .proof .path { padding: 22px 32px; border-bottom: 2px solid var(--line); background: var(--canvas); font: 500 26px/1.2 var(--mono); color: var(--muted); }
+      .proof pre { padding: 28px 32px 32px; font: 400 31px/1.5 var(--mono); color: var(--ink); white-space: pre-wrap; }
+      .proof pre .on { display: inline-block; background: var(--notice); color: var(--notice-ink); border-radius: 6px; padding: 0 8px; margin: 0 -8px; }
+      .gloss { position: absolute; left: 210px; top: 760px; width: 1500px; font: 700 50px/1.12 var(--sans); letter-spacing: -0.02em; }
+      .gloss span { color: var(--muted); font-weight: 500; }
+      /* Ring that points at the row the narration names, on a live-page capture. */
+      .ring { position: absolute; border: 4px solid var(--accent); border-radius: 12px; }
+      /* Terminal: real `npm run verify` output. */
+      .term { position: absolute; left: 210px; width: 1500px; border-radius: 18px; background: var(--frame); color: var(--paper); padding: 30px 36px; font: 400 29px/1.55 var(--mono); white-space: pre; overflow: hidden; }
+      .term b { font-weight: 500; color: #8fd19a; }
+      .term i { font-style: normal; color: #b9b7b0; }
 
       /* End card */
       #s-tutup { display: flex; flex-direction: column; justify-content: center; padding: 0 210px; }
@@ -68,7 +74,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
 
-      <div id="s-buka" class="clip scene" data-start="0" data-duration="19.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-buka" class="clip scene" data-start="0" data-duration="12.4" data-track-index="1" data-track-kind="graphics">
         <div class="open" id="buka-teks">
           <div class="line"><span>Instagram said</span></div>
           <div class="line quote"><span>“closed Friday.”</span></div>
@@ -80,54 +86,87 @@
         </div>
       </div>
 
-      <div id="s-harga" class="clip scene" data-start="19.8" data-duration="9.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-bayar" class="clip scene" data-start="12.4" data-duration="11.6" data-track-index="1" data-track-kind="graphics">
         <div class="browser">
-          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">selaras.sasateguh.com/cuba</span></div>
-          <div class="view"><img id="harga-img" src="assets/cuba-desktop.png" alt="" /></div>
+          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">selaras.sasateguh.com/lejar</span></div>
+          <div class="view"><img id="bayar-img" src="assets/lejar-desktop.png" alt="" /><div class="ring" id="bayar-ring" style="left:96px;top:455px;width:1308px;height:52px"></div></div>
         </div>
-        <div class="label">{{label_palsu}}</div>
+        <div class="term" id="bayar-term" style="top:640px"><i>$ npm run verify</i>
+<b>PASS</b> bayar 0xe90ce5c7…: sent by 0x0d74D5Ce…FFB48 = x402 facilitator
+<b>PASS</b> bayar 0xe90ce5c7…: transfer 0.005 from wallet A to the buy recipient</div>
       </div>
 
-      <div id="s-lulus" class="clip scene" data-start="29.2" data-duration="7.2" data-track-index="1" data-track-kind="graphics">
+      <div id="s-lulus" class="clip scene" data-start="24.0" data-duration="7.6" data-track-index="1" data-track-kind="graphics">
         <div class="side" id="lulus-teks">
-          <div class="big">The owner <em>approves</em> the exact text.</div>
+          <div class="big">The owner approves the exact text.</div>
           <div class="sub">One-time link, on the phone. No approval, no change.</div>
         </div>
         <div class="phone"><img id="lulus-img" src="assets/lulus-iphone13.png" alt="" /></div>
       </div>
 
-      <div id="s-peti" class="clip scene" data-start="36.4" data-duration="16.2" data-track-index="1" data-track-kind="graphics">
-        <div class="browser">
-          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">selaras.sasateguh.com/cuba</span></div>
-          <div class="view"><img id="peti-img" src="assets/cuba-desktop.png" alt="" /></div>
+      <div id="s-peti" class="clip scene" data-start="31.6" data-duration="9.8" data-track-index="1" data-track-kind="graphics">
+        <div class="proof" id="peti-panel">
+          <div class="path">docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json</div>
+<pre>"backend": "agentvault",
+"isian": { <span class="on" id="peti-l1">"token_log_masuk": 2</span>, "teks_biasa": 2 },
+"buta": true,
+"tangkapan": {
+  "sebelum": { "bait": 27423, "hitam": false },
+  "selepas": { "bait": 20888, <span class="on" id="peti-l2">"hitam": true</span> } }</pre>
         </div>
-        <div class="label">{{label_palsu}}</div>
+        <div class="gloss" id="peti-gloss" style="top:580px">Two vault tokens filled the sign-in. <span>The agent's own screenshot after the fill: black.</span></div>
       </div>
 
-      <div id="s-lejar" class="clip scene" data-start="52.6" data-duration="6.2" data-track-index="1" data-track-kind="graphics">
+      <div id="s-semak" class="clip scene" data-start="41.4" data-duration="7.2" data-track-index="1" data-track-kind="graphics">
         <div class="browser">
-          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">selaras.sasateguh.com/lejar</span></div>
-          <div class="view"><img id="lejar-img" src="assets/lejar-desktop.png" alt="" /></div>
+          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">selaras.sasateguh.com/contoh</span></div>
+          <div class="view"><img src="assets/contoh-desktop.png" alt="" /><div class="ring" id="semak-ring" style="left:425px;top:198px;width:649px;height:110px"></div></div>
         </div>
       </div>
 
-      <div id="s-bukti" class="clip scene" data-start="58.8" data-duration="6.4" data-track-index="1" data-track-kind="graphics">
-        <div class="browser">
+      <div id="s-had" class="clip scene" data-start="48.6" data-duration="10.2" data-track-index="1" data-track-kind="graphics">
+        <div class="proof" id="had-panel">
+          <div class="path">docs/proof/had/2026-12-06T19-05-38-459Z.json · answer from Agent Vault</div>
+<pre>"asal": "agent-vault",
+<span class="on" id="had-l0">"harga": 0.019</span>,
+<span class="on" id="had-l1">"status_http": 403</span>,
+"badan_mentah": { <span class="on" id="had-l2">"code": "limit_reached"</span>,
+  "message": "That would pass the card's spending limit.
+              Ask the owner to raise it; nothing was paid.",
+  <span class="on" id="had-l3">"sent": false</span>, "limitReason": "per_txn" }</pre>
+        </div>
+        <div class="browser" id="had-browser">
           <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">selaras.sasateguh.com/bukti</span></div>
-          <div class="view"><img id="bukti-img" src="assets/bukti-desktop.png" alt="" /></div>
+          <div class="view"><img id="had-img" src="assets/bukti-desktop.png" alt="" /><div class="ring" style="left:96px;top:618px;width:760px;height:100px"></div></div>
         </div>
       </div>
 
-      <div id="s-kod" class="clip scene" data-start="65.2" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
-        <div class="side">
-          <div class="big" id="kod-repo">{{repo}}</div>
-          <div class="cmd" id="kod-1"><b>$</b> npm ci &amp;&amp; npm test</div>
-          <div class="cmd" id="kod-2"><b>$</b> npm run verify</div>
-          <div class="cmd" id="kod-3"><b>$</b> demo/run.sh</div>
+      <div id="s-tahan" class="clip scene" data-start="58.8" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
+        <div class="proof" id="tahan-panel">
+          <div class="path">docs/proof/had/2026-12-06T19-05-13-359Z.json · answer from Agent Vault</div>
+<pre><span class="on" id="tahan-l1">"status_http": 202</span>,
+"badan_mentah": { <span class="on" id="tahan-l2">"outcome": "pending"</span>,
+  "message": "Waiting on the owner to approve this payment.
+              … nothing was paid yet.",
+  "sent": false, "amount": "0.003606", "token": "USDT" }</pre>
         </div>
+        <div class="gloss" id="tahan-gloss" style="top:560px">Wallet A on Celo: 0.488 USDT before, 0.488 USDT after. <span>(docs/proof/had, read from the chain)</span></div>
       </div>
 
-      <div id="s-tutup" class="clip scene" data-start="70.8" data-duration="9.2" data-track-index="1" data-track-kind="graphics">
+      <div id="s-sah" class="clip scene" data-start="67.2" data-duration="6.4" data-track-index="1" data-track-kind="graphics">
+        <div class="term" id="sah-term" style="top:120px"><i>$ npm run verify</i>
+<b>PASS</b> identity #10279 owner 0x78d8Eca5…C026696 = agent wallet
+<b>PASS</b> daftar 0x2dee572a…: attribution celo_05213b7acbd4
+<b>PASS</b> daftar 0x2dee572a…: Registered id 10279 = id_ejen
+<b>PASS</b> tukar 0x27dc70b8…: attribution celo_05213b7acbd4
+<b>PASS</b> bayar 0xe90ce5c7…: sent by 0x0d74D5Ce…FFB48 = x402 facilitator
+<b>PASS</b> bayar 0xe90ce5c7…: transfer 0.005 from wallet A to the buy recipient
+<b>PASS</b> bayar 0x4973727f…: sent by 0x0d74D5Ce…FFB48 = x402 facilitator
+<b>PASS</b> bayar 0x4973727f…: transfer 0.007 from wallet A to the buy recipient</div>
+        <div class="gloss" style="top:720px">{{repo}}</div>
+      </div>
+
+      <div id="s-tutup" class="clip scene" data-start="73.6" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
         <img class="mark" src="assets/logo.svg" alt="" />
         <div id="tutup-tajuk" class="tajuk">{{tajuk}}</div>
         <div id="tutup-slogan" class="slogan">{{slogan}}</div>
@@ -150,26 +189,35 @@
       tl.set("#buka-browser", { y: 1100 }, 0);
       tl.to("#buka-teks", { y: -120, opacity: 0, duration: 0.6, ease: "power2.in" }, 5.6);
       tl.to("#buka-browser", { y: 0, duration: 0.9, ease: "expo.out" }, 5.9);
-      tl.to("#buka-img", { y: -1440 * k, duration: 6.5, ease: "power1.inOut" }, 12.6);
-      // Price check, first two steps of the run.
-      tl.fromTo("#harga-img", { y: -440 * k }, { y: -500 * k, duration: 9, ease: "none" }, 19.8);
+      // Ledger: the 0.005 payment row, then the same transaction checked on Celo mainnet.
+      tl.set("#bayar-img", { y: -300 * k }, 12.4);
+      tl.fromTo("#bayar-ring", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.2);
+      tl.fromTo("#bayar-term", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 18.2);
       // Approval page on the phone.
-      tl.fromTo("#lulus-teks", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 29.3);
-      tl.fromTo("#lulus-img", { y: 0 }, { y: -170, duration: 6.5, ease: "power1.inOut" }, 29.6);
-      // Vault: stand-in notice, then sign-in step, then public check + notice written.
-      tl.fromTo("#peti-img", { y: -230 * k }, { y: -230 * k, duration: 0.01 }, 36.4);
-      tl.to("#peti-img", { y: -900 * k, duration: 1.4, ease: "power2.inOut" }, 41.0);
-      tl.to("#peti-img", { y: -1080 * k, duration: 1.2, ease: "power2.inOut" }, 46.6);
-      tl.to("#peti-img", { y: -1000 * k, duration: 4, ease: "none" }, 48.0);
-      // Ledger and proof page.
-      tl.fromTo("#lejar-img", { y: 0 }, { y: -150 * k, duration: 6, ease: "none" }, 52.6);
-      tl.fromTo("#bukti-img", { y: 0 }, { y: -560 * k, duration: 6, ease: "power1.inOut" }, 58.8);
-      // Repo commands, then end card.
-      tl.fromTo("#kod-repo", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 65.3);
-      tl.fromTo(["#kod-1", "#kod-2", "#kod-3"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.5 }, 66.0);
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 70.9);
-      tl.fromTo("#tutup-slogan", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 71.6);
-      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 72.4);
+      tl.fromTo("#lulus-teks", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 24.1);
+      tl.fromTo("#lulus-img", { y: 0 }, { y: -170, duration: 6.5, ease: "power1.inOut" }, 24.4);
+      // Blind session record (T4).
+      tl.fromTo("#peti-panel", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 31.7);
+      tl.fromTo("#peti-l1", { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "#eef3ea", duration: 0.3 }, 34.6);
+      tl.fromTo("#peti-l2", { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "#eef3ea", duration: 0.3 }, 37.4);
+      tl.fromTo("#peti-gloss", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 37.6);
+      // Public page check, the saved notice.
+      tl.fromTo("#semak-ring", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 44.5);
+      // Agent Vault refusal (T3), then the proof page row.
+      tl.fromTo("#had-panel", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 48.7);
+      tl.fromTo(["#had-l0", "#had-l1", "#had-l2", "#had-l3"], { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "#eef3ea", duration: 0.3, stagger: 0.7 }, 51.6);
+      tl.set("#had-img", { y: -1012 }, 48.6);
+      tl.fromTo("#had-browser", { y: 1100 }, { y: 0, duration: 0.8, ease: "expo.out" }, 56.4);
+      // Agent Vault hold, wallet unchanged.
+      tl.fromTo("#tahan-panel", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 58.9);
+      tl.fromTo(["#tahan-l1", "#tahan-l2"], { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "#eef3ea", duration: 0.3, stagger: 0.6 }, 60.4);
+      tl.fromTo("#tahan-gloss", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 63.2);
+      // One command checks every claim.
+      tl.fromTo("#sah-term", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 2.2, ease: "none" }, 67.4);
+      // End card.
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 73.7);
+      tl.fromTo("#tutup-slogan", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 74.4);
+      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 75.2);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
