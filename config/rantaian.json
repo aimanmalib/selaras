@@ -6,9 +6,9 @@
     "https://rpc.ankr.com/celo",
     "https://forno.celo.org"
   ],
-  "kod_atribusi": null,
+  "kod_atribusi": "celo_05213b7acbd4",
   "dompet_ejen": "0x78d8Eca58b17E25dE49a91595eDceb7edC026696",
-  "dompet_peti": null,
+  "dompet_peti": "0x9cd260db76009c6e63b3f95fc66919ed460ee1c2",
   "registri_identiti": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
   "id_ejen": null,
   "usdt_kontrak": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
