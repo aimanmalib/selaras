@@ -6,6 +6,7 @@ dist
 dalaman
 state
 docs
+!docs/proof
 test
 test-results
 playwright-report

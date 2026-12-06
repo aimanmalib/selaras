@@ -21,14 +21,14 @@ Ini entri untuk **Agents Open for Business** (Loops House × Celo), dalam **trek
 
 ## Bukti sekilas
 
-Setakat 5 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga buktinya wujud; tiada apa di sini ramalan.
+Setakat 6 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga buktinya wujud; tiada apa di sini ramalan.
 
 | Syarat trek | Bukti |
 |---|---|
-| T1: log masuk ke laman web biasa melalui Agent Vault | Belum direkod ([halaman bukti](https://selaras.sasateguh.com/ms/bukti)) |
+| T1: log masuk ke laman web biasa melalui Agent Vault | Direkod 6 Dis 2026 pada kedai contoh: log masuk dengan token peti dan menyimpan notis ([rekod sesi](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T2: bayaran x402 melalui fasilitator Celo, di mainnet | Belum direkod ([lejar, bayaran](https://selaras.sasateguh.com/ms/lejar?jenis=bayar)) |
 | T3: had belanja Agent Vault, dan apa berlaku bila had itu dicapai | Belum direkod ([peraturan belanja](https://selaras.sasateguh.com/ms/bukti#had)) |
-| T4: ejen tidak pernah melihat kata laluan atau nombor kad | Ujian kontrak: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts) |
+| T4: ejen tidak pernah melihat kata laluan atau nombor kad | Ujian kontrak: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); dalam sesi hidup skrin menjadi hitam selepas peti mengisi log masuk ([rekod](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: identiti ERC-8004 dari dompet ejen | Belum didaftar ([kad ejen](https://selaras.sasateguh.com/agent.json)) |
 | T6: pos X awam oleh ahli pasukan | Belum direkod |
 
@@ -154,7 +154,7 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 
 ## Nota jujur
 
-- Belum ada bayaran mainnet, identiti ejen atau perubahan laman yang direkod. Setiap baris "Bukti sekilas" kekal "Belum direkod"
+- Belum ada bayaran mainnet atau identiti ejen yang direkod, dan satu-satunya perubahan laman setakat ini ialah pada kedai contoh. Setiap baris "Bukti sekilas" kekal "Belum direkod"
   sehingga buktinya wujud.
 - Bayaran x402 dihantar oleh fasilitator, jadi ia tidak membawa tag atribusi kami; transaksi yang ejen hantar sendiri membawanya.
 - Selaras mengubah satu medan, notis kedai. Baris cuti bertarikh di laman dirancang tetapi tidak dibina sebelum beku kod, jadi

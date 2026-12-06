@@ -1,0 +1,27 @@
+{
+  "laman": "contoh",
+  "backend": "agentvault",
+  "mula": "2026-12-06T05:46:56.149Z",
+  "tamat": "2026-12-06T05:47:06.675Z",
+  "hos": [
+    "selaras.sasateguh.com"
+  ],
+  "isian": {
+    "token_log_masuk": 2,
+    "teks_biasa": 2
+  },
+  "buta": true,
+  "kod_ralat": null,
+  "tangkapan": {
+    "sebelum": {
+      "sha256": "206eeb8ebe8e228b48b05928e62d957c5e5e64198dec87ffa69776bd1d12d4d4",
+      "bait": 27423,
+      "hitam": false
+    },
+    "selepas": {
+      "sha256": "fb022bec987b5624934a99f2dd3f29dfe0d9765c03fe7ed602ca50d30646cde5",
+      "bait": 20888,
+      "hitam": true
+    }
+  }
+}

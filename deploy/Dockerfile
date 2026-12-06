@@ -18,6 +18,8 @@ COPY src/web/paparan ./src/web/paparan
 COPY public ./public
 COPY config ./config
 COPY locales ./locales
+# /bukti marks a row "Recorded" only when its proof file exists, so the proof folder ships with the server.
+COPY docs/proof ./docs/proof
 # state/contoh is a bind mount from the host; create the folder so the image also runs without it.
 RUN mkdir -p state/contoh && chown -R node:node state
 USER node
