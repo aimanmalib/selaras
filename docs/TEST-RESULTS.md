@@ -1,12 +1,12 @@
 # Test results
 
-Generated 2026-12-06 19:18 UTC by `node dist/cli.js test-results` from the ledger (`state/lejar/`) and the site adapter config.
+Generated 2026-12-06 21:39 UTC by `node dist/cli.js test-results` from the ledger (`state/lejar/`) and the site adapter config.
 Do not edit by hand: run the command again. Sandbox and testnet rows are left out of every figure; demo-shop rows are left
 out of the saving figures and the real-site change count, but a mainnet payment made for the demo shop is still counted.
 
 ## Unit tests
 
-320 passed, 0 failed, in 33 files (Vitest).
+332 passed, 0 failed, in 34 files (Vitest).
 
 ## Ledger
 

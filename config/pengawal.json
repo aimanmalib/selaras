@@ -1,0 +1,8 @@
+{
+  "url": "https://selaras.sasateguh.com",
+  "pemandu_dijangka": "agentvault",
+  "had_saat": 90,
+  "tinjau_ms_lalai": 2000,
+  "notify": "~/bin/notify.sh",
+  "tahap": "warn"
+}
