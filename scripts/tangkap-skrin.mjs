@@ -12,7 +12,6 @@ const set = [
   ['iphone13', webkit, { ...devices['iPhone 13'], colorScheme: 'light' }, ['utama', 'lejar', 'lejar-ms', 'lejar-testnet', 'bukti', 'cuba']],
   ['desktop', chromium, { viewport: { width: 1440, height: 900 }, colorScheme: 'light' }, ['utama', 'lejar', 'bukti', 'cuba']],
 ];
-let ranOnce = false;
 let bad = 0;
 for (const [tag, engine, ctxOpts, names] of set) {
   const browser = await engine.launch();
@@ -22,12 +21,8 @@ for (const [tag, engine, ctxOpts, names] of set) {
       const page = await ctx.newPage();
       if (name === 'cuba') {
         await page.goto(`${base}/cuba`, { waitUntil: 'networkidle' });
-        if (!ranOnce) {
-          await page.click('[data-cuba-butang]');
-          ranOnce = true;
-        } else {
-          await page.reload({ waitUntil: 'networkidle' });
-        }
+        // A run belongs to the browser that started it, so each device presses the button once.
+        await page.click('[data-cuba-butang]');
         await page.waitForFunction('!document.querySelector(\'[data-langkah][data-keadaan="jalan"], [data-langkah][data-keadaan="tunggu"]\')', null, { timeout: 120_000 }).catch(() => {});
       } else {
         await page.goto(base + pages.find((p) => p[0] === name)[1], { waitUntil: 'networkidle' });

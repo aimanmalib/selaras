@@ -319,7 +319,7 @@
   "cuba.status_failed": "Berhenti. Langkah merah menyatakan sebabnya.",
   "cuba.status_error": "Halaman terputus daripada larian. Muat semula dan cuba lagi.",
   "cuba.s_rule": "Ujian peraturan belanja",
-  "cuba.s_rule_p": "Ejen mencuba bacaan yang harganya melebihi peraturan setiap bayaran kad. Agent Vault patut menolaknya dan tiada wang dibelanjakan.",
+  "cuba.s_rule_p": "Bacaan yang harganya melebihi peraturan setiap bayaran kad. Langkah ini memaparkan penolakan Agent Vault sendiri bila lejar ada, dan menyatakannya bila tiada.",
   "cuba.notice_caption": "Notis yang larian ini tulis, dalam BM dan Inggeris",
   "cuba.see_shop": "Buka kedai contoh",
   "cuba.notice_paid": "Selaras menyemak Instagram kedai ini pada {masa}. Bacaan berbayar {hash} di Celo.",

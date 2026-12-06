@@ -319,7 +319,7 @@
   "cuba.status_failed": "Stopped. The step in red says why.",
   "cuba.status_error": "The page lost contact with the run. Reload and try again.",
   "cuba.s_rule": "Spending rule test",
-  "cuba.s_rule_p": "The agent tries a read priced above the card's per-payment rule. Agent Vault should refuse it and nothing is spent.",
+  "cuba.s_rule_p": "A read priced above the card's per-payment rule. This step shows Agent Vault's own refusal when the ledger has one, and says so when it does not.",
   "cuba.notice_caption": "Notice this run wrote, in Malay and English",
   "cuba.see_shop": "Open the demo shop",
   "cuba.notice_paid": "Selaras checked Instagram for this shop at {masa}. Paid read {hash} on Celo.",
