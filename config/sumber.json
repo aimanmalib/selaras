@@ -39,12 +39,11 @@
   ],
   "tempoh_pos_hari": 60,
   "uji_sandbox": {
-    "id": "x.posts.search",
-    "laluan": "/v1/social/x/posts/search",
-    "harga_maks": 0.004,
+    "id": "tiktok.profile",
+    "laluan": "/v1/social/tiktok/profile",
+    "harga_maks": 0.005,
     "input": {
-      "query": "celo",
-      "type": "latest"
+      "username": "tiktok"
     }
   },
   "bayaran_pertama": {

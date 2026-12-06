@@ -26,7 +26,8 @@ function bacaInput(fail: string | undefined): Record<string, unknown> {
   return v as Record<string, unknown>;
 }
 
-async function katalogHidup(url: string): Promise<(id: string) => Promise<boolean | null>> {
+/** Reads the live gateway catalogue once; an unreachable catalogue skips nothing. */
+export async function katalogHidup(url: string): Promise<(id: string) => Promise<boolean | null>> {
   try {
     const j = await fetch(url, { signal: AbortSignal.timeout(15_000) });
     return katalogDari(j.ok ? await j.text() : '');

@@ -21,7 +21,8 @@ import { loadTetapanAwal, loadWeb } from './web/web-config.js';
 import { akaunContoh, hidangkan } from './web/arahan.js';
 import { jalanSemua } from './ejen/jalan.js';
 import { arahanHidupContoh } from './peti/hidup-arahan.js';
-import { arahanBayarPertama, arahanTukar, arahanUkurHad } from './bayar/arahan.js';
+import { arahanBayarPertama, arahanTukar, arahanUkurHad, katalogHidup } from './bayar/arahan.js';
+import type { Katalog } from './bayar/sandaran.js';
 import { arahanKeputusan } from './lejar/keputusan-arahan.js';
 
 export function version(root = REPO_ROOT): string {
@@ -92,8 +93,9 @@ export async function daftarEjen(args: string[], root = REPO_ROOT): Promise<numb
  * `read-test --sandbox --user-id <id>` (posts) or `--username <name>` (profile), or `--smoke` (the
  * cheap `uji_sandbox` route from another provider, for when Instagram's provider is down): one paid read through the real payment path (buy sandbox, Celo
  * Sepolia test funds), one ledger line. Prints counts and the hash only, never captions (PRD K34).
+ * A route the live catalogue marks `available: false` is not called (the gateway answers 404 for it) and writes no line.
  */
-export async function bacaanUji(args: string[], root = REPO_ROOT): Promise<number> {
+export async function bacaanUji(args: string[], root = REPO_ROOT, katalog?: Katalog): Promise<number> {
   const nilai = (f: string): string | undefined => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
   const userId = nilai('--user-id');
   const username = nilai('--username');
@@ -110,6 +112,11 @@ export async function bacaanUji(args: string[], root = REPO_ROOT): Promise<numbe
   const sumber = asap && semua.uji_sandbox ? { ...semua, sumber: [semua.uji_sandbox] } : semua;
   const s = asap ? semua.uji_sandbox : semua.sumber.find((x) => x.peranan !== 'ujian-had' && x.laluan.includes(userId ? 'fetch-user-posts' : '/instagram/profile'));
   if (!s) throw new Error('no matching source in sumber.json');
+  const tersedia = await (katalog ?? (await katalogHidup(semua.bayaran_pertama?.katalog ?? `${semua.gerbang_buy}/v1/catalog`)))(s.id);
+  if (tersedia === false) {
+    console.log(JSON.stringify({ jenis: null, sumber: s.id, hash: null, kod: 'available_false' }));
+    return 1;
+  }
   const kini = new Date();
   const hariIni = baca(folder).filter((b) => b.laman === 'contoh' && b.masa.startsWith(kini.toISOString().slice(0, 10)));
   const k = await bacaBerbayar(
