@@ -344,5 +344,7 @@
   "cuba.busy": "Two runs are going already. Try again in a minute.",
   "home.cta_try": "Try one run",
   "home.film_h2": "See one run from start to finish",
-  "home.film_sub": "82 seconds on the real records: the paid read on Celo, the vault session that never shows the password, and the limit Agent Vault enforced."
+  "home.film_sub": "82 seconds on the real records: the paid read on Celo, the vault session that never shows the password, and the limit Agent Vault enforced.",
+  "home.film_play": "Play the demo video",
+  "home.film_pause": "Pause the demo video"
 }

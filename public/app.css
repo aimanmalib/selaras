@@ -103,7 +103,14 @@ td { padding: 16px 12px; border-bottom: 1px solid var(--line); vertical-align: m
 .pautan-wira a:hover { color: var(--accent); }
 .filem { padding: var(--section) 0; border-top: 1px solid var(--line); display: grid; gap: calc(var(--u) * 2); }
 .filem-sub { color: var(--muted); max-width: 60ch; }
-.filem video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: calc(var(--u) * 2); border-radius: 12px; border: 1px solid var(--line); background: var(--ink); }
+.filem-bingkai { position: relative; margin-top: calc(var(--u) * 2); min-width: 0; }
+.filem video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--line); background: var(--ink); cursor: pointer; }
+/* Our own play control: WebKit's native controls inject a <style> that the page policy (style-src 'self') refuses. */
+.filem-main { position: absolute; left: clamp(10px, 2.5vw, 24px); bottom: clamp(10px, 2.5vw, 24px); width: clamp(48px, 9vw, 72px); height: clamp(48px, 9vw, 72px); display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); box-shadow: 0 6px 18px var(--shadow); transition: background-color .2s ease-out, transform .2s ease-out; }
+.filem-main svg { margin-left: 3px; }
+.filem-main:hover { background: var(--accent); transform: scale(1.06); }
+.filem-bingkai[data-main] .filem-main { opacity: 0; pointer-events: none; }
+.filem-bingkai[data-main] .filem-main:focus-visible { opacity: 1; pointer-events: auto; }
 .jalur { padding: var(--section) 0; border-top: 1px solid var(--line); }
 .jalur-kepala { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
 .jalur-kepala a { display: inline-flex; align-items: center; min-height: 44px; }

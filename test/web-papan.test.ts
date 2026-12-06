@@ -304,7 +304,10 @@ describe('home page judge sections (JB5)', () => {
     app = binaApp(k);
     for (const laluan of ['/', '/ms']) {
       const r = await app.inject(laluan);
-      expect(r.body).toContain(`<video controls playsinline preload="none"`);
+      expect(r.body).toContain(`<video playsinline preload="none"`);
+      // WebKit's native control bar injects a <style> that style-src 'self' refuses, so the page draws its own button.
+      expect(r.body).not.toMatch(/<video[^>]*\scontrols/);
+      expect(r.body).toContain(`class="filem-main" href="${url}" data-filem-main`);
       expect(r.body).toContain(`src="${url}"`);
       expect(r.body).toContain('href="#filem" data-video');
       expect(r.headers['content-security-policy']).toContain("media-src 'self' https://cdn.jsdelivr.net");

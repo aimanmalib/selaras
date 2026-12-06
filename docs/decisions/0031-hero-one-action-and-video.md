@@ -21,6 +21,8 @@ like something a shop would pin on its site. JURI-P2 §8 also reported CSP `styl
   invented. Both stay under the 140-character slot limit.
 - CSP errors: measured again in WebKit iPhone 13 on `/`, `/ms`, `/lejar`, `/bukti`, `/cuba` (with one run) and `/contoh`,
   with a `securitypolicyviolation` listener: 0 before and after this change, so nothing is changed for them.
+  Correction: this was measured without scrolling to the film. The native video controls add one error per page;
+  see [0032](0032-film-own-play-button.md).
 
 ## Rollback
 

@@ -48,7 +48,10 @@
   <% if (it.video && it.videoFail) { %><section class="filem" id="filem" aria-labelledby="filem-h">
     <h2 id="filem-h"><%= t('home.film_h2') %></h2>
     <p class="filem-sub"><%= t('home.film_sub') %></p>
-    <video controls playsinline preload="none" poster="<%= it.aset('/brand/video-poster.jpg') %>" src="<%= it.video %>" width="1920" height="1080"><a href="<%= it.video %>"><%= t('home.video_link') %></a></video>
+    <div class="filem-bingkai">
+      <video playsinline preload="none" poster="<%= it.aset('/brand/video-poster.jpg') %>" src="<%= it.video %>" width="1920" height="1080" data-filem></video>
+      <a class="filem-main" href="<%= it.video %>" data-filem-main data-main="<%= t('home.film_play') %>" data-jeda="<%= t('home.film_pause') %>" aria-label="<%= t('home.film_play') %>"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a>
+    </div>
   </section>
 
   <% } %>  <section class="jalur" id="bukti" aria-labelledby="jalur-h">

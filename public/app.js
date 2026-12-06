@@ -89,3 +89,21 @@
     }).catch(function () { say("ralat"); btn.disabled = false; });
   });
 })();
+// Demo film: play/pause from our own button. No native controls, because WebKit's control bar injects a <style>
+// that the page policy refuses. Without script the button is a plain link to the video file.
+(function () {
+  "use strict";
+  var v = document.querySelector("[data-filem]"), b = document.querySelector("[data-filem-main]");
+  if (!v || !b) return;
+  var box = b.parentNode;
+  function set(on) {
+    if (on) box.setAttribute("data-main", ""); else box.removeAttribute("data-main");
+    b.setAttribute("aria-label", b.getAttribute(on ? "data-jeda" : "data-main"));
+  }
+  function toggle(e) { if (e) e.preventDefault(); if (v.paused || v.ended) v.play(); else v.pause(); }
+  b.addEventListener("click", toggle);
+  v.addEventListener("click", function () { toggle(); });
+  v.addEventListener("play", function () { set(true); });
+  v.addEventListener("pause", function () { set(false); });
+  v.addEventListener("ended", function () { set(false); });
+})();
