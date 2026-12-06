@@ -1,9 +1,11 @@
 // Spending-rule measurement (decision 0018, REDTEAM R5). The track's condition is met only by a refusal Agent Vault
 // itself sends, so this tool sends ONE wallet-A payment for the route kept above the card's per-payment rule, straight
 // to the proxy — our own budget guard is deliberately not in the path, because a refusal from our code is not proof.
-// It records the proxy's answer exactly as it arrived (status + raw text) under docs/proof/had/. A record is marked
-// proof only when Agent Vault answered with one of its card-control codes; anything else is kept, marked not-proof.
+// A refusal (or any answer that carries no third-party data) is recorded exactly as it arrived under docs/proof/had/.
+// A paid answer carries the seller's data (other people's posts), so only its payment fields and the sha256 of the
+// raw body are kept (JURI-P2 JC3). A record is marked proof only when Agent Vault answered with a card-control code.
 // `--kering` (the default until the live switch is set) reads the free 402 quote and prints the plan; no payment.
+import { createHash } from 'node:crypto';
 import type { Bajet, Sumber } from '../config.js';
 import { bayarA, type Ambil } from './dompet-a.js';
 import type { HasilBayar } from './hasil.js';
@@ -28,9 +30,36 @@ export interface RekodHad {
   had_per_bayaran: number;
   kod: string | null;
   status_http: number | null;
-  /** The proxy's answer exactly as received. Agent Vault never echoes the API key. */
+  /** The proxy's answer exactly as received, for answers with no third-party data. Agent Vault never echoes the API key. */
   badan_mentah: string | null;
+  /** For a paid answer: payment fields only, plus the sha256 of the raw body that was not kept. */
+  dibayar?: RingkasanBayar;
   catatan: string;
+}
+
+export interface RingkasanBayar {
+  outcome: string | null;
+  txHash: string | null;
+  amount: string | null;
+  capability: string | null;
+  /** sha256 (hex) of the proxy's raw answer text. */
+  sha256: string;
+}
+
+const teksAtauNull = (v: unknown): string | null => (v === undefined || v === null ? null : String(v));
+
+/** Keeps the payment fields of a paid answer and drops the seller's data. The inner body may be truncated JSON. */
+export function ringkasBayar(teks: string): RingkasanBayar {
+  const sha256 = createHash('sha256').update(teks, 'utf8').digest('hex');
+  let v: Record<string, unknown> = {};
+  try {
+    const j: unknown = JSON.parse(teks);
+    if (j && typeof j === 'object') v = j as Record<string, unknown>;
+  } catch {
+    /* not JSON: only the hash is kept */
+  }
+  const dalam = typeof v.body === 'string' ? /"capability"\s*:\s*"([^"]{1,200})"/.exec(v.body) : null;
+  return { outcome: teksAtauNull(v.outcome), txHash: teksAtauNull(v.txHash), amount: teksAtauNull(v.amount), capability: dalam?.[1] ?? null, sha256 };
 }
 
 export function sumberUjianHad(s: Sumber): Sumber['sumber'][number] {
@@ -63,7 +92,10 @@ export function ambilRakam(ambil: Ambil): { ambil: Ambil; terakhir: () => { stat
 export function rekodHad(p: RancanganHad, h: HasilBayar, mentah: { status: number; teks: string } | null, kini: Date): RekodHad {
   const asas = { masa: kini.toISOString(), asal: 'agent-vault' as const, sumber: p.sumber, harga: p.harga, had_per_bayaran: p.had_per_bayaran, status_http: mentah?.status ?? null, badan_mentah: mentah?.teks ?? null };
   if (h.jenis === 'ditolak-had') return { ...asas, bukti: true, kod: h.kod, catatan: 'Agent Vault refused under its card controls' };
-  if (h.jenis === 'bayar') return { ...asas, bukti: false, kod: null, catatan: 'Agent Vault paid: the configured rule was not enforced' };
+  if (h.jenis === 'bayar') {
+    const dibayar = mentah ? ringkasBayar(mentah.teks) : undefined;
+    return { ...asas, badan_mentah: null, ...(dibayar ? { dibayar } : {}), bukti: false, kod: null, catatan: 'Agent Vault paid: the configured rule was not enforced' };
+  }
   if (h.jenis === 'menunggu-pemilik') return { ...asas, bukti: false, kod: 'menunggu-pemilik', catatan: 'Agent Vault asked the owner to approve' };
   return { ...asas, bukti: false, kod: h.kod, catatan: 'Agent Vault answered with an error that is not a card control' };
 }

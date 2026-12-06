@@ -27,7 +27,7 @@ Setakat 6 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga bu
 |---|---|
 | T1: log masuk ke laman web biasa melalui Agent Vault | Direkod 6 Dis 2026 pada kedai contoh: log masuk dengan token peti dan menyimpan notis ([rekod sesi](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T2: bayaran x402 melalui fasilitator Celo, di mainnet | Direkod 6 Dis 2026: USD 0.005 USDT dari dompet ejen Agent Vault untuk satu bacaan Instagram, diselesaikan fasilitator x402 Celo ([0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82)); `npm run verify` PASS |
-| T3: had perbelanjaan Agent Vault, dan apa berlaku bila ia dicapai | Diukur 6 Dis 2026, dan ia **tidak** menolak: kad ditetapkan USD 0.006 sebayaran, papan pemuka memaparkannya sebagai "Up to $0.01", dan bacaan USD 0.007 lulus ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), jawapan mentah dalam [docs/proof/had/](docs/proof/had/)). Had mingguan 0.25 dan bulanan 1.00 ditetapkan; belum ada penolakan direkod |
+| T3: had perbelanjaan Agent Vault, dan apa berlaku bila ia dicapai | Diukur 6 Dis 2026, dan ia **tidak** menolak: kad ditetapkan USD 0.006 sebayaran, papan pemuka memaparkannya sebagai "Up to $0.01", dan bacaan USD 0.007 lulus ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), rekod bayaran dalam [docs/proof/had/](docs/proof/had/)). Had mingguan 0.25 dan bulanan 1.00 ditetapkan; belum ada penolakan direkod |
 | T4: ejen tidak pernah melihat kata laluan atau nombor kad | Ujian kontrak: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); dalam sesi hidup skrin menjadi hitam selepas peti mengisi log masuk ([rekod](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: identiti ERC-8004 dari dompet ejen | Ejen #10279, didaftar 6 Dis 2026 dari dompet ejen dengan tag atribusi ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
 | T6: pos X awam oleh ahli pasukan | Belum direkod |
@@ -167,8 +167,8 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 
 ## Ujian
 
-Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 288 ujian unit lulus
-dalam 30 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
+Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 296 ujian unit lulus
+dalam 31 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
 dan sandarannya, lejar, serta larian cuba. Fail yang sama memegang tiga angka penjimatan (masa dari pos ke laman, langkah yang
 tidak lagi dibuat dengan tangan, hari laman terlepas sesuatu perubahan); angka tanpa data lejar bertulis "Not yet measured".
 Ujian pelayar (Playwright) berjalan dalam GitHub Actions pada setiap push.

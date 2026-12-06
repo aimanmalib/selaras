@@ -1,5 +1,6 @@
 // First payment with route fallback, the funds check and the spending-rule measurement (decision 0018).
 // Fakes only: the gateway, the buy CLI, the chain reads and the Agent Vault proxy never leave the process.
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { checkSumber, loadSumber } from '../src/config.js';
 import type { Ambil } from '../src/bayar/dompet-a.js';
@@ -144,6 +145,14 @@ describe('spending-rule measurement', () => {
   it('never marks a payment, an approval request or another error as proof', async () => {
     const dibayar = await ukurHad(bajet, p, av, proksi(200, '{"ok":true,"outcome":"paid","txHash":"0x01"}'), { badan: '{}', kunci: 'ukur-r-had-20261204-1', kini: KINI });
     expect(dibayar.bukti).toBe(false);
+  });
+
+  it('keeps only payment fields and a hash of a paid answer, never the seller data (JC3)', async () => {
+    const teks = JSON.stringify({ ok: true, outcome: 'paid', txHash: '0x02', amount: '0.007', body: '{"capability":"r.had","data":{"items":[{"caption":"orang lain","display_url":"https://scontent.cdninstagram.com/x.jpg"}]', truncated: true });
+    const r = await ukurHad(bajet, p, av, proksi(200, teks), { badan: '{}', kunci: 'ukur-r-had-20261204-1', kini: KINI });
+    expect(r.badan_mentah).toBeNull();
+    expect(r.dibayar).toEqual({ outcome: 'paid', txHash: '0x02', amount: '0.007', capability: 'r.had', sha256: createHash('sha256').update(teks).digest('hex') });
+    expect(JSON.stringify(r)).not.toMatch(/caption|cdninstagram|display_url/);
     const ralat = await ukurHad(bajet, p, av, proksi(500, '{"ok":false,"code":"server_draining"}'), { badan: '{}', kunci: 'ukur-r-had-20261204-1', kini: KINI });
     expect(ralat).toMatchObject({ bukti: false, kod: 'server_draining' });
     expect(rekodHad(p, { jenis: 'menunggu-pemilik', dompet: 'A', idKelulusan: null, tamat: null }, null, KINI).bukti).toBe(false);

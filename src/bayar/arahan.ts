@@ -74,7 +74,7 @@ export async function arahanBayarPertama(args: readonly string[], env: NodeJS.Pr
   return h.akhir?.baris.jenis === 'bayar' ? 0 : 1;
 }
 
-/** `ukur-had [--kering] [--input <file>]`: one wallet-A call above the per-payment rule; the raw answer goes to docs/proof/had/. */
+/** `ukur-had [--kering] [--input <file>]`: one wallet-A call above the per-payment rule; the answer (payment fields only when paid) goes to docs/proof/had/. */
 export async function arahanUkurHad(args: readonly string[], env: NodeJS.ProcessEnv = process.env, root = REPO_ROOT): Promise<number> {
   const kering = args.includes('--kering') || env.SELARAS_HIDUP !== '1';
   const [bajet, sumber, rantaian] = [loadBajet(root), loadSumber(root), loadRantaian(root)];

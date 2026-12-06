@@ -103,7 +103,7 @@ export function markdownKeputusan(i: InputKeputusan): string {
     `- payments refused by the Agent Vault spending limit: ${had}`,
     `- verified changes on a real site: ${i.baris.filter((b) => benar(b, i.lamanContoh) && b.jenis === 'sah').length}`,
     '',
-    'Spending-limit test payments are not paid reads: their raw answers are in `docs/proof/had/` and their hashes in',
+    'Spending-limit test payments are not paid reads: their records (payment fields and a body hash) are in `docs/proof/had/` and their hashes in',
     '`docs/proof/rantaian.json`, which `npm run verify` checks on chain.',
     '',
     '## 1. From the Instagram post to the website',

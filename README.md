@@ -27,7 +27,7 @@ As of 6 December 2026. A row says "Not yet recorded" until its proof exists; not
 |---|---|
 | T1: signs in to a regular website through Agent Vault | Recorded 6 Dec 2026 on the sample shop: signed in with vault tokens and saved the notice ([session record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T2: x402 payment through Celo's facilitator, on mainnet | Recorded 6 Dec 2026: USD 0.005 USDT from the Agent Vault agent wallet for one Instagram read, settled by Celo's x402 facilitator ([0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82)); `npm run verify` PASS |
-| T3: an Agent Vault spending limit, and what happens when it is hit | Measured 6 Dec 2026, and it did **not** refuse: the card was set to USD 0.006 per payment, the dashboard shows that cap as "Up to $0.01", and a USD 0.007 read went through ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), raw answer in [docs/proof/had/](docs/proof/had/)). Weekly 0.25 and monthly 1.00 caps are set; no refusal recorded yet |
+| T3: an Agent Vault spending limit, and what happens when it is hit | Measured 6 Dec 2026, and it did **not** refuse: the card was set to USD 0.006 per payment, the dashboard shows that cap as "Up to $0.01", and a USD 0.007 read went through ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), payment record in [docs/proof/had/](docs/proof/had/)). Weekly 0.25 and monthly 1.00 caps are set; no refusal recorded yet |
 | T4: the agent never sees the password or the card number | Contract test: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); in the live session the screen went black after the vault filled the sign-in ([record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: ERC-8004 identity from the agent's wallet | Agent #10279, registered 6 Dec 2026 from the agent wallet with the attribution tag ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
 | T6: public X post by a team member | Not yet recorded |
@@ -165,8 +165,8 @@ Vault, and the agent works with tokens.
 
 ## Tests
 
-From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 288 unit tests
-pass in 30 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
+From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 296 unit tests
+pass in 31 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
 driver, payments and their fallbacks, the ledger, and the try-it run. The same file holds the three figures for the saving (time
 from post to website, steps a person no longer does, days the website missed a change); figures without ledger data say "Not yet
 measured". Browser tests (Playwright) run in GitHub Actions on every push.

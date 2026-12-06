@@ -6,7 +6,7 @@ out of the saving figures and the real-site change count, but a mainnet payment 
 
 ## Unit tests
 
-288 passed, 0 failed, in 30 files (Vitest).
+296 passed, 0 failed, in 31 files (Vitest).
 
 ## Ledger
 
@@ -14,7 +14,7 @@ out of the saving figures and the real-site change count, but a mainnet payment 
 - payments refused by the Agent Vault spending limit: 0
 - verified changes on a real site: 0
 
-Spending-limit test payments are not paid reads: their raw answers are in `docs/proof/had/` and their hashes in
+Spending-limit test payments are not paid reads: their records (payment fields and a body hash) are in `docs/proof/had/` and their hashes in
 `docs/proof/rantaian.json`, which `npm run verify` checks on chain.
 
 ## 1. From the Instagram post to the website
