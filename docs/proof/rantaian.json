@@ -4,6 +4,23 @@
       "hash": "0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78",
       "jenis": "daftar",
       "dompet": "ejen"
+    },
+    {
+      "hash": "0x27dc70b87ebf8b79799e63ccb6fd43826b196d5484ab26f883f013dcf557dd5b",
+      "jenis": "tukar",
+      "dompet": "ejen"
+    },
+    {
+      "hash": "0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82",
+      "jenis": "bayar",
+      "dompet": "A",
+      "jumlah": "0.005"
+    },
+    {
+      "hash": "0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec",
+      "jenis": "bayar",
+      "dompet": "A",
+      "jumlah": "0.007"
     }
   ]
 }

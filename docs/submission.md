@@ -5,7 +5,7 @@ reads it and decides what is submitted. Every figure comes from the public ledge
 sentence whose figure is not recorded yet is left out, not softened. Slots marked `<<owner: …>>` are filled once the owner has
 done that step.
 
-Status on 6 December 2026: no outside user, and nothing has run on Celo mainnet yet. The text says so.
+Status on 6 December 2026: no outside user. On Celo mainnet: ERC-8004 agent #10279, one CELO→USDT swap and two x402 reads paid from the Agent Vault wallet. The text says exactly that.
 
 ## Tagline
 
@@ -34,6 +34,9 @@ Before, handing this job to an agent meant handing it the admin password. Now th
 Track requirements
 
 - Website signed in to through Agent Vault: the demo shop at https://selaras.sasateguh.com/contoh, on its own admin sign-in page. Session record: https://github.com/aimanmalib/selaras/blob/main/docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json
+- x402 payment through Celo's facilitator from the Agent Vault agent wallet: https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82 (USD 0.005 USDT, one Instagram read; npm run verify PASS)
+- Spending rule and what happened at the limit: the agent card is set to USD 0.006 per payment, 0.25 a week, 1.00 a month. When I tested a USD 0.007 read on purpose, Agent Vault let it through: its dashboard shows the per-payment cap as "Up to $0.01", so a cap below one cent is rounded up. Record: https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec and https://github.com/aimanmalib/selaras/tree/main/docs/proof/had
+- ERC-8004 identity: agent #10279, registered from the agent wallet with the attribution tag: https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78
 - The agent never sees the password: the same session record shows the vault filled the sign-in and the agent's screen went black after it. Contract test: https://github.com/aimanmalib/selaras/blob/main/test/tiada-rahsia.test.ts
 
 Wallets
@@ -42,7 +45,7 @@ The agent wallet is 0x78d8Eca58b17E25dE49a91595eDceb7edC026696. Every transactio
 
 Honest notes
 
-There is no outside user yet. I am the only user. No payment has run on Celo mainnet yet, and the agent has no ERC-8004 identity yet: the agent wallet has sent no transaction, and the public ledger shows no mainnet row (https://selaras.sasateguh.com/lejar).
+There is no outside user yet. I am the only user. Mainnet activity is small and all of it is mine: one identity registration, one swap to fund the wallets, and two paid reads (one of them the limit test above). Every transaction is checked by npm run verify against Celo mainnet.
 
 Try it
 
@@ -53,10 +56,14 @@ Built by me with an AI coding agent (Claude Code). All code was written during t
 
 ## X post
 
-The owner posts this from their own account, with the demo clip attached. X counts the link as 23 characters.
+Scheduled from @aimanmalib_ for Sunday 6 December 2026, 8:30 PM Malaysia time, with the demo clip attached (the owner asked the machine to post it). X counts the link as 23 characters.
 
 ```text
-Shop websites fall behind what the shop posts on Instagram. I built Selaras: an agent that pays per read over x402 on @Celo and updates the site by signing in through @selfxyz Agent Vault. It never sees the password. Demo clip below. github.com/aimanmalib/selaras
+Shop websites go stale while the shop posts on Instagram.
+
+So I built Selaras: an agent that reads the shop's posts, priced per read over x402 on @Celo, and updates the site by signing in through @selfxyz Agent Vault. It never sees the password.
+
+github.com/aimanmalib/selaras
 ```
 
 ## Other form fields
@@ -66,9 +73,9 @@ Shop websites fall behind what the shop posts on Instagram. I built Selaras: an 
 | Name | Selaras |
 | Repository URL | https://github.com/aimanmalib/selaras |
 | Demo URL | https://selaras.sasateguh.com |
-| Walkthrough video URL | `<<owner: YouTube link>>` (file: `video/demo.mp4`, 80 seconds) |
+| Walkthrough video URL | https://youtu.be/LwGudyo36kE (unlisted, 80 seconds, narration is an AI clone of the owner's voice) |
 | Public X post | `<<owner: link to the post>>` |
 | Founder handle on X | @aimanmalib_ |
 | Website for the Agent Vault sign-in | https://selaras.sasateguh.com/contoh |
 | Agent wallet | 0x78d8Eca58b17E25dE49a91595eDceb7edC026696 |
-| Prize wallet (CELO) | `<<owner: a wallet the owner holds the key to>>` |
+| Prize wallet (CELO) | 0x0972De2881129a1e4CC1DeF952ce7c5Fda4ED4B7 (owner's choice, 6 Dec) |

@@ -26,10 +26,10 @@ As of 6 December 2026. A row says "Not yet recorded" until its proof exists; not
 | Track requirement | Proof |
 |---|---|
 | T1: signs in to a regular website through Agent Vault | Recorded 6 Dec 2026 on the sample shop: signed in with vault tokens and saved the notice ([session record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
-| T2: x402 payment through Celo's facilitator, on mainnet | Not yet recorded ([ledger, payments](https://selaras.sasateguh.com/lejar?jenis=bayar)) |
-| T3: an Agent Vault spending limit, and what happens when it is hit | Not yet recorded ([spending rule](https://selaras.sasateguh.com/bukti#had)) |
+| T2: x402 payment through Celo's facilitator, on mainnet | Recorded 6 Dec 2026: USD 0.005 USDT from the Agent Vault agent wallet for one Instagram read, settled by Celo's x402 facilitator ([0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82)); `npm run verify` PASS |
+| T3: an Agent Vault spending limit, and what happens when it is hit | Measured 6 Dec 2026, and it did **not** refuse: the card was set to USD 0.006 per payment, the dashboard shows that cap as "Up to $0.01", and a USD 0.007 read went through ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), raw answer in [docs/proof/had/](docs/proof/had/)). Weekly 0.25 and monthly 1.00 caps are set; no refusal recorded yet |
 | T4: the agent never sees the password or the card number | Contract test: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); in the live session the screen went black after the vault filled the sign-in ([record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
-| T5: ERC-8004 identity from the agent's wallet | Not yet registered ([agent card](https://selaras.sasateguh.com/agent.json)) |
+| T5: ERC-8004 identity from the agent's wallet | Agent #10279, registered 6 Dec 2026 from the agent wallet with the attribution tag ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
 | T6: public X post by a team member | Not yet recorded |
 
 `npm run verify` checks these rows against Celo mainnet itself: it prints `PASS`, `FAIL` or `PENDING` for the identity and for every
@@ -152,7 +152,7 @@ Vault, and the agent works with tokens.
 
 ## Honest notes
 
-- No mainnet payment or agent identity has been recorded yet, and the only website change so far is on the sample shop. Each row of "Evidence at a glance" stays "Not yet
+- Mainnet so far: one ERC-8004 registration, one CELO→USDT swap, and two x402 reads paid from the Agent Vault wallet (see Evidence). The only website change so far is on the sample shop. Each row of "Evidence at a glance" stays "Not yet
   recorded" until its proof exists.
 - x402 payments are sent by the facilitator, so they do not carry our attribution tag; the transactions the agent sends itself do.
 - Selaras changes one field, the shop notice. A dated closure row on the website was planned but not built before code freeze,
