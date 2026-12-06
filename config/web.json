@@ -73,7 +73,7 @@
       "celo-sepolia": "https://celo-sepolia.blockscout.com/tx/"
     },
     "rangkaian_lalai": "mainnet",
-    "video_url": "https://youtu.be/NalK422cZbg",
+    "video_url": "https://cdn.jsdelivr.net/gh/aimanmalib/selaras@9f5ec1d101cee2a6c281160a49e92e65f809ed6d/video/demo.mp4",
     "utama": {
       "jenis": ["bayar", "ditolak-had", "ubah", "sah", "resit"],
       "maks": 6

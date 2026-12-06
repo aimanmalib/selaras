@@ -110,7 +110,7 @@ github.com/aimanmalib/selaras
 | Name | Selaras |
 | Repository URL | https://github.com/aimanmalib/selaras |
 | Demo URL | https://selaras.sasateguh.com |
-| Walkthrough video URL | https://youtu.be/NalK422cZbg (unlisted, 80 seconds, narration is an AI clone of the owner's voice) |
+| Walkthrough video URL | https://cdn.jsdelivr.net/gh/aimanmalib/selaras@9f5ec1d101cee2a6c281160a49e92e65f809ed6d/video/demo.mp4 (82 seconds; Agent Vault's refusal from 0:48, the blind sign-in record from 0:31; narration is an AI clone of the owner's voice) |
 | Public X post | https://x.com/aimanmalib_/status/2129553945974673600 |
 | Founder handle on X | @aimanmalib_ |
 | Website for the Agent Vault sign-in | https://selaras.sasateguh.com/contoh |
