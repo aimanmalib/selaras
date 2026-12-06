@@ -4,6 +4,12 @@ All notable changes to Selaras are listed here. Dates are UTC.
 
 ## Unreleased
 
+### Changed
+
+- 2026-12-06: the live demo at https://selaras.sasateguh.com now runs 1.0.0 with the later README fixes: the logo and
+  favicon load, `/lejar` opens on mainnet rows, `/cuba` takes a run with the fake vault driver, and the home page shows
+  the T1 to T6 proof strip.
+
 ## 1.0.0 (2026-12-05)
 
 ### Added
