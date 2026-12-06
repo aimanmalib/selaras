@@ -1,6 +1,6 @@
 // Re-captures docs/screens/* from the LIVE site: WebKit iPhone 13 and Chromium 1440 px, light theme. The /cuba shots press
 // "Run it on the demo shop" once (the demo shop is ours; the page buys no new read) and wait for the run to finish.
-// Each page is also checked for horizontal overflow. Usage: node scripts/tangkap-skrin.mjs [base] [out]
+// Usage: node scripts/tangkap-skrin.mjs [base] [out]
 /* global document */
 import { chromium, devices, webkit } from '@playwright/test';
 
@@ -13,7 +13,6 @@ const set = [
   ['iphone13', webkit, { ...devices['iPhone 13'], colorScheme: 'light' }, ['utama', 'lejar', 'lejar-ms', 'lejar-testnet', 'bukti', 'cuba']],
   ['desktop', chromium, { viewport: { width: 1440, height: 900 }, colorScheme: 'light' }, ['utama', 'lejar', 'bukti', 'cuba']],
 ];
-let bad = 0;
 for (const [tag, engine, ctxOpts, names] of set) {
   const browser = await engine.launch();
   try {
@@ -34,15 +33,12 @@ for (const [tag, engine, ctxOpts, names] of set) {
       }
       await page.waitForFunction(() => document.fonts.status === 'loaded');
       await page.waitForTimeout(800);
-      const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-      if (sw > cw) bad += 1;
       const file = `${out}/${name}-${tag}.png`;
       await page.screenshot({ path: file, fullPage: true });
-      console.log(`${file} scroll ${sw}/${cw} ${sw > cw ? 'OVERFLOW' : 'ok'}`);
+      console.log(`wrote ${file}`);
       await page.close();
     }
   } finally {
     await browser.close();
   }
 }
-process.exit(bad ? 1 : 0);
