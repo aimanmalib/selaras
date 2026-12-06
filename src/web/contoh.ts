@@ -49,10 +49,14 @@ export function daftarContoh(app: FastifyInstance, k: Konteks): void {
 
   app.post('/contoh/admin/login', async (req, reply) => {
     const lang = bahasa(req);
-    if (!k.hadMasuk.cuba(ipDari(k, req))) return halamanMasuk(reply, lang, 429, 'contoh.login.too_many');
+    const ip = ipDari(k, req);
+    if (k.hadMasuk.tersekat(ip)) return halamanMasuk(reply, lang, 429, 'contoh.login.too_many');
     const b = badan(req);
     const token = await k.stor.masuk(String(b.email ?? ''), String(b.password ?? ''));
-    if (!token) return halamanMasuk(reply, lang, 401, 'contoh.login.wrong');
+    if (!token) {
+      k.hadMasuk.catat(ip);
+      return halamanMasuk(reply, lang, 401, 'contoh.login.wrong');
+    }
     return reply
       .header('set-cookie', kuki(token, k.web.contoh.sesi_jam * 3600))
       .redirect(`/contoh/admin${akhiran(lang)}`, 303);

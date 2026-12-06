@@ -26,6 +26,14 @@ MEMORY="${SELARAS_MEMORY:-384m}"
 HEALTH_WAIT_S="${HEALTH_WAIT_S:-90}"
 PUBLIC_TRIES="${PUBLIC_TRIES:-6}"     # a fresh route needs >= 3 x 10 s before it counts as failed
 KEEP_TAGS="${KEEP_TAGS:-3}"
+# With an Agent Vault key on this host, /cuba runs through the real vault (decision 0023): the image gets the SDK and
+# the live container gets the key file as its environment. The key never enters the image, the repo or the logs.
+AV_ENV="${SELARAS_AV_ENV:-$HOME/.config/selaras/av.env}"
+AV_BUILD=() AV_RUN=()
+if [ -r "$AV_ENV" ]; then
+  AV_BUILD=(--build-arg AV_SDK=1 ${AV_SDK_SHA256:+--build-arg "AV_SDK_SHA256=$AV_SDK_SHA256"})
+  AV_RUN=(--env-file "$AV_ENV" -e SELARAS_CUBA_PEMANDU=agentvault)
+fi
 LABELS=(--label sasateguh.projek=selaras --label entri=2026-agents-open-for-business --label entri.tamat=2027-01-15)
 
 fail() { echo "deploy FAILED: $*" >&2; exit 1; }
@@ -78,7 +86,7 @@ probe() {  # $1 = tag; run without a network, check it answers before anything i
 run_container() {  # $1 = tag
   docker rm -fv "$NAME" >/dev/null 2>&1 || true
   docker run -d --name "$NAME" --network coolify --restart unless-stopped --cpus "$CPUS" --memory "$MEMORY" \
-    "${RUN_FS[@]}" "${MOUNTS[@]}" "${LABELS[@]}" --label "sasateguh.tag=$1" "$NAME:$1" >/dev/null
+    "${RUN_FS[@]}" "${MOUNTS[@]}" "${AV_RUN[@]}" "${LABELS[@]}" --label "sasateguh.tag=$1" "$NAME:$1" >/dev/null
 }
 
 verify_public() {
@@ -137,7 +145,7 @@ deploy() {
   mkdir -p "$STATE_DIR/contoh" "$STATE_DIR/lejar" "$STATE_DIR/kelulusan"
 
   step "building $NAME:$tag from git archive HEAD (free ${free} GB)"
-  git archive --format=tar HEAD | "$HOME/bin/bina-imej.sh" -f deploy/Dockerfile -t "$NAME:$tag" - || fail "image build"
+  git archive --format=tar HEAD | "$HOME/bin/bina-imej.sh" "${AV_BUILD[@]}" -f deploy/Dockerfile -t "$NAME:$tag" - || fail "image build"
 
   step "probing $NAME:$tag without a network"
   probe "$tag" || fail "new image did not become healthy; live container untouched"

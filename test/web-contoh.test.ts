@@ -188,6 +188,16 @@ describe('demo shop', () => {
     expect((await cuba('172.18.0.2', lewatCf('192.0.2.50'))).statusCode).toBe(429);
     expect((await cuba('172.18.0.2', lewatCf('192.0.2.51'))).statusCode).toBe(401);
   });
+
+  it('does not count successful sign-ins: the vault signs in from one proxy address for every run', { timeout: 60_000 }, async () => {
+    const maks = k.web.contoh.had_log_masuk.cubaan;
+    for (let i = 0; i <= maks + 1; i++) expect(await masuk('198.51.100.40')).toContain('=');
+    const salah = () =>
+      app.inject({ method: 'POST', url: '/contoh/admin/login', remoteAddress: '198.51.100.40', ...borang({ email: EMEL, password: 'no' }) });
+    for (let i = 0; i < maks; i++) expect((await salah()).statusCode).toBe(401);
+    const r = await app.inject({ method: 'POST', url: '/contoh/admin/login', remoteAddress: '198.51.100.40', ...borang({ email: EMEL, password: KATA }) });
+    expect(r.statusCode).toBe(429);
+  });
 });
 
 describe('admin form reader', () => {

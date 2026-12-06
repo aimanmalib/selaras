@@ -13,6 +13,19 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+# AV_SDK=1 (deploy.sh, when the host has an Agent Vault key) adds the vault SDK for live try-it runs. It goes in its
+# own folder so the locked app tree is untouched, and is linked where import('@agentvault/playwright') looks.
+ARG AV_SDK=0
+ARG AV_SDK_URL=https://app.agentvault.io/sdk/agentvault-playwright.tgz
+ARG AV_SDK_SHA256=
+COPY scripts/av-muat.mjs ./scripts/av-muat.mjs
+RUN if [ "$AV_SDK" = 1 ]; then \
+      mkdir -p /opt/av && cd /opt/av && echo '{"private":true}' > package.json && \
+      node /app/scripts/av-muat.mjs "$AV_SDK_URL" /opt/av/av.tgz "$AV_SDK_SHA256" && \
+      npm install --omit=dev --ignore-scripts --no-audit --no-fund ./av.tgz && rm av.tgz && npm cache clean --force && \
+      mkdir -p /app/node_modules/@agentvault && ln -s /opt/av/node_modules/@agentvault/playwright /app/node_modules/@agentvault/playwright && \
+      cd /app && node -e "import('@agentvault/playwright').then((m) => { if (typeof m.tokensForUrl !== 'function') process.exit(1); console.log('sdk ok'); })"; \
+    fi
 COPY --from=build /app/dist ./dist
 COPY src/web/paparan ./src/web/paparan
 COPY public ./public
