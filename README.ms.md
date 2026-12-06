@@ -44,9 +44,9 @@ kerap ini berlaku sehingga lejar mengukurnya ([docs/TEST-RESULTS.md](docs/TEST-R
 
 ## Untuk siapa
 
-Pengguna pertama ialah sebuah restoran kecil di Malaysia yang lamannya diurus oleh studio pembina. Nama restoran itu hanya disebut
-di sini selepas ia bersetuju. Sehingga itu, demo awam memakai **Warung Contoh**, kedai contoh yang dihidangkan oleh aplikasi yang
-sama, supaya sesiapa pun boleh melihat seluruh aliran tanpa menyentuh perniagaan sebenar.
+Kedai kecil yang lamannya dijaga oleh studio web, seperti studio pembina di Malaysia. Belum ada pengguna luar: pembina ialah
+satu-satunya pengguna. Demo awam memakai **Warung Contoh**, kedai contoh yang dihidangkan oleh aplikasi yang sama, supaya sesiapa
+pun boleh melihat seluruh aliran tanpa menyentuh perniagaan sebenar.
 
 ## Apa yang ejen buat
 
@@ -88,7 +88,7 @@ halaman, bacaan medan, papan klip dan tangkapan skrin untuk membuat keputusan. A
 
 Corak ini untuk halaman admin yang pemiliknya tidak mengawal kodnya: pembina laman berhos dan pelan yang tidak memberi kunci API
 terhad. Ia tidak memerlukan sebarang perubahan pada laman klien, dan ejen mendapat pengguna admin bernama sendiri, jadi log admin
-laman menunjukkan perubahan mana yang ejen buat. Saya yang membina laman pengguna pertama, jadi saya boleh sahaja menambah kunci
+laman menunjukkan perubahan mana yang ejen buat. Saya yang membina laman klien saya, jadi saya boleh sahaja menambah kunci
 API. Saya tidak berbuat begitu, kerana tujuannya ialah corak yang berfungsi pada halaman admin yang saya tidak kawal.
 
 ### Kenapa buy, bukan API Instagram?
@@ -147,8 +147,8 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 - **Kualiti integrasi:** Agent Vault memegang satu-satunya kunci ke laman dan kad; lihat "Peranan Agent Vault di sini" dan
   `src/peti/`.
 - **Inovasi dan nilai:** kedai mengemas kini lamannya dengan melakukan apa yang sudah dibuatnya, iaitu mengepos di Instagram.
-- **Pengguna bernama dan kerja sebenar:** restoran di atas, selepas ia bersetuju; kerjanya meletakkan setiap pengumuman cuti atau
-  perubahan waktu ke laman sebagai notis kedai.
+- **Pengguna bernama dan kerja sebenar:** belum ada pengguna luar bernama; pembina menjalankannya pada kedai contoh. Kerjanya
+  meletakkan setiap pengumuman cuti atau perubahan waktu sesebuah kedai ke lamannya sebagai notis kedai.
 - **Penggunaan sebenar:** setiap larian membayar bacaannya di Celo; [lejar](https://selaras.sasateguh.com/ms/lejar) menyenaraikan
   setiap bayaran dengan hashnya.
 
@@ -159,7 +159,7 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 - Bayaran x402 dihantar oleh fasilitator, jadi ia tidak membawa tag atribusi kami; transaksi yang ejen hantar sendiri membawanya.
 - Selaras mengubah satu medan, notis kedai. Baris cuti bertarikh di laman dirancang tetapi tidak dibina sebelum beku kod, jadi
   entri ini tidak membuat dakwaan tentang borang tempahan atau senarai carian.
-- Pengguna pertama ialah klien studio pembina, bukan pelanggan bebas. Tiada sesiapa membayar untuk Selaras.
+- Belum ada pengguna luar; pembina ialah satu-satunya pengguna. Tiada sesiapa membayar untuk Selaras.
 - Halaman cuba berjalan melalui Agent Vault sebenar di kedai contoh ([lima larian berturut](docs/proof/cuba/berturut.json)).
   Bacaan berbayar baharu dimatikan sehingga laluan bayaran berjalan di mainnet Celo, jadi larian menyatakan "belum ada bacaan
   berbayar", dan langkah peraturan belanja menyatakan peraturan itu ditetapkan tetapi Agent Vault belum menolak sebarang bayaran.

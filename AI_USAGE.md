@@ -6,7 +6,7 @@ did the work and where a person did.
 ## Building the project
 
 - The code, tests and documentation in this repository are written by an AI coding agent (Claude Code) running in my own
-  automation. I set the rules it works under, hold the accounts, approve each change to the restaurant's site, and decide what is
+  automation. I set the rules it works under, hold the accounts, approve each change to a shop's website, and decide what is
   submitted. (I am Aiman Malib, the owner.)
 - The code was written new during the hackathon, from 2 December 2026. No code was copied from other projects. Libraries are
   ordinary dependencies listed in `package.json`.
@@ -22,6 +22,11 @@ did the work and where a person did.
   sees the password.
 - Runs on the demo shop ("Warung Contoh") do not call the model at all. They use fixed templates.
 - The code caps model calls at 40 a day (`config/model.json`).
+
+## Demo video
+
+- The narration in the demo video (`video/demo.mp4`) is an AI clone of the owner's own voice, made from the script in
+  `video/skrip.json`. The video says so on screen: "Narration: an AI clone of my own voice."
 
 ## Submission text
 

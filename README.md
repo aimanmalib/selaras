@@ -44,8 +44,8 @@ ledger has measured it ([docs/TEST-RESULTS.md](docs/TEST-RESULTS.md)).
 
 ## Who it is for
 
-The first user is a small restaurant in Malaysia whose website is run by the builder's studio. We name the restaurant here only
-after it agrees. Until then, the public demo uses **Warung Contoh**, a demo shop served by the same app, so anyone can watch the
+Small shops whose website is looked after by a web studio, like the builder's studio in Malaysia. There is no outside user yet:
+the builder is the only user. The public demo uses **Warung Contoh**, a demo shop served by the same app, so anyone can watch the
 whole flow without touching a real business.
 
 ## What the agent does
@@ -87,8 +87,8 @@ code) decide whether a payment goes through.
 
 This pattern is for admin pages whose owner does not control the code: hosted site builders and plans that give no narrow API key.
 It needs no change to the client's site, and the agent gets its own named admin user, so the site's admin log shows which
-changes it made. I built the first user's
-site, so I could have added an API key. I did not, because the point is a pattern that works on admin pages I do not control.
+changes it made. I build my clients'
+sites, so I could have added an API key. I did not, because the point is a pattern that works on admin pages I do not control.
 
 ### Why buy, not Instagram's API?
 
@@ -145,8 +145,8 @@ Vault, and the agent works with tokens.
 - **Quality of the integration:** Agent Vault holds the only key to the website and the card; see "What Agent Vault does here"
   and `src/peti/`.
 - **Innovation and value:** a shop updates its website by doing what it already does, posting on Instagram.
-- **Named user and a real job:** the restaurant above, once it agrees; the job is putting each closure or change of hours it
-  announces onto its website as the shop notice.
+- **Named user and a real job:** no named outside user yet; the builder runs it on the demo shop. The job is putting each
+  closure or change of hours a shop announces onto its website as the shop notice.
 - **Real use:** each run pays for its read on Celo; the [ledger](https://selaras.sasateguh.com/lejar) lists every payment with
   its hash.
 
@@ -157,7 +157,7 @@ Vault, and the agent works with tokens.
 - x402 payments are sent by the facilitator, so they do not carry our attribution tag; the transactions the agent sends itself do.
 - Selaras changes one field, the shop notice. A dated closure row on the website was planned but not built before code freeze,
   so this entry makes no claim about booking forms or search listings.
-- The first user is a client of the builder's studio, not an independent customer. Nobody pays for Selaras.
+- There is no outside user yet; the builder is the only user. Nobody pays for Selaras.
 - The try-it page runs through the real Agent Vault on the demo shop ([five runs in a row](docs/proof/cuba/berturut.json)).
   Fresh paid reads are off until the payment path runs on Celo mainnet, so a run says "No paid read yet", and the spending
   rule step says the rule is configured but Agent Vault has not refused a payment yet.
