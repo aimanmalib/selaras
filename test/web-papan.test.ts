@@ -110,6 +110,19 @@ describe('dashboard pages', () => {
     expect(had.match(/<li>/g)?.length).toBe(2);
     expect(had.indexOf('b.json')).toBeLessThan(had.indexOf('a.json'));
   });
+
+  it('stamps "Limit" in the hero only on the amount Agent Vault refused, never on a paid read (JD3)', async () => {
+    const kanvas = async () => {
+      const m = /data-lejar="([^"]*)"/.exec((await app.inject('/')).body);
+      return JSON.parse((m?.[1] ?? '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')) as { baris: [string, string, string, number][] };
+    };
+    const asas = { dompet: 'A', rangkaian: 'celo', sandbox: false };
+    tulis('bayar', { ...asas, harga: 0.007, hash: HASH, ujian_had: true }, 'contoh', '2026-12-06T09:22:55Z');
+    expect((await kanvas()).baris.some((b) => b[3] === 0)).toBe(false);
+    tulis('ditolak-had', { ...asas, harga: 0.019, kod: 'limit_reached' }, 'contoh', '2026-12-06T19:05:38Z');
+    const cop = (await kanvas()).baris.filter((b) => b[3] === 0);
+    expect(cop.map((b) => b[2])).toEqual(['0.019']);
+  });
 });
 
 describe('ledger page: mainnet first (JB1)', () => {

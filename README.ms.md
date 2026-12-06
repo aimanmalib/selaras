@@ -35,6 +35,16 @@ Setakat 6 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga bu
 `npm run verify` menyemak baris-baris ini terus di Celo mainnet: ia mencetak `PASS`, `FAIL` atau `PENDING` bagi identiti dan bagi
 setiap transaksi yang tersenarai dalam `docs/proof/rantaian.json`.
 
+## Pengguna bernama, kerjanya, dan apa yang dijimatkan
+
+Pengguna pertama ialah saya, Aiman Malib. Saya menjalankan Sasa Teguh, studio web kecil di Malaysia, dan saya menjaga laman web kedai kecil.
+
+Kerjanya: bila kedai mengumumkan sesuatu di Instagram, seperti "tutup hari Jumaat" atau "waktu Raya", notis yang sama masuk ke laman webnya.
+
+Apa yang dijimatkan: dengan tangan, satu perubahan ialah enam langkah. Log masuk ke admin, buka tab, taip notis dalam Bahasa Melayu, taip dalam Bahasa Inggeris, simpan, semak halaman awam. Pada 6 Disember 2026, lima larian berturut-turut membuat enam langkah itu melalui Agent Vault dalam 12 hingga 15 saat setiap satu ([rekod](docs/proof/cuba/berturut.json)).
+
+Apa yang belum: setiap larian setakat ini pada kedai contoh yang saya bina untuk entri ini. Tiada kedai klien memakai Selaras, dan tiada siapa membayar untuknya.
+
 ## Masalahnya
 
 Sebuah restoran mengepos "tutup hari Isnin kerana majlis keluarga" di Instagram. Pelanggan yang mencari di web sampai ke laman
@@ -161,13 +171,10 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 
 ## Kriteria penjurian, dan di mana melihatnya
 
-- **Kualiti integrasi:** Agent Vault memegang satu-satunya kunci ke laman dan kad; lihat "Peranan Agent Vault di sini" dan
-  `src/peti/`.
-- **Inovasi dan nilai:** kedai mengemas kini lamannya dengan melakukan apa yang sudah dibuatnya, iaitu mengepos di Instagram.
-- **Pengguna bernama dan kerja sebenar:** belum ada pengguna luar bernama; pembina menjalankannya pada kedai contoh. Kerjanya
-  meletakkan setiap pengumuman cuti atau perubahan waktu sesebuah kedai ke lamannya sebagai notis kedai.
-- **Penggunaan sebenar:** setiap larian membayar bacaannya di Celo; [lejar](https://selaras.sasateguh.com/ms/lejar) menyenaraikan
-  setiap bayaran dengan hashnya.
+- **Kualiti integrasi (Quality of the integration).** Agent Vault memegang satu-satunya jalan masuk ke admin laman, dan ia memegang dompet ejen. Untuk mengulang aliran teras, tekan butang di https://selaras.sasateguh.com/ms/cuba (sesi Agent Vault sebenar, kira-kira 15 saat), kemudian jalankan `npm ci && npm test && npm run verify`. Kod: `src/peti/agentvault.ts` dan `src/bayar/`. Bila ejen meminta bayaran USD 0.019, melebihi had kad, Agent Vault menolak dengan `limit_reached` ([jawapannya](docs/proof/had/2026-12-06T19-05-38-459Z.json)).
+- **Inovasi dan nilai (Innovation and value proposition).** Kedai mengemas kini lamannya dengan melakukan apa yang sudah dibuatnya, iaitu mengepos di Instagram. Sebelum Agent Vault, ejen hanya boleh membuat kerja ini jika seseorang memberinya kata laluan admin.
+- **Pengguna bernama dan kerja sebenar (A named user and a real job done).** Lihat "Pengguna bernama, kerjanya, dan apa yang dijimatkan" di atas: studio saya sendiri, enam langkah tangan siap dalam 12 hingga 15 saat, setakat ini pada kedai contoh sahaja.
+- **Penggunaan sebenar (Real use).** 2 bacaan berbayar di Celo mainnet dari dompet Agent Vault, setiap satu dengan hashnya dalam [lejar](https://selaras.sasateguh.com/ms/lejar). Kesemuanya milik saya.
 
 ## Nota jujur
 

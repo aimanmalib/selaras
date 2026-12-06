@@ -5,7 +5,7 @@
   [t('home.cv_propose'), t('home.cv_bilingual'), '', 1], [t('home.cv_approve'), t('home.cv_owner'), '', 1], [t('home.cv_vault'), t('home.cv_token'), '', 1],
   [t('home.cv_save'), t('home.cv_notice'), '', 1], [t('home.cv_verify'), t('home.cv_public_api'), '', 1],
   [t('home.cv_receipt'), c.rantai.toLowerCase() + ' ' + c.rantai_id, '', 1]] } %>
-<% if (it.larian.adaHad) kanvas.baris.splice(3, 0, [t('home.cv_quote'), t('home.cv_deep'), String(c.dalam), 0]) %>
+<% if (it.larian.hadHarga) kanvas.baris.splice(3, 0, [t('home.cv_quote'), t('home.cv_deep'), it.larian.hadHarga, 0]) %>
 <div class="wrap">
   <section class="hero">
     <div>

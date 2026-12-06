@@ -41,11 +41,17 @@ export function jalurBukti(k: Konteks): { id: string; status: StatusBukti }[] {
   return barisBukti(k).baris.filter((r) => r.kumpulan === 'trek').map((r) => ({ id: r.id, status: r.status }));
 }
 
-/** The home-page "one run" table: real mainnet lines with their explorer links, and whether Agent Vault has refused yet. */
-export function larianUtama(k: Konteks): { baris: (Baris & { url: string | null })[]; adaHad: boolean } {
+/**
+ * The home-page "one run" table: real mainnet lines with their explorer links, whether Agent Vault has refused yet, and the amount of
+ * its latest refusal (the hero's "Limit" stamp shows that amount, never a price that was paid — JD3).
+ */
+export function larianUtama(k: Konteks): { baris: (Baris & { url: string | null })[]; adaHad: boolean; hadHarga: string | null } {
   const l = lejarAwam(k.folderLejar, k.web, k.root);
+  const benar = l.contoh ? [] : l.baris;
   const baris = barisUtama(l, k.web.papan.utama.jenis, k.web.papan.utama.maks).map((b) => ({ ...b, url: pautanHash(b, k.web) }));
-  return { baris, adaHad: ringkasan(l.contoh ? [] : l.baris).had > 0 };
+  const tolak = benar.filter((b) => b.jenis === 'ditolak-had' && b.sandbox !== true).sort((a, b) => b.masa.localeCompare(a.masa))[0];
+  const hadHarga = tolak && (typeof tolak.harga === 'number' || typeof tolak.harga === 'string') ? String(tolak.harga) : null;
+  return { baris, adaHad: ringkasan(benar).had > 0, hadHarga };
 }
 
 export function daftarPapan(app: FastifyInstance, k: Konteks): void {

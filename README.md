@@ -35,6 +35,16 @@ As of 6 December 2026. A row says "Not yet recorded" until its proof exists; not
 `npm run verify` checks these rows against Celo mainnet itself: it prints `PASS`, `FAIL` or `PENDING` for the identity and for every
 transaction listed in `docs/proof/rantaian.json`.
 
+## Named user, the job, and what it saves
+
+The first user is me, Aiman Malib. I run Sasa Teguh, a small web studio in Malaysia, and I look after websites for small shops.
+
+The job: when a shop says something on Instagram, like "closed on Friday" or "Raya hours", the same notice goes on its website.
+
+What it saves: by hand, one change is six steps. Sign in to the admin, open the tab, type the notice in Malay, type it in English, save, check the public page. On 6 December 2026, five runs in a row did those six steps through Agent Vault in 12 to 15 seconds each ([record](docs/proof/cuba/berturut.json)).
+
+What is not done yet: every run so far is on the demo shop I built for this entry. No client shop uses Selaras, and nobody pays for it.
+
 ## The problem
 
 A restaurant posts "closed on Monday for a family event" on Instagram. Customers who search the web land on the restaurant's own
@@ -160,13 +170,10 @@ Vault, and the agent works with tokens.
 
 ## Judging criteria, and where to look
 
-- **Quality of the integration:** Agent Vault holds the only key to the website and the card; see "What Agent Vault does here"
-  and `src/peti/`.
-- **Innovation and value:** a shop updates its website by doing what it already does, posting on Instagram.
-- **Named user and a real job:** no named outside user yet; the builder runs it on the demo shop. The job is putting each
-  closure or change of hours a shop announces onto its website as the shop notice.
-- **Real use:** each run pays for its read on Celo; the [ledger](https://selaras.sasateguh.com/lejar) lists every payment with
-  its hash.
+- **Quality of the integration.** Agent Vault holds the only way into the website admin, and it holds the agent's wallet. To reproduce the core flow, press the button on https://selaras.sasateguh.com/cuba (a real Agent Vault session, about 15 seconds), then run `npm ci && npm test && npm run verify`. Code: `src/peti/agentvault.ts` and `src/bayar/`. When the agent asked to pay USD 0.019, above the card's cap, Agent Vault refused with `limit_reached` ([its answer](docs/proof/had/2026-12-06T19-05-38-459Z.json)).
+- **Innovation and value proposition.** A shop updates its website by doing what it already does, posting on Instagram. Before Agent Vault, an agent could do this job only if someone gave it the admin password.
+- **A named user and a real job done.** See "Named user, the job, and what it saves" above: my own studio, six manual steps done in 12 to 15 seconds, on the demo shop only so far.
+- **Real use.** 2 paid reads on Celo mainnet from the Agent Vault wallet, each with its hash on the [ledger](https://selaras.sasateguh.com/lejar). All of them are mine.
 
 ## Honest notes
 
