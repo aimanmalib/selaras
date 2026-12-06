@@ -27,7 +27,7 @@ As of 6 December 2026. A row says "Not yet recorded" until its proof exists; not
 |---|---|
 | T1: signs in to a regular website through Agent Vault | Recorded 6 Dec 2026 on the sample shop: signed in with vault tokens and saved the notice ([session record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T2: x402 payment through Celo's facilitator, on mainnet | Recorded 6 Dec 2026: USD 0.005 USDT from the Agent Vault agent wallet for one Instagram read, settled by Celo's x402 facilitator ([0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82)); `npm run verify` PASS |
-| T3: an Agent Vault spending limit, and what happens when it is hit | Measured 6 Dec 2026, and it did **not** refuse: the card was set to USD 0.006 per payment, the dashboard shows that cap as "Up to $0.01", and a USD 0.007 read went through ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), payment record in [docs/proof/had/](docs/proof/had/)). Weekly 0.25 and monthly 1.00 caps are set; no refusal recorded yet |
+| T3: an Agent Vault spending limit, and what happens when it is hit | Recorded 6 Dec 2026, 19:05 UTC. Agent Vault refused a USD 0.019 payment with `limit_reached` (per-payment cap, [its answer](docs/proof/had/2026-12-06T19-05-38-459Z.json)) and held a payment to a seller I had not approved (HTTP 202 pending, [its answer](docs/proof/had/2026-12-06T19-05-13-359Z.json)). Nothing was paid: the wallet held 0.488 USDT [before](docs/proof/had/2026-12-06T19-04-46Z-sebelum.json) and [after](docs/proof/had/2026-12-06T19-05-46Z-selepas.json). An earlier USD 0.007 read went through under the same cap ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec)) |
 | T4: the agent never sees the password or the card number | Contract test: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); in the live session the screen went black after the vault filled the sign-in ([record](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: ERC-8004 identity from the agent's wallet | Agent #10279, registered 6 Dec 2026 from the agent wallet with the attribution tag ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
 | T6: public X post by a team member | Recorded 6 Dec 2026: [post on X](https://x.com/aimanmalib_/status/2129553945974673600) with a clip and the repo link |
@@ -71,7 +71,7 @@ whole flow without touching a real business.
 | Code is written during the hackathon | [Commit history](https://github.com/aimanmalib/selaras/commits/main), from 2 December 2026 |
 | T1: sign in to a regular website through Agent Vault | `src/peti/agentvault.ts` (the Agent Vault adapter) and `src/laman/pandu.ts` (the site adapter) |
 | T2: at least one x402 payment through Celo's facilitator | `src/bayar/`; `npm run verify` fails a payment not sent by the facilitator |
-| T3: a spending limit in Agent Vault, and what happens when it is hit | `config/bajet.json`; `node dist/cli.js ukur-had` keeps Agent Vault's answer in `docs/proof/had/` (so far a payment, not a refusal) |
+| T3: a spending limit in Agent Vault, and what happens when it is hit | `config/bajet.json`; `node dist/cli.js ukur-had` keeps Agent Vault's answer in `docs/proof/had/` (one refusal, one hold, one payment so far) |
 | T4: the agent never sees the card number or password | `test/tiada-rahsia.test.ts`, `test/peti-kontrak.test.ts` |
 | T5: ERC-8004 identity | `id_ejen` in `config/rantaian.json`, served at [/agent.json](https://selaras.sasateguh.com/agent.json) |
 | T6: public X post by a team member | [Post on X](https://x.com/aimanmalib_/status/2129553945974673600) |
@@ -139,8 +139,17 @@ The steps are also in [docs/judge-path.md](docs/judge-path.md).
 ## Spending rule
 
 The Agent Vault agent card has three limits, mirrored in `config/bajet.json`: USD 0.006 per payment, USD 0.25 a week and USD 1.00
-over 30 days. A normal read costs about USD 0.005. Agent Vault has not refused a payment yet: on 6 Dec 2026 a USD 0.007 read
-above the per-payment setting went through (T3 in "Evidence at a glance"), so this entry claims no refusal.
+over 30 days. A normal read costs about USD 0.005.
+
+Spending limit, and what happened when the agent hit it: the agent card allows at most one cent per payment (I typed USD 0.006,
+and the dashboard shows "Up to $0.01"). On 6 Dec 2026 (19:05 UTC) the agent asked Agent Vault to pay USD 0.019 for one read. Agent
+Vault refused with `limit_reached`, nothing was paid, and the run stopped. Agent Vault's own answer:
+[docs/proof/had/2026-12-06T19-05-38-459Z.json](docs/proof/had/2026-12-06T19-05-38-459Z.json). An earlier USD 0.007 read went through under the same cap: https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec
+
+Seller rule, and what happened when the agent hit it: Agent Vault asks me before the first payment to a seller I have not
+approved. On 6 Dec 2026 (19:05 UTC) the agent tried to pay a seller that was not approved. Agent Vault held the payment (HTTP 202,
+pending) and asked me. I did not approve it and nothing was paid. The wallet still held 0.488 USDT afterwards. Agent Vault's own
+answer: [docs/proof/had/2026-12-06T19-05-13-359Z.json](docs/proof/had/2026-12-06T19-05-13-359Z.json)
 
 ## What already exists, and the difference
 
@@ -169,13 +178,12 @@ Vault, and the agent works with tokens.
 - There is no outside user yet; the builder is the only user. Nobody pays for Selaras.
 - The try-it page runs through the real Agent Vault on the demo shop ([five runs in a row](docs/proof/cuba/berturut.json)).
   The try-it page does not buy a new read (its daily read budget is zero): a run uses the newest mainnet paid read in the
-  ledger and links it on Celoscan, and the spending rule step says the rule is configured but Agent Vault has not refused a
-  payment yet.
+  ledger and links it on Celoscan, and the spending rule step shows Agent Vault's last recorded answer to a rule test.
 
 ## Tests
 
-From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 306 unit tests
-pass in 32 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
+From [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), generated from the ledger by `node dist/cli.js test-results`: 320 unit tests
+pass in 33 files. They cover the English and Malay text files, every config file, the attribution-tag guard, the blind vault
 driver, payments and their fallbacks, the ledger, and the try-it run. The same file holds the three figures for the saving (time
 from post to website, steps a person no longer does, days the website missed a change); figures without ledger data say "Not yet
 measured". Browser tests (Playwright) run in GitHub Actions on every push.

@@ -1,0 +1,14 @@
+{
+  "masa": "2026-12-06T19:05:52.578Z",
+  "label": "selepas",
+  "dompet": "0x9cd260db76009c6e63b3f95fc66919ed460ee1c2",
+  "rangkaian": "celo",
+  "baki_usdt": "0.488",
+  "rpc": "https://celo-rpc.publicnode.com",
+  "katalog_agent_vault": {
+    "dibaca": true,
+    "status_http": 200,
+    "wallets_ada": true,
+    "bilangan_dompet": 1
+  }
+}

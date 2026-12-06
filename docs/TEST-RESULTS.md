@@ -1,17 +1,17 @@
 # Test results
 
-Generated 2026-12-06 18:36 UTC by `node dist/cli.js test-results` from the ledger (`state/lejar/`) and the site adapter config.
+Generated 2026-12-06 19:18 UTC by `node dist/cli.js test-results` from the ledger (`state/lejar/`) and the site adapter config.
 Do not edit by hand: run the command again. Sandbox and testnet rows are left out of every figure; demo-shop rows are left
 out of the saving figures and the real-site change count, but a mainnet payment made for the demo shop is still counted.
 
 ## Unit tests
 
-306 passed, 0 failed, in 32 files (Vitest).
+320 passed, 0 failed, in 33 files (Vitest).
 
 ## Ledger
 
 - x402 paid reads on Celo mainnet with a transaction hash: 2
-- payments refused by the Agent Vault spending limit: 0
+- payments refused by the Agent Vault spending limit: 1
 - verified changes on a real site: 0
 
 Of the paid reads, 1 was a spending-limit test that Agent Vault let through. Their records (payment fields and a body

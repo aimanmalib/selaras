@@ -1,0 +1,17 @@
+{
+  "masa": "2026-12-06T19:05:13.359Z",
+  "asal": "agent-vault",
+  "sumber": "buy.browser.sessions",
+  "peranan": "ujian-penjual",
+  "harga": 0.003606,
+  "had_per_bayaran": 0.006,
+  "status_http": 202,
+  "badan_mentah": "{\"ok\":true,\"outcome\":\"pending\",\"message\":\"Waiting on the owner to approve this payment. Call pay_request again with the same idempotencyKey to check; nothing was paid yet.\",\"idempotencyKey\":\"baca-ukur-buy-browser-sessions-20261206-1\",\"paymentId\":\"pay:jn70d30wnbwnc8zskse21ddngs8kjeq1:baca-ukur-buy-browser-sessions-20261206-1\",\"network\":\"celo\",\"sent\":false,\"amount\":\"0.003606\",\"token\":\"USDT\",\"approvalId\":\"js719myt7tch9d00kd9m2yq56d8kk3w6\",\"approvalExpiresAt\":1796584815634}",
+  "bukti": true,
+  "kod": "pending",
+  "kelulusan": {
+    "id": "js719myt7tch9d00kd9m2yq56d8kk3w6",
+    "tamat": "2026-12-06T19:20:15.634Z"
+  },
+  "catatan": "Agent Vault held the payment and asked the owner to approve; nothing was paid"
+}

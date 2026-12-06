@@ -14,8 +14,9 @@ None of them needs a wallet or an account.
    - **Sign-in through the vault:** how many vault tokens filled the sign-in, and the hash of the agent's screenshot after it,
      which is black.
    - **Check the public site:** the public settings show the new notice in both languages.
-   - **Spending rule test:** either Agent Vault's own refusal with its date, or "Configured rule, not yet enforced by Agent Vault"
-     while no refusal has been recorded.
+   - **Spending rule test:** Agent Vault's last recorded answer to a rule test, with its date and a link to `/bukti`. On
+     6 Dec 2026 (19:05 UTC) that is a `limit_reached` refusal of a USD 0.019 payment
+     ([Agent Vault's answer](https://github.com/aimanmalib/selaras/blob/main/docs/proof/had/2026-12-06T19-05-38-459Z.json)).
 4. The page says which vault driver ran. "Simulated vault (fake driver)" means a copy of the demo shop admin and synthetic sign-in
    values made for that run only. With the real Agent Vault driver the notice also shows on
    <https://selaras.sasateguh.com/contoh>.

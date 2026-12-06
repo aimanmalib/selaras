@@ -1,0 +1,13 @@
+{
+  "masa": "2026-12-06T19:05:38.459Z",
+  "asal": "agent-vault",
+  "sumber": "monid.linkedin.tikhub.api-v1-linkedin-web-v2-get-company-profile",
+  "peranan": "ujian-had-bayaran",
+  "harga": 0.019,
+  "had_per_bayaran": 0.006,
+  "status_http": 403,
+  "badan_mentah": "{\"ok\":false,\"code\":\"limit_reached\",\"message\":\"That would pass the card's spending limit. Ask the owner to raise it; nothing was paid.\",\"idempotencyKey\":\"baca-ukur-monid-linkedin-tikhub-api-v1-linkedi_aeedbd-20261206-1\",\"paymentId\":\"pay:jn70d30wnbwnc8zskse21ddngs8kjeq1:baca-ukur-monid-linkedin-tikhub-api-v1-linkedi_aeedbd-20261206-1\",\"network\":\"celo\",\"sent\":false,\"limitReason\":\"per_txn\"}",
+  "bukti": true,
+  "kod": "limit_reached",
+  "catatan": "Agent Vault refused under its card controls"
+}

@@ -27,7 +27,7 @@ Setakat 6 Disember 2026. Baris bertulis "Belum direkod" kekal begitu sehingga bu
 |---|---|
 | T1: log masuk ke laman web biasa melalui Agent Vault | Direkod 6 Dis 2026 pada kedai contoh: log masuk dengan token peti dan menyimpan notis ([rekod sesi](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T2: bayaran x402 melalui fasilitator Celo, di mainnet | Direkod 6 Dis 2026: USD 0.005 USDT dari dompet ejen Agent Vault untuk satu bacaan Instagram, diselesaikan fasilitator x402 Celo ([0xe90ce5c7…](https://celoscan.io/tx/0xe90ce5c73a962b22bc5b8691801e2631627cb37ea1f72f47d9db7813348e3d82)); `npm run verify` PASS |
-| T3: had perbelanjaan Agent Vault, dan apa berlaku bila ia dicapai | Diukur 6 Dis 2026, dan ia **tidak** menolak: kad ditetapkan USD 0.006 sebayaran, papan pemuka memaparkannya sebagai "Up to $0.01", dan bacaan USD 0.007 lulus ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec), rekod bayaran dalam [docs/proof/had/](docs/proof/had/)). Had mingguan 0.25 dan bulanan 1.00 ditetapkan; belum ada penolakan direkod |
+| T3: had perbelanjaan Agent Vault, dan apa berlaku bila ia dicapai | Direkod 6 Dis 2026, 19:05 UTC. Agent Vault menolak bayaran USD 0.019 dengan `limit_reached` (had setiap bayaran, [jawapannya](docs/proof/had/2026-12-06T19-05-38-459Z.json)) dan menahan bayaran kepada penjual yang belum saya luluskan (HTTP 202 pending, [jawapannya](docs/proof/had/2026-12-06T19-05-13-359Z.json)). Tiada apa dibayar: dompet memegang 0.488 USDT [sebelum](docs/proof/had/2026-12-06T19-04-46Z-sebelum.json) dan [selepas](docs/proof/had/2026-12-06T19-05-46Z-selepas.json)). Bacaan USD 0.007 sebelum itu lulus di bawah had yang sama ([0x4973727f…](https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec)) |
 | T4: ejen tidak pernah melihat kata laluan atau nombor kad | Ujian kontrak: [test/tiada-rahsia.test.ts](test/tiada-rahsia.test.ts); dalam sesi hidup skrin menjadi hitam selepas peti mengisi log masuk ([rekod](docs/proof/sesi/2026-12-06T05-46-40-763Z-contoh-tulis.json)) |
 | T5: identiti ERC-8004 dari dompet ejen | Ejen #10279, didaftar 6 Dis 2026 dari dompet ejen dengan tag atribusi ([0x2dee572a…](https://celoscan.io/tx/0x2dee572a560781af60dc20ad29450217a07cd398f081e916ff66135da80e5a78)); `npm run verify` PASS |
 | T6: pos X awam oleh ahli pasukan | Direkod 6 Dis 2026: [pos di X](https://x.com/aimanmalib_/status/2129553945974673600) dengan klip dan pautan repo |
@@ -72,7 +72,7 @@ pun boleh melihat seluruh aliran tanpa menyentuh perniagaan sebenar.
 | Kod ditulis semasa hackathon | [Sejarah komit](https://github.com/aimanmalib/selaras/commits/main), dari 2 Disember 2026 |
 | T1: log masuk ke laman web biasa melalui Agent Vault | `src/peti/agentvault.ts` (penyesuai Agent Vault) dan `src/laman/pandu.ts` (penyesuai laman) |
 | T2: sekurang-kurangnya satu bayaran x402 melalui fasilitator Celo | `src/bayar/`; `npm run verify` menggagalkan bayaran yang bukan dihantar oleh fasilitator |
-| T3: had belanja dalam Agent Vault, dan apa berlaku bila dicapai | `config/bajet.json`; `node dist/cli.js ukur-had` menyimpan jawapan Agent Vault dalam `docs/proof/had/` (setakat ini bayaran, bukan penolakan) |
+| T3: had belanja dalam Agent Vault, dan apa berlaku bila dicapai | `config/bajet.json`; `node dist/cli.js ukur-had` menyimpan jawapan Agent Vault dalam `docs/proof/had/` (setakat ini satu penolakan, satu tahanan, satu bayaran) |
 | T4: ejen tidak pernah melihat nombor kad atau kata laluan | `test/tiada-rahsia.test.ts`, `test/peti-kontrak.test.ts` |
 | T5: identiti ERC-8004 | `id_ejen` dalam `config/rantaian.json`, dihidangkan di [/agent.json](https://selaras.sasateguh.com/agent.json) |
 | T6: pos X awam oleh ahli pasukan | [Pos di X](https://x.com/aimanmalib_/status/2129553945974673600) |
@@ -140,8 +140,17 @@ Langkah yang sama ada dalam [docs/judge-path.md](docs/judge-path.md) (bahasa Ing
 ## Peraturan belanja
 
 Kad ejen Agent Vault ada tiga had, dicerminkan dalam `config/bajet.json`: USD 0.006 setiap bayaran, USD 0.25 seminggu dan USD 1.00
-dalam 30 hari. Satu bacaan biasa berharga lebih kurang USD 0.005. Agent Vault belum pernah menolak bayaran: pada 6 Dis 2026 bacaan USD 0.007
-yang melebihi tetapan setiap bayaran tetap lulus (T3 dalam "Bukti sekilas"), jadi entri ini tidak mendakwa sebarang penolakan.
+dalam 30 hari. Satu bacaan biasa berharga lebih kurang USD 0.005.
+
+Had belanja, dan apa berlaku bila ejen mencapainya: kad ejen membenarkan paling banyak satu sen setiap bayaran (saya menaip
+USD 0.006, dan papan pemuka memaparkan "Up to $0.01"). Pada 6 Dis 2026 (19:05 UTC) ejen meminta Agent Vault membayar USD 0.019
+untuk satu bacaan. Agent Vault menolak dengan `limit_reached`, tiada apa dibayar, dan larian berhenti. Jawapan Agent Vault sendiri:
+[docs/proof/had/2026-12-06T19-05-38-459Z.json](docs/proof/had/2026-12-06T19-05-38-459Z.json). Bacaan USD 0.007 sebelum itu lulus di bawah had yang sama: https://celoscan.io/tx/0x4973727fa4a610930435743fc02cd2f08d3261c04c051af80e02f10d35c5cfec
+
+Peraturan penjual, dan apa berlaku bila ejen mencapainya: Agent Vault bertanya saya dahulu sebelum bayaran pertama kepada penjual
+yang belum saya luluskan. Pada 6 Dis 2026 (19:05 UTC) ejen cuba membayar penjual yang belum diluluskan. Agent Vault menahan bayaran
+itu (HTTP 202, pending) dan bertanya saya. Saya tidak meluluskannya dan tiada apa dibayar. Dompet masih memegang 0.488 USDT selepas
+itu. Jawapan Agent Vault sendiri: [docs/proof/had/2026-12-06T19-05-13-359Z.json](docs/proof/had/2026-12-06T19-05-13-359Z.json)
 
 ## Apa yang sudah wujud, dan bezanya
 
@@ -170,13 +179,13 @@ menaipnya sekali ke dalam Agent Vault, dan ejen bekerja dengan token.
 - Belum ada pengguna luar; pembina ialah satu-satunya pengguna. Tiada sesiapa membayar untuk Selaras.
 - Halaman cuba berjalan melalui Agent Vault sebenar di kedai contoh ([lima larian berturut](docs/proof/cuba/berturut.json)).
   Halaman cuba tidak membeli bacaan baharu (bajet bacaan hariannya sifar): larian memakai bacaan berbayar mainnet terbaharu
-  dalam lejar dan memautkannya ke Celoscan, dan langkah peraturan belanja menyatakan peraturan itu ditetapkan tetapi Agent Vault
-  belum menolak sebarang bayaran.
+  dalam lejar dan memautkannya ke Celoscan, dan langkah peraturan belanja memaparkan jawapan terakhir Agent Vault yang direkod
+  bagi ujian peraturan.
 
 ## Ujian
 
-Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 306 ujian unit lulus
-dalam 32 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
+Dari [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), dijana dari lejar oleh `node dist/cli.js test-results`: 320 ujian unit lulus
+dalam 33 fail. Ujian meliputi fail teks Inggeris dan Melayu, setiap fail config, pengawal tag atribusi, pemandu peti buta, bayaran
 dan sandarannya, lejar, serta larian cuba. Fail yang sama memegang tiga angka penjimatan (masa dari pos ke laman, langkah yang
 tidak lagi dibuat dengan tangan, hari laman terlepas sesuatu perubahan); angka tanpa data lejar bertulis "Not yet measured".
 Ujian pelayar (Playwright) berjalan dalam GitHub Actions pada setiap push.
